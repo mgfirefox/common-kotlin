@@ -1,11 +1,11 @@
-package io.mgfirefox.exception.valid.index
+package io.mgfirefox.exception.valid.argument.index
 
-import io.mgfirefox.exception.valid.NotValidException
+import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 
 class IndexNotValidException(
     val index: Int, val minValidIndex: Int, val maxValidIndexExclusive: Int
-) : NotValidException(
-    "Index $index is not valid. Valid index range is [$minValidIndex, $maxValidIndexExclusive)") {
+) : ArgumentNotValidException("Index", index,
+    "Valid index range is [$minValidIndex, $maxValidIndexExclusive)") {
 
     constructor(index: Int, maxValidIndexExclusive: Int) : this(index, 0, maxValidIndexExclusive)
 

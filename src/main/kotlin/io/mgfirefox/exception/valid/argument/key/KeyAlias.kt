@@ -1,3 +1,3 @@
-package io.mgfirefox.exception.valid.key
+package io.mgfirefox.exception.valid.argument.key
 
 typealias KKeyNotValidException = NoSuchElementException

@@ -12,7 +12,7 @@ import io.mgfirefox.collection.iterator.KCIterator
 import io.mgfirefox.collection.iterator.MapPairIterator
 import io.mgfirefox.collection.set.*
 import io.mgfirefox.data.pair.Pair
-import io.mgfirefox.exception.valid.key.KeyNotValidException
+import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.optional.Optional
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
