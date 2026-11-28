@@ -7,6 +7,7 @@ import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
 import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.KCStream
@@ -63,6 +64,10 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun take(count: Int): ElementStream<ElementT> {
+        if (count < 0) {
+            throw ArgumentNotValidException("count", count, "Count must be non-negative")
+        }
+
         return create(stream.take(count))
     }
 
@@ -77,6 +82,10 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun drop(count: Int): ElementStream<ElementT> {
+        if (count < 0) {
+            throw ArgumentNotValidException("count", count, "Count must be non-negative")
+        }
+
         return create(stream.drop(count))
     }
 

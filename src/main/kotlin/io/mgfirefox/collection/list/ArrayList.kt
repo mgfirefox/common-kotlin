@@ -88,6 +88,15 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun insertAt(index: Int, element: ElementT) {
+        if (index == count) {
+            add(element)
+
+            return
+        }
+        if (!isIndexValid(index)) {
+            throw IndexNotValidException(index, count)
+        }
+
         list.add(index, element)
     }
 
@@ -96,6 +105,10 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun removeAt(index: Int): ElementT {
+        if (!isIndexValid(index)) {
+            throw IndexNotValidException(index, count)
+        }
+
         return list.removeAt(index)
     }
 
