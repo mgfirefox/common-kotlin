@@ -1,6 +1,7 @@
 package io.mgfirefox.exception.valid
 
 import io.mgfirefox.exception.KRuntimeException
+import io.mgfirefox.exception.RuntimeException
 import io.mgfirefox.`object`.throwable.Throwable
 
 open class NotValidException : RuntimeException {
