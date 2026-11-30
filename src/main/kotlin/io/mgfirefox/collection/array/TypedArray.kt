@@ -5,6 +5,7 @@ import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.optional.Optional
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -15,7 +16,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     override val count: Int
         get() = array.size
 
-    constructor(count: Int, initializer: ArrayInitializer<ElementT>) : this(
+    constructor(count: Int, initializer: Initializer<ElementT>) : this(
         KTypedArray(count, initializer))
 
     override fun equals(other: Any?): Boolean {
