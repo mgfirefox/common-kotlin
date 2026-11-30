@@ -22,7 +22,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
         return utf16Character.hashCode()
     }
 
-    fun unwrapUtf16character(): KUtf16Character {
+    fun unwrapUtf16Character(): KUtf16Character {
         return utf16Character
     }
 
