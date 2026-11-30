@@ -125,7 +125,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): TypedArray<ElementT> {
-            return DefaultElementStream(iterable).toTypedArray()
+            return DefaultElementStream.from(iterable).toTypedArray()
         }
     }
 }

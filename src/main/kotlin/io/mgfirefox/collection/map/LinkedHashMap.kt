@@ -158,14 +158,14 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
             val array = TypedArray.of(*elements)
 
-            return DefaultPairStream(array).toLinkedHashMap()
+            return from(array)
         }
 
         @JvmStatic
         fun <KeyT, ValueT> from(
             iterable: ReadOnlyIterable<Pair<KeyT, ValueT>>
         ): LinkedHashMap<KeyT, ValueT> {
-            return DefaultPairStream(iterable).toLinkedHashMap()
+            return DefaultPairStream.from(iterable).toLinkedHashMap()
         }
     }
 }

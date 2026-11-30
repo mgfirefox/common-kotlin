@@ -161,7 +161,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): ArrayList<ElementT> {
-            return DefaultElementStream(iterable).toArrayList()
+            return DefaultElementStream.from(iterable).toArrayList()
         }
     }
 }

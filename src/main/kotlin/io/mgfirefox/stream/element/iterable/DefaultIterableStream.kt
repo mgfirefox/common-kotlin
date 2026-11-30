@@ -31,4 +31,13 @@ class DefaultIterableStream<ElementT>(stream: KCStream<ReadOnlyIterable<ElementT
     ): IterableStream<ElementT> {
         return DefaultIterableStream(stream)
     }
+
+    companion object {
+        @JvmStatic
+        fun <ElementT> from(
+            iterable: ReadOnlyIterable<ReadOnlyIterable<ElementT>>
+        ): DefaultIterableStream<ElementT> {
+            return DefaultIterableStream(iterable)
+        }
+    }
 }

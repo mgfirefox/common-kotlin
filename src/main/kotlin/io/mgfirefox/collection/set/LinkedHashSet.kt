@@ -106,7 +106,7 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): LinkedHashSet<ElementT> {
-            return DefaultElementStream(iterable).toLinkedHashSet()
+            return DefaultElementStream.from(iterable).toLinkedHashSet()
         }
     }
 }
