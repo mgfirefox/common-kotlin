@@ -134,6 +134,34 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return Float64.of(integer64.rem(other.unwrapFloat64()))
     }
 
+    infix fun shl(bitCount: Integer32): Integer64 {
+        return of(integer64 shl bitCount.unwrapInteger32())
+    }
+
+    infix fun shr(bitCount: Integer32): Integer64 {
+        return of(integer64 shr bitCount.unwrapInteger32())
+    }
+
+    infix fun ushr(bitCount: Integer32): Integer64 {
+        return of(integer64 ushr bitCount.unwrapInteger32())
+    }
+
+    fun inv(): Integer64 {
+        return of(integer64.inv())
+    }
+
+    infix fun and(other: Integer64): Integer64 {
+        return of(integer64 and other.integer64)
+    }
+
+    infix fun or(other: Integer64): Integer64 {
+        return of(integer64 or other.integer64)
+    }
+
+    infix fun xor(other: Integer64): Integer64 {
+        return of(integer64 xor other.integer64)
+    }
+
     override fun unwrapNumber(): KNumber {
         return unwrapInteger64()
     }
@@ -175,6 +203,11 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         val MIN_VALUE = of(KInteger64.MIN_VALUE)
         @JvmStatic
         val MAX_VALUE = of(KInteger64.MAX_VALUE)
+
+        @JvmStatic
+        val BYTE_COUNT = Integer32.of(KInteger64.SIZE_BYTES)
+        @JvmStatic
+        val BIT_COUNT = Integer32.of(KInteger64.SIZE_BITS)
 
         @JvmStatic
         fun of(integer64: KInteger64): Integer64 {

@@ -176,8 +176,18 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         val MAX_VALUE = of(KFloat32.MAX_VALUE)
 
         @JvmStatic
+        val BYTE_COUNT = Integer32.of(KFloat32.SIZE_BYTES)
+        @JvmStatic
+        val BIT_COUNT = Integer32.of(KFloat32.SIZE_BITS)
+
+        @JvmStatic
         fun of(float32: KFloat32): Float32 {
             return Float32(float32)
+        }
+
+        @JvmStatic
+        fun fromBits(bits: Integer32): Float32 {
+            return of(KFloat32.fromBits(bits.unwrapInteger32()))
         }
     }
 }

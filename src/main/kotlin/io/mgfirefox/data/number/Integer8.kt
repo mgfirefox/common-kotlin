@@ -68,6 +68,11 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
         val MAX_VALUE = of(KInteger8.MAX_VALUE)
 
         @JvmStatic
+        val BYTE_COUNT = Integer32.of(KInteger8.SIZE_BYTES)
+        @JvmStatic
+        val BIT_COUNT = Integer32.of(KInteger8.SIZE_BITS)
+
+        @JvmStatic
         fun of(integer8: KInteger8): Integer8 {
             return Integer8(integer8)
         }

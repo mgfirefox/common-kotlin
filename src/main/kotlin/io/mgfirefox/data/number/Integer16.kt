@@ -69,6 +69,11 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
         val MAX_VALUE = of(KInteger16.MAX_VALUE)
 
         @JvmStatic
+        val BYTE_COUNT = Integer32.of(KInteger16.SIZE_BYTES)
+        @JvmStatic
+        val BIT_COUNT = Integer32.of(KInteger16.SIZE_BITS)
+
+        @JvmStatic
         fun of(integer16: KInteger16): Integer16 {
             return Integer16(integer16)
         }
