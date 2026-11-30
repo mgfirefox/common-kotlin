@@ -5,7 +5,6 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
     StringConvertible {
-
     override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
@@ -38,10 +37,8 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
     }
 
     companion object {
-
         @JvmStatic
         val FALSE = Boolean(false)
-
         @JvmStatic
         val TRUE = Boolean(true)
 

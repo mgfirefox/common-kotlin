@@ -2,7 +2,6 @@ package io.mgfirefox.data.number
 
 class Integer16 private constructor(private val integer16: KInteger16) : Number,
     Comparable<Integer16> {
-
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -64,10 +63,8 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
     }
 
     companion object {
-
         @JvmStatic
         val MIN_VALUE = of(KInteger16.MIN_VALUE)
-
         @JvmStatic
         val MAX_VALUE = of(KInteger16.MAX_VALUE)
 

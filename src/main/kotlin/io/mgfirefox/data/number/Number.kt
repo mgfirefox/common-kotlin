@@ -4,7 +4,6 @@ import io.mgfirefox.`object`.convertible.StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 
 interface Number : Equatable, StringConvertible {
-
     fun unwrapNumber(): KNumber
 
     fun toInteger8(): Integer8

@@ -3,7 +3,6 @@ package io.mgfirefox.data.character
 import io.mgfirefox.data.number.Integer32
 
 class Utf32Character private constructor(private val utf32Character: KUtf32Character) : Character {
-
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -44,7 +43,6 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     companion object {
-
         @JvmStatic
         fun of(utf32Character: KUtf32Character): Utf32Character {
             return Utf32Character(utf32Character)

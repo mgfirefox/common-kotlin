@@ -1,7 +1,6 @@
 package io.mgfirefox.data.number
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32> {
-
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -171,10 +170,8 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     companion object {
-
         @JvmStatic
         val MIN_VALUE = of(KFloat32.MIN_VALUE)
-
         @JvmStatic
         val MAX_VALUE = of(KFloat32.MAX_VALUE)
 
