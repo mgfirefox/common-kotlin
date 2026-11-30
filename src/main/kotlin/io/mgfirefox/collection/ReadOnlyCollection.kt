@@ -8,6 +8,5 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 interface ReadOnlyCollection<out ElementT> : ReadOnlyIterable<ElementT>, Countable,
     Container<ElementT>, Equatable, StringConvertible {
-
     fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT>
 }

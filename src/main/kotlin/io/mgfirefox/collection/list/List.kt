@@ -5,6 +5,5 @@ import io.mgfirefox.`object`.accessor.index.IndexAccessor
 
 interface List<ElementT> : Collection<ElementT>, IndexAccessor<ElementT>, ReadOnlyList<ElementT>,
     WriteOnlyList<ElementT> {
-
     fun unwrapList(): KCList<ElementT>
 }

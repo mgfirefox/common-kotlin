@@ -10,7 +10,6 @@ import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
-
     private val array: KTypedArray<ElementT> = KTypedArray(array.size) { index -> array[index] }
 
     override val count: Int
@@ -113,7 +112,6 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     companion object {
-
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): TypedArray<ElementT> {
             return TypedArray(elements.size) { index -> elements[index] }

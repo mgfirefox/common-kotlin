@@ -3,7 +3,6 @@ package io.mgfirefox.optional
 import io.mgfirefox.exception.optional.EmptyValueException
 
 class Optional<out ValueT> private constructor(val hasValue: Boolean, private val _value: ValueT?) {
-
     val value: ValueT
         get() {
             if (!hasValue) {
@@ -22,7 +21,6 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
     }
 
     companion object {
-
         @JvmStatic
         fun <ValueT> of(value: ValueT): Optional<ValueT> {
             return Optional(value)

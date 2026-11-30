@@ -11,7 +11,6 @@ import io.mgfirefox.stream.transform.pair.PairTransformStream
 interface PairStream<FirstT, SecondT> : ElementStream<Pair<FirstT, SecondT>>,
     PairTransformStream<FirstT, SecondT>, PairFilterStream<FirstT, SecondT>,
     PairOrderStream<FirstT, SecondT>, PairConvertStream<FirstT, SecondT> {
-
     override fun filter(predicate: Predicate<Pair<FirstT, SecondT>>): PairStream<FirstT, SecondT>
     override fun exclude(predicate: Predicate<Pair<FirstT, SecondT>>): PairStream<FirstT, SecondT>
     override fun distinct(): PairStream<FirstT, SecondT>

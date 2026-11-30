@@ -13,7 +13,6 @@ import io.mgfirefox.stream.element.iterable.IterableStream
 abstract class AbstractPairStream<FirstT, SecondT> protected constructor(
     stream: KCStream<Pair<FirstT, SecondT>>
 ) : AbstractElementStream<Pair<FirstT, SecondT>>(stream), PairStream<FirstT, SecondT> {
-
     override fun filter(predicate: Predicate<Pair<FirstT, SecondT>>): PairStream<FirstT, SecondT> {
         return createDerived(this.filter(predicate))
     }

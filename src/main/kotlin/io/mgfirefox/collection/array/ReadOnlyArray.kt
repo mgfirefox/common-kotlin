@@ -6,7 +6,6 @@ import io.mgfirefox.optional.Optional
 
 interface ReadOnlyArray<out ElementT> : ReadOnlyCollection<ElementT>,
     ReadOnlyIndexAccessor<ElementT> {
-
     fun getIndexOf(element: @UnsafeVariance ElementT): Optional<Int>
     fun getLastIndexOf(element: @UnsafeVariance ElementT): Optional<Int>
 

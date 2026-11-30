@@ -10,7 +10,6 @@ import io.mgfirefox.stream.element.pair.PairStream
 
 class DefaultElementStream<ElementT>(stream: KCStream<ElementT>) :
     AbstractElementStream<ElementT>(stream) {
-
     override fun createDerived(stream: ElementStream<ElementT>): ElementStream<ElementT> {
         return stream
     }

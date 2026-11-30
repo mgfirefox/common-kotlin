@@ -1,7 +1,6 @@
 package io.mgfirefox.collection.iterator
 
 class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : Iterator<ElementT> {
-
     override fun hasNext(): Boolean {
         return iterator.hasNext()
     }

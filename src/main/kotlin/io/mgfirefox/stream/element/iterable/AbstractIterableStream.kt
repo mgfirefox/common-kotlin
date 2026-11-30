@@ -11,7 +11,6 @@ import io.mgfirefox.stream.element.pair.PairStream
 abstract class AbstractIterableStream<ElementT> protected constructor(
     private val stream: KCStream<ReadOnlyIterable<ElementT>>
 ) : AbstractElementStream<ReadOnlyIterable<ElementT>>(stream), IterableStream<ElementT> {
-
     override fun flatten(): ElementStream<ElementT> {
         return create(stream.flatten())
     }

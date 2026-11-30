@@ -8,7 +8,6 @@ import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 import io.mgfirefox.stream.transform.pair.PairTransformStream
 
 interface TransformStream<out ElementT> : Stream<ElementT> {
-
     fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): TransformStream<ResultT>
 
     fun <FirstT, SecondT> mapToPair(

@@ -5,7 +5,6 @@ import io.mgfirefox.exception.RuntimeException
 import io.mgfirefox.`object`.throwable.Throwable
 
 open class NotValidException : RuntimeException {
-
     constructor() : this("")
 
     constructor(message: String) : this(message, null)

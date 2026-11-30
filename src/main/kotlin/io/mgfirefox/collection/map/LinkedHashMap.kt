@@ -18,7 +18,6 @@ import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
 
 class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, ValueT> {
-
     private val map: KCLinkedHashMap<KeyT, ValueT> = KCLinkedHashMap(map)
 
     override val count: Int
@@ -155,7 +154,6 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     companion object {
-
         @JvmStatic
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
             val array = TypedArray.of(*elements)
@@ -175,7 +173,6 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
 private class LinkedHashMapCollection<KeyT, ValueT>(
     mapEntries: KCReadOnlySet<KCMapEntry<KeyT, ValueT>>
 ) : KCCollection<Pair<KeyT, ValueT>> {
-
     private val set: KCLinkedHashSet<Pair<KeyT, ValueT>> =
         DefaultElementStream(mapEntries).mapToPair { mapEntry ->
             Pair.fromMapEntry(mapEntry)

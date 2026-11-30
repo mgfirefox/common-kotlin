@@ -4,7 +4,6 @@ import io.mgfirefox.collection.iterable.WriteOnlyIterable
 import io.mgfirefox.`object`.countable.Countable
 
 interface WriteOnlyCollection<in ElementT> : WriteOnlyIterable<ElementT>, Countable {
-
     fun add(element: ElementT)
     fun remove(element: ElementT): Boolean
     fun clear()

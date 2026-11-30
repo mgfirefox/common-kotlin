@@ -10,7 +10,6 @@ import io.mgfirefox.stream.element.pair.PairStream
 
 class DefaultIterableStream<ElementT>(stream: KCStream<ReadOnlyIterable<ElementT>>) :
     AbstractIterableStream<ElementT>(stream) {
-
     override fun createDerived(
         stream: ElementStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT> {

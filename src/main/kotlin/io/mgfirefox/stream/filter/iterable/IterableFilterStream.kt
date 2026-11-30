@@ -5,7 +5,6 @@ import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.filter.FilterStream
 
 interface IterableFilterStream<out ElementT> : FilterStream<ReadOnlyIterable<ElementT>> {
-
     override fun filter(
         predicate: Predicate<ReadOnlyIterable<ElementT>>
     ): IterableFilterStream<ElementT>

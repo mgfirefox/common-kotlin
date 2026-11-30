@@ -14,7 +14,6 @@ import io.mgfirefox.stream.transform.TransformStream
 
 interface ElementStream<ElementT> : Stream<ElementT>, TransformStream<ElementT>,
     FilterStream<ElementT>, OrderStream<ElementT>, ConvertStream<ElementT> {
-
     override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT>
     override fun <FirstT, SecondT> mapToPair(
         mapper: Mapper<ElementT, Pair<FirstT, SecondT>>

@@ -7,7 +7,6 @@ import io.mgfirefox.`object`.accessor.key.ReadOnlyKeyAccessor
 
 interface ReadOnlyMap<KeyT, out ValueT> : ReadOnlyCollection<Pair<KeyT, ValueT>>,
     ReadOnlyKeyAccessor<KeyT, ValueT> {
-
     val keys: ReadOnlySet<KeyT>
     val values: ReadOnlyCollection<ValueT>
 

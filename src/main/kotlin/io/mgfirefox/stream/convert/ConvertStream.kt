@@ -6,7 +6,6 @@ import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.stream.Stream
 
 interface ConvertStream<ElementT> : Stream<ElementT> {
-
     fun toTypedArray(): TypedArray<ElementT>
     fun toArrayList(): ArrayList<ElementT>
     fun toLinkedHashSet(): LinkedHashSet<ElementT>

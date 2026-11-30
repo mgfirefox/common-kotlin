@@ -18,7 +18,6 @@ import io.mgfirefox.stream.element.pair.PairStream
 abstract class AbstractElementStream<ElementT> protected constructor(
     private val stream: KCStream<ElementT>
 ) : ElementStream<ElementT> {
-
     override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT> {
         return create(stream.map(mapper))
     }

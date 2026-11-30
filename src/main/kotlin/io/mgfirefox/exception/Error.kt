@@ -3,7 +3,6 @@ package io.mgfirefox.exception
 import io.mgfirefox.`object`.throwable.Throwable
 
 open class Error : Throwable {
-
     constructor() : this("")
 
     constructor(message: String) : this(message, null)

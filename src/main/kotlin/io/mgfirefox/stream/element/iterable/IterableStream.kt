@@ -11,7 +11,6 @@ import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 interface IterableStream<ElementT> : ElementStream<ReadOnlyIterable<ElementT>>,
     IterableTransformStream<ElementT>, IterableFilterStream<ElementT>,
     IterableOrderStream<ElementT>, IterableConvertStream<ElementT> {
-
     override fun flatten(): ElementStream<ElementT>
 
     override fun filter(

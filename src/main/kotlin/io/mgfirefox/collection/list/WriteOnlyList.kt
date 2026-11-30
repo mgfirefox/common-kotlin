@@ -5,7 +5,6 @@ import io.mgfirefox.`object`.accessor.index.WriteOnlyIndexAccessor
 
 interface WriteOnlyList<ElementT> : WriteOnlyCollection<ElementT>,
     WriteOnlyIndexAccessor<ElementT> {
-
     fun insertAt(index: Int, element: ElementT)
     fun removeAt(index: Int): ElementT
 

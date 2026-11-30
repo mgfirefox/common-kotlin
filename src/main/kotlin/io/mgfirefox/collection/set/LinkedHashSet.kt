@@ -10,7 +10,6 @@ import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
-
     private val set: KCLinkedHashSet<ElementT> = KCLinkedHashSet(set)
 
     override val count: Int
@@ -98,7 +97,6 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     companion object {
-
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): LinkedHashSet<ElementT> {
             val set: KCReadOnlySet<ElementT> = setOf(*elements)

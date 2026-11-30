@@ -6,7 +6,6 @@ import io.mgfirefox.data.pair.Pair
 class MapPairIterator<KeyT, ValueT>(
     private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
 ) : Iterator<Pair<KeyT, ValueT>> {
-
     override fun hasNext(): Boolean {
         return iterator.hasNext()
     }

@@ -12,7 +12,6 @@ import io.mgfirefox.optional.Optional
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
-
     private val list: KCArrayList<ElementT> = KCArrayList(list)
 
     override val count: Int
@@ -153,7 +152,6 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     companion object {
-
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): ArrayList<ElementT> {
             val list: KCReadOnlyList<ElementT> = listOf(*elements)
