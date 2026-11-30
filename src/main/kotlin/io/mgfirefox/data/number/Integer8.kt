@@ -1,0 +1,83 @@
+package io.mgfirefox.data.number
+
+class Integer8 private constructor(private val integer8: KInteger8) : Number, Comparable<Integer8> {
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) {
+            return true
+        }
+
+        if (other !is Number) {
+            return false
+        }
+
+        if (integer8 != other.toInteger8().integer8) {
+            return false
+        }
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        return integer8.hashCode()
+    }
+
+    override fun compareTo(other: Integer8): Int {
+        return integer8.compareTo(other.integer8)
+    }
+
+    override fun unwrapNumber(): KNumber {
+        return unwrapInteger8()
+    }
+
+    fun unwrapInteger8(): KInteger8 {
+        return integer8
+    }
+
+    override fun toString(): String {
+        return integer8.toString()
+    }
+
+    override fun toInteger8(): Integer8 {
+        return this
+    }
+
+    override fun toInteger16(): Integer16 {
+        return Integer16.of(integer8.toShort())
+    }
+
+    override fun toInteger32(): Integer32 {
+        return Integer32.of(integer8.toInt())
+    }
+
+    override fun toInteger64(): Integer64 {
+        return Integer64.of(integer8.toLong())
+    }
+
+    override fun toFloat32(): Float32 {
+        return Float32.of(integer8.toFloat())
+    }
+
+    override fun toFloat64(): Float64 {
+        return Float64.of(integer8.toDouble())
+    }
+
+    companion object {
+
+        @JvmStatic
+        val MIN_VALUE = of(KInteger8.MIN_VALUE)
+
+        @JvmStatic
+        val MAX_VALUE = of(KInteger8.MAX_VALUE)
+
+        @JvmStatic
+        fun of(integer8: KInteger8): Integer8 {
+            return Integer8(integer8)
+        }
+
+        @JvmStatic
+        fun of(integer32: KInteger32): Integer8 {
+            return of(integer32.toByte())
+        }
+    }
+}
