@@ -32,6 +32,10 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
         return of(boolean.not())
     }
 
+    fun unwrapBoolean(): KBoolean {
+        return boolean
+    }
+
     override fun toString(): String {
         return boolean.toString()
     }
