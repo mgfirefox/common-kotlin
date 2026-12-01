@@ -1,13 +1,14 @@
-package io.mgfirefox.data.character
+package io.mgfirefox.data.character.utf
 
 import io.mgfirefox.data.number.Integer32
 
-class Utf16Character private constructor(private val utf16Character: KUtf16Character) : Character {
+class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
+    UtfCharacter {
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
         }
-        if (other !is Character) {
+        if (other !is UtfCharacter) {
             return false
         }
 

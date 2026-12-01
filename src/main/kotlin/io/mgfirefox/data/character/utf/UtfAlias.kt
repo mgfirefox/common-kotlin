@@ -1,4 +1,4 @@
-package io.mgfirefox.data.character
+package io.mgfirefox.data.character.utf
 
 import io.mgfirefox.data.number.KInteger32
 
