@@ -2,6 +2,7 @@ package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.collection.iterator.KCReadOnlyIterator
 import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
@@ -31,9 +32,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     override fun <FirstT, SecondT> mapToPair(
         firstMapper: Mapper<ElementT, FirstT>, secondMapper: Mapper<ElementT, SecondT>
     ): PairStream<FirstT, SecondT> {
-        val pairStream = mapToPair { element -> Pair(firstMapper(element), secondMapper(element)) }
-
-        return pairStream
+        return mapToPair { element -> Pair(firstMapper(element), secondMapper(element)) }
     }
 
     override fun <ResultT> mapToIterable(
@@ -43,9 +42,9 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun <OtherT> zip(other: Stream<OtherT>): PairStream<ElementT, OtherT> {
-        val pairStream = create(stream.zip(other.unwrapStream())).mapToPair { pair -> Pair(pair) }
+        val zippedStream = create(stream.zip(other.unwrapStream())).mapToPair { pair -> Pair(pair) }
 
-        return pairStream
+        return zippedStream
     }
 
     override fun filter(predicate: Predicate<ElementT>): ElementStream<ElementT> {
@@ -53,9 +52,9 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun exclude(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        val streamWithExcludedElements = stream.filterNot(predicate)
+        val streamWithoutExcludedElements = stream.filterNot(predicate)
 
-        return create(streamWithExcludedElements)
+        return create(streamWithoutExcludedElements)
     }
 
     override fun distinct(): ElementStream<ElementT> {
@@ -75,9 +74,9 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun takeUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        val stream = takeWhile { element -> !predicate(element) }
+        val streamWithElementsUntilTrue = takeWhile { element -> !predicate(element) }
 
-        return stream
+        return streamWithElementsUntilTrue
     }
 
     override fun drop(count: Int): ElementStream<ElementT> {
@@ -93,17 +92,21 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun dropUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        val stream = dropWhile { element -> !predicate(element) }
+        val streamWithoutDroppedElementsUntilTrue = dropWhile { element -> !predicate(element) }
 
-        return stream
+        return streamWithoutDroppedElementsUntilTrue
     }
 
     override fun reverse(): ElementStream<ElementT> {
-        return create(stream.reversed())
+        val reversedStream = create(stream.reversed())
+
+        return reversedStream
     }
 
     override fun shuffle(): ElementStream<ElementT> {
-        return create(stream.shuffled())
+        val shuffledStream = create(stream.shuffled())
+
+        return shuffledStream
     }
 
     override fun unwrapStream(): KCStream<ElementT> {
@@ -112,7 +115,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
 
     override fun toFixedArray(): FixedArray<ElementT> {
         val count: Int = stream.count()
-        val iterator: Iterator<ElementT> = stream.iterator()
+        val iterator: KCReadOnlyIterator<ElementT> = stream.iterator()
 
         return FixedArray(count) { iterator.next() }
     }
