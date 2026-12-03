@@ -1,5 +1,7 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.`object`.comparable.Comparable
+
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32> {
     override fun equals(other: Any?): Boolean {
         if (this === other) {

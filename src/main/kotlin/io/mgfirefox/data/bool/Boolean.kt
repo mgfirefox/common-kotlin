@@ -1,5 +1,6 @@
 package io.mgfirefox.data.bool
 
+import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.convertible.StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 

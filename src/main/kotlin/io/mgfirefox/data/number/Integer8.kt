@@ -1,5 +1,7 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.`object`.comparable.Comparable
+
 class Integer8 private constructor(private val integer8: KInteger8) : Number, Comparable<Integer8> {
     override fun equals(other: Any?): Boolean {
         if (this === other) {

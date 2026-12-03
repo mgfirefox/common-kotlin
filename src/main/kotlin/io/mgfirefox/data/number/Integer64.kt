@@ -1,5 +1,7 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.`object`.comparable.Comparable
+
 class Integer64 private constructor(private val integer64: KInteger64) : Number,
     Comparable<Integer64> {
     override fun equals(other: Any?): Boolean {

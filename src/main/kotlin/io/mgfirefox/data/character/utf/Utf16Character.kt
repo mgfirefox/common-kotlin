@@ -1,6 +1,7 @@
 package io.mgfirefox.data.character.utf
 
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character> {
