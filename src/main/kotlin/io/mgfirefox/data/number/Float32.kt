@@ -1,5 +1,7 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32> {
@@ -143,8 +145,12 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         return float32
     }
 
-    override fun toString(): String {
-        return float32.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(float32.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     override fun toInteger8(): Integer8 {

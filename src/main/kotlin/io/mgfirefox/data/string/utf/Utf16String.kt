@@ -41,8 +41,12 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
         return utf16String
     }
 
-    override fun toString(): String {
-        return utf16String
+    override fun toUtf16String(): Utf16String {
+        return this
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     override fun toCharacterArray(): Utf16CharacterArray {

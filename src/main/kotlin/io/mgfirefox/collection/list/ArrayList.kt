@@ -8,6 +8,8 @@ import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.data.optional.Optional
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.ElementStream
@@ -148,8 +150,12 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
         return KCArrayList(list)
     }
 
-    override fun toString(): String {
-        return list.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(list.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

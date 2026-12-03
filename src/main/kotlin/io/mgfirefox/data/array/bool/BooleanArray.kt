@@ -2,16 +2,18 @@ package io.mgfirefox.data.array.bool
 
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
-import io.mgfirefox.`object`.convertible.StringConvertible
+import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
-    IndexAccessor<Boolean>, Container<Boolean>, StringConvertible {
+    IndexAccessor<Boolean>, Container<Boolean>, Utf16StringConvertible {
     override val count: Int
         get() = booleanArray.size
 
@@ -65,8 +67,12 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         return booleanArray
     }
 
-    override fun toString(): String {
-        return booleanArray.contentToString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(booleanArray.contentToString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

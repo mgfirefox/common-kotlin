@@ -1,6 +1,8 @@
 package io.mgfirefox.data.array.character.utf
 
 import io.mgfirefox.data.character.utf.Utf16Character
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
@@ -61,8 +63,12 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
         return utf16CharacterArray
     }
 
-    override fun toString(): String {
-        return utf16CharacterArray.contentToString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(utf16CharacterArray.contentToString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

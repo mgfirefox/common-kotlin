@@ -1,9 +1,9 @@
 package io.mgfirefox.data.number
 
-import io.mgfirefox.`object`.convertible.StringConvertible
+import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 
-interface Number : Equatable, StringConvertible {
+interface Number : Equatable, Utf16StringConvertible {
     fun unwrapNumber(): KNumber
 
     fun toInteger8(): Integer8

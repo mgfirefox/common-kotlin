@@ -5,6 +5,8 @@ import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.data.optional.Optional
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.stream.KCStream
@@ -109,8 +111,12 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return KFixedArray(array.unwrapArray().toList())
     }
 
-    override fun toString(): String {
-        return array.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(array.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

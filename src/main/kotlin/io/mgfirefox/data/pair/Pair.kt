@@ -1,10 +1,12 @@
 package io.mgfirefox.data.pair
 
-import io.mgfirefox.`object`.convertible.StringConvertible
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 
 class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Equatable,
-    StringConvertible {
+    Utf16StringConvertible {
     constructor(pair: KPair<FirstT, SecondT>) : this(pair.first, pair.second)
 
     override fun equals(other: Any?): Boolean {
@@ -36,8 +38,12 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
         return KPair(first, second)
     }
 
-    override fun toString(): String {
-        return "($first, $second)"
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of("($first, $second)")
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object

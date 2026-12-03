@@ -1,6 +1,8 @@
 package io.mgfirefox.data.character.utf
 
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf32Character private constructor(private val utf32Character: KUtf32Character) :
@@ -32,8 +34,12 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
         return utf32Character
     }
 
-    override fun toString(): String {
-        return utf32Character.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(utf32Character.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     override fun toUtf16Character(): Utf16Character {

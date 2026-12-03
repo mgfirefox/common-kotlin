@@ -1,11 +1,13 @@
 package io.mgfirefox.data.bool
 
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
-import io.mgfirefox.`object`.convertible.StringConvertible
+import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
-    StringConvertible {
+    Utf16StringConvertible {
     override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
@@ -37,8 +39,12 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
         return boolean
     }
 
-    override fun toString(): String {
-        return boolean.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(boolean.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

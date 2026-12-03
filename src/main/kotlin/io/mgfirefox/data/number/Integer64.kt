@@ -1,5 +1,7 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Integer64 private constructor(private val integer64: KInteger64) : Number,
@@ -172,8 +174,12 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return integer64
     }
 
-    override fun toString(): String {
-        return integer64.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(integer64.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     override fun toInteger8(): Integer8 {

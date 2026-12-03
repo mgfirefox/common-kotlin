@@ -14,6 +14,8 @@ import io.mgfirefox.collection.iterator.MapPairIterator
 import io.mgfirefox.collection.set.*
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
@@ -151,8 +153,12 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         return KCLinkedHashMap(map)
     }
 
-    override fun toString(): String {
-        return map.toString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(map.toString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {

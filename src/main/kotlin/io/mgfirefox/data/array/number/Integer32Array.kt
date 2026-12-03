@@ -1,6 +1,8 @@
 package io.mgfirefox.data.array.number
 
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
@@ -61,8 +63,12 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
         return integer32Array
     }
 
-    override fun toString(): String {
-        return integer32Array.contentToString()
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of(integer32Array.contentToString())
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
     }
 
     companion object {
