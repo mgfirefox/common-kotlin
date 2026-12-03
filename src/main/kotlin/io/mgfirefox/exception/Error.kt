@@ -1,16 +1,24 @@
 package io.mgfirefox.exception
 
-open class Error private constructor(
-    final override val message: String, final override val innerCause: Throwable?
-) : KError(message, innerCause?.unwrapThrowable()), Throwable {
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
+
+open class Error(
+    final override val utf16Message: Utf16String, final override val innerCause: Throwable?
+) : KError(utf16Message.unwrapUtf16String(), innerCause?.unwrapThrowable()), Throwable {
+    final override val message: KUtf16String
+        get() = utf16Message.unwrapUtf16String()
     final override val cause: KThrowable?
         get() = innerCause?.unwrapThrowable()
 
-    constructor() : this("")
+    constructor() : this(Utf16String.EMPTY)
 
-    constructor(message: String) : this(message, null)
+    constructor(utf16Message: Utf16String) : this(utf16Message, null)
 
-    constructor(error: KError) : this(error.message ?: "", error.cause?.let { Throwable.of(it) })
+    constructor(innerCause: Throwable?) : this(Utf16String.EMPTY, innerCause)
+
+    constructor(error: KError) : this(Utf16String.of(error.message ?: ""),
+        error.cause?.let { Throwable.of(it) })
 
     override fun unwrapThrowable(): KThrowable {
         return this

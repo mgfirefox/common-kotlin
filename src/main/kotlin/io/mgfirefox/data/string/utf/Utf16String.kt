@@ -57,6 +57,9 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
     companion object {
         @JvmStatic
+        val EMPTY = of("")
+
+        @JvmStatic
         fun of(utf16String: KUtf16String): Utf16String {
             return Utf16String(utf16String)
         }

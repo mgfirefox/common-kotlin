@@ -1,7 +1,9 @@
 package io.mgfirefox.exception
 
+import io.mgfirefox.data.string.utf.Utf16String
+
 sealed interface Throwable {
-    val message: String
+    val utf16Message: Utf16String
     val innerCause: Throwable?
 
     fun unwrapThrowable(): KThrowable
