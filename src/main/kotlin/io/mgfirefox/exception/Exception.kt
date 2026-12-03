@@ -1,19 +1,21 @@
 package io.mgfirefox.exception
 
-import io.mgfirefox.`object`.throwable.Throwable
+open class Exception(
+    final override val message: String, final override val innerCause: Throwable?
+) : KException(message, innerCause?.unwrapThrowable()), Throwable {
+    final override val cause: KThrowable?
+        get() = innerCause?.unwrapThrowable()
 
-open class Exception : Throwable {
     constructor() : this("")
 
     constructor(message: String) : this(message, null)
 
-    constructor(cause: Throwable?) : this("", cause)
+    constructor(innerCause: Throwable?) : this("", innerCause)
 
-    constructor(message: String, cause: Throwable?) : super(message, cause)
+    constructor(exception: KException) : this(exception.message ?: "",
+        exception.cause?.let { Throwable.of(it) })
 
-    constructor(exception: KException) : super(exception)
-
-    fun unwrapException(): KException {
-        return KException(message, cause)
+    override fun unwrapThrowable(): KThrowable {
+        return this
     }
 }
