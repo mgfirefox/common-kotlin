@@ -10,10 +10,10 @@ import io.mgfirefox.`object`.convertible.StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
 
-class BooleanArray(private val array: KBooleanArray) : Countable, Equatable, IndexAccessor<Boolean>,
-    Container<Boolean>, StringConvertible {
+class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
+    IndexAccessor<Boolean>, Container<Boolean>, StringConvertible {
     override val count: Int
-        get() = array.size
+        get() = booleanArray.size
 
     constructor(count: Int, initializer: Initializer<Boolean>) : this(
         KBooleanArray(count) { index -> initializer(index).unwrapBoolean() })
@@ -26,7 +26,7 @@ class BooleanArray(private val array: KBooleanArray) : Countable, Equatable, Ind
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!booleanArray.contentEquals(other.booleanArray)) {
             return false
         }
 
@@ -34,7 +34,7 @@ class BooleanArray(private val array: KBooleanArray) : Countable, Equatable, Ind
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return booleanArray.contentHashCode()
     }
 
     override fun get(index: Int): Boolean {
@@ -42,7 +42,7 @@ class BooleanArray(private val array: KBooleanArray) : Countable, Equatable, Ind
             throw IndexNotValidException(index, count)
         }
 
-        return Boolean.of(array[index])
+        return Boolean.of(booleanArray[index])
     }
 
     override fun set(index: Int, element: Boolean) {
@@ -50,23 +50,23 @@ class BooleanArray(private val array: KBooleanArray) : Countable, Equatable, Ind
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapBoolean()
+        booleanArray[index] = element.unwrapBoolean()
     }
 
     override fun contains(element: Boolean): KBoolean {
-        return element.unwrapBoolean() in array
+        return element.unwrapBoolean() in booleanArray
     }
 
     private fun isIndexValid(index: Int): KBoolean {
-        return index in array.indices
+        return index in booleanArray.indices
     }
 
     fun unwrapBooleanArray(): KBooleanArray {
-        return array
+        return booleanArray
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return booleanArray.contentToString()
     }
 
     companion object {

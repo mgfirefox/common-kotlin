@@ -6,10 +6,10 @@ import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
-class Integer32Array(private val array: KInteger32Array) : NumberArray, IndexAccessor<Integer32>,
-    Container<Integer32> {
+class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
+    IndexAccessor<Integer32>, Container<Integer32> {
     override val count: Int
-        get() = array.size
+        get() = integer32Array.size
 
     constructor(count: Int, initializer: Initializer<Integer32>) : this(
         KInteger32Array(count) { index -> initializer(index).unwrapInteger32() })
@@ -22,7 +22,7 @@ class Integer32Array(private val array: KInteger32Array) : NumberArray, IndexAcc
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!integer32Array.contentEquals(other.integer32Array)) {
             return false
         }
 
@@ -30,7 +30,7 @@ class Integer32Array(private val array: KInteger32Array) : NumberArray, IndexAcc
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return integer32Array.contentHashCode()
     }
 
     override fun get(index: Int): Integer32 {
@@ -38,7 +38,7 @@ class Integer32Array(private val array: KInteger32Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        return Integer32.of(array[index])
+        return Integer32.of(integer32Array[index])
     }
 
     override fun set(index: Int, element: Integer32) {
@@ -46,23 +46,23 @@ class Integer32Array(private val array: KInteger32Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapInteger32()
+        integer32Array[index] = element.unwrapInteger32()
     }
 
     override fun contains(element: Integer32): Boolean {
-        return element.unwrapInteger32() in array
+        return element.unwrapInteger32() in integer32Array
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in integer32Array.indices
     }
 
     fun unwrapInteger32Array(): KInteger32Array {
-        return array
+        return integer32Array
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return integer32Array.contentToString()
     }
 
     companion object {

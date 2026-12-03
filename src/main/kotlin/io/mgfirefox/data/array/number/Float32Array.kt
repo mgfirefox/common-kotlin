@@ -6,10 +6,10 @@ import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
-class Float32Array(private val array: KFloat32Array) : NumberArray, IndexAccessor<Float32>,
+class Float32Array(private val float32Array: KFloat32Array) : NumberArray, IndexAccessor<Float32>,
     Container<Float32> {
     override val count: Int
-        get() = array.size
+        get() = float32Array.size
 
     constructor(count: Int, initializer: Initializer<Float32>) : this(
         KFloat32Array(count) { index -> initializer(index).unwrapFloat32() })
@@ -22,7 +22,7 @@ class Float32Array(private val array: KFloat32Array) : NumberArray, IndexAccesso
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!float32Array.contentEquals(other.float32Array)) {
             return false
         }
 
@@ -30,7 +30,7 @@ class Float32Array(private val array: KFloat32Array) : NumberArray, IndexAccesso
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return float32Array.contentHashCode()
     }
 
     override fun get(index: Int): Float32 {
@@ -38,7 +38,7 @@ class Float32Array(private val array: KFloat32Array) : NumberArray, IndexAccesso
             throw IndexNotValidException(index, count)
         }
 
-        return Float32.of(array[index])
+        return Float32.of(float32Array[index])
     }
 
     override fun set(index: Int, element: Float32) {
@@ -46,23 +46,23 @@ class Float32Array(private val array: KFloat32Array) : NumberArray, IndexAccesso
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapFloat32()
+        float32Array[index] = element.unwrapFloat32()
     }
 
     override fun contains(element: Float32): Boolean {
-        return array.any { it == element.unwrapFloat32() }
+        return float32Array.any { it == element.unwrapFloat32() }
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in float32Array.indices
     }
 
     fun unwrapFloat32Array(): KFloat32Array {
-        return array
+        return float32Array
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return float32Array.contentToString()
     }
 
     companion object {

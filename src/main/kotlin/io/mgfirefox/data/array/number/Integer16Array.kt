@@ -6,10 +6,10 @@ import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
-class Integer16Array(private val array: KInteger16Array) : NumberArray, IndexAccessor<Integer16>,
-    Container<Integer16> {
+class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
+    IndexAccessor<Integer16>, Container<Integer16> {
     override val count: Int
-        get() = array.size
+        get() = integer16Array.size
 
     constructor(count: Int, initializer: Initializer<Integer16>) : this(
         KInteger16Array(count) { index -> initializer(index).unwrapInteger16() })
@@ -22,7 +22,7 @@ class Integer16Array(private val array: KInteger16Array) : NumberArray, IndexAcc
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!integer16Array.contentEquals(other.integer16Array)) {
             return false
         }
 
@@ -30,7 +30,7 @@ class Integer16Array(private val array: KInteger16Array) : NumberArray, IndexAcc
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return integer16Array.contentHashCode()
     }
 
     override fun get(index: Int): Integer16 {
@@ -38,7 +38,7 @@ class Integer16Array(private val array: KInteger16Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        return Integer16.of(array[index])
+        return Integer16.of(integer16Array[index])
     }
 
     override fun set(index: Int, element: Integer16) {
@@ -46,23 +46,23 @@ class Integer16Array(private val array: KInteger16Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapInteger16()
+        integer16Array[index] = element.unwrapInteger16()
     }
 
     override fun contains(element: Integer16): Boolean {
-        return element.unwrapInteger16() in array
+        return element.unwrapInteger16() in integer16Array
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in integer16Array.indices
     }
 
     fun unwrapInteger16Array(): KInteger16Array {
-        return array
+        return integer16Array
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return integer16Array.contentToString()
     }
 
     companion object {

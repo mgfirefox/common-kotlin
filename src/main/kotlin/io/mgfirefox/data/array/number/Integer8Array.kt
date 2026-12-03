@@ -6,10 +6,10 @@ import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
-class Integer8Array(private val array: KInteger8Array) : NumberArray, IndexAccessor<Integer8>,
-    Container<Integer8> {
+class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
+    IndexAccessor<Integer8>, Container<Integer8> {
     override val count: Int
-        get() = array.size
+        get() = integer8Array.size
 
     constructor(count: Int, initializer: Initializer<Integer8>) : this(
         KInteger8Array(count) { index -> initializer(index).unwrapInteger8() })
@@ -22,7 +22,7 @@ class Integer8Array(private val array: KInteger8Array) : NumberArray, IndexAcces
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!integer8Array.contentEquals(other.integer8Array)) {
             return false
         }
 
@@ -30,7 +30,7 @@ class Integer8Array(private val array: KInteger8Array) : NumberArray, IndexAcces
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return integer8Array.contentHashCode()
     }
 
     override fun get(index: Int): Integer8 {
@@ -38,7 +38,7 @@ class Integer8Array(private val array: KInteger8Array) : NumberArray, IndexAcces
             throw IndexNotValidException(index, count)
         }
 
-        return Integer8.of(array[index])
+        return Integer8.of(integer8Array[index])
     }
 
     override fun set(index: Int, element: Integer8) {
@@ -46,23 +46,23 @@ class Integer8Array(private val array: KInteger8Array) : NumberArray, IndexAcces
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapInteger8()
+        integer8Array[index] = element.unwrapInteger8()
     }
 
     override fun contains(element: Integer8): Boolean {
-        return element.unwrapInteger8() in array
+        return element.unwrapInteger8() in integer8Array
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in integer8Array.indices
     }
 
     fun unwrapInteger8Array(): KInteger8Array {
-        return array
+        return integer8Array
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return integer8Array.contentToString()
     }
 
     companion object {

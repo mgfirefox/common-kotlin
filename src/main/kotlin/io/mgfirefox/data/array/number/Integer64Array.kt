@@ -6,10 +6,10 @@ import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
-class Integer64Array(private val array: KInteger64Array) : NumberArray, IndexAccessor<Integer64>,
-    Container<Integer64> {
+class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
+    IndexAccessor<Integer64>, Container<Integer64> {
     override val count: Int
-        get() = array.size
+        get() = integer64Array.size
 
     constructor(count: Int, initializer: Initializer<Integer64>) : this(
         KInteger64Array(count) { index -> initializer(index).unwrapInteger64() })
@@ -22,7 +22,7 @@ class Integer64Array(private val array: KInteger64Array) : NumberArray, IndexAcc
             return false
         }
 
-        if (!array.contentEquals(other.array)) {
+        if (!integer64Array.contentEquals(other.integer64Array)) {
             return false
         }
 
@@ -30,7 +30,7 @@ class Integer64Array(private val array: KInteger64Array) : NumberArray, IndexAcc
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return integer64Array.contentHashCode()
     }
 
     override fun get(index: Int): Integer64 {
@@ -38,7 +38,7 @@ class Integer64Array(private val array: KInteger64Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        return Integer64.of(array[index])
+        return Integer64.of(integer64Array[index])
     }
 
     override fun set(index: Int, element: Integer64) {
@@ -46,23 +46,23 @@ class Integer64Array(private val array: KInteger64Array) : NumberArray, IndexAcc
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element.unwrapInteger64()
+        integer64Array[index] = element.unwrapInteger64()
     }
 
     override fun contains(element: Integer64): Boolean {
-        return element.unwrapInteger64() in array
+        return element.unwrapInteger64() in integer64Array
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in integer64Array.indices
     }
 
     fun unwrapInteger64Array(): KInteger64Array {
-        return array
+        return integer64Array
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return integer64Array.contentToString()
     }
 
     companion object {
