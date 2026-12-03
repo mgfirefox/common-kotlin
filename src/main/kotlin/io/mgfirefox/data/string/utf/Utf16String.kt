@@ -1,5 +1,6 @@
 package io.mgfirefox.data.string.utf
 
+import io.mgfirefox.data.array.character.utf.KUtf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.`object`.comparable.Comparable
@@ -41,7 +42,9 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     override fun toCharacterArray(): Utf16CharacterArray {
-        return Utf16CharacterArray(utf16String.toCharArray())
+        val utf16CharacterArray: KUtf16CharacterArray = utf16String.toCharArray()
+
+        return Utf16CharacterArray(utf16CharacterArray)
     }
 
     companion object {
