@@ -4,9 +4,9 @@ import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
+import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
-import io.mgfirefox.optional.Optional
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
 

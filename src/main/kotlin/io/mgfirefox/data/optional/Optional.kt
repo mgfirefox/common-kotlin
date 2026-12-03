@@ -1,6 +1,6 @@
-package io.mgfirefox.optional
+package io.mgfirefox.data.optional
 
-import io.mgfirefox.exception.optional.EmptyValueException
+import io.mgfirefox.exception.data.optional.EmptyValueException
 
 class Optional<out ValueT> private constructor(val hasValue: Boolean, private val _value: ValueT?) {
     val value: ValueT

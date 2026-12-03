@@ -1,8 +1,8 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.ReadOnlyCollection
+import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.`object`.accessor.index.ReadOnlyIndexAccessor
-import io.mgfirefox.optional.Optional
 
 interface ReadOnlyArray<out ElementT> : ReadOnlyCollection<ElementT>,
     ReadOnlyIndexAccessor<ElementT> {

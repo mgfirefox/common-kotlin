@@ -1,4 +1,4 @@
-package io.mgfirefox.exception.optional
+package io.mgfirefox.exception.data.optional
 
 import io.mgfirefox.exception.RuntimeException
 

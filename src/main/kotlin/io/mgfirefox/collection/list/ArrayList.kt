@@ -7,8 +7,8 @@ import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
+import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
-import io.mgfirefox.optional.Optional
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
