@@ -37,6 +37,10 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
         return Utf16Character.of(utf16String[index])
     }
 
+    fun unwrapUtf16String(): KUtf16String {
+        return utf16String
+    }
+
     override fun toString(): String {
         return utf16String
     }
