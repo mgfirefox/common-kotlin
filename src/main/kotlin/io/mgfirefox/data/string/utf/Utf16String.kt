@@ -1,0 +1,62 @@
+package io.mgfirefox.data.string.utf
+
+import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
+import io.mgfirefox.data.character.utf.Utf16Character
+
+class Utf16String private constructor(private val utf16String: KUtf16String) :
+    UtfString<Utf16Character, Utf16CharacterArray> {
+    override val count: Int
+        get() = utf16String.length
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) {
+            return true
+        }
+        if (other !is Utf16String) {
+            return false
+        }
+
+        if (utf16String != other.utf16String) {
+            return false
+        }
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        return utf16String.hashCode()
+    }
+
+    override fun get(index: Int): Utf16Character {
+        return Utf16Character.of(utf16String[index])
+    }
+
+    override fun toString(): String {
+        return utf16String
+    }
+
+    override fun toCharacterArray(): Utf16CharacterArray {
+        return Utf16CharacterArray(utf16String.toCharArray())
+    }
+
+    companion object {
+        @JvmStatic
+        fun of(utf16String: KUtf16String): Utf16String {
+            return Utf16String(utf16String)
+        }
+
+        @JvmStatic
+        fun of(vararg characters: Utf16Character): Utf16String {
+            val array = Utf16CharacterArray(characters.size) { index -> characters[index] }
+
+            return from(array)
+        }
+
+        @JvmStatic
+        fun from(characterArray: Utf16CharacterArray): Utf16String {
+            val string: KUtf16String = String(characterArray.unwrapUtf16CharacterArray())
+
+            return of(string)
+        }
+    }
+}
