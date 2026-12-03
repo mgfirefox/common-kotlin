@@ -4,7 +4,7 @@ import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.character.utf.Utf16Character
 
 class Utf16String private constructor(private val utf16String: KUtf16String) :
-    UtfString<Utf16Character, Utf16CharacterArray> {
+    UtfString<Utf16Character, Utf16CharacterArray>, Comparable<Utf16String> {
     override val count: Int
         get() = utf16String.length
 
@@ -25,6 +25,10 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
     override fun hashCode(): Int {
         return utf16String.hashCode()
+    }
+
+    override fun compareTo(other: Utf16String): Int {
+        return utf16String.compareTo(other.utf16String)
     }
 
     override fun get(index: Int): Utf16Character {

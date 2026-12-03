@@ -3,7 +3,7 @@ package io.mgfirefox.data.character.utf
 import io.mgfirefox.data.number.Integer32
 
 class Utf32Character private constructor(private val utf32Character: KUtf32Character) :
-    UtfCharacter {
+    UtfCharacter, Comparable<Utf32Character> {
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -21,6 +21,10 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
 
     override fun hashCode(): Int {
         return utf32Character.hashCode()
+    }
+
+    override fun compareTo(other: Utf32Character): Int {
+        return utf32Character.compareTo(other.utf32Character)
     }
 
     fun unwrapUtf32Character(): KUtf32Character {
