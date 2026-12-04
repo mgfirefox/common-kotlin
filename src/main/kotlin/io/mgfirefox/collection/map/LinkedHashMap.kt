@@ -4,6 +4,7 @@ import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
+import io.mgfirefox.collection.array.Array
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
@@ -16,6 +17,7 @@ import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
+import io.mgfirefox.stream.element.pair.PairStream
 
 class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, ValueT> {
     private val map: KCLinkedHashMap<KeyT, ValueT> = KCLinkedHashMap(map)
@@ -156,7 +158,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     companion object {
         @JvmStatic
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
-            val array = FixedArray.of(*elements)
+            val array: Array<Pair<KeyT, ValueT>> = FixedArray.of(*elements)
 
             return from(array)
         }
@@ -165,7 +167,9 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         fun <KeyT, ValueT> from(
             iterable: ReadOnlyIterable<Pair<KeyT, ValueT>>
         ): LinkedHashMap<KeyT, ValueT> {
-            return DefaultPairStream.from(iterable).toLinkedHashMap()
+            val stream: PairStream<KeyT, ValueT> = DefaultPairStream(iterable)
+
+            return stream.toLinkedHashMap()
         }
     }
 }

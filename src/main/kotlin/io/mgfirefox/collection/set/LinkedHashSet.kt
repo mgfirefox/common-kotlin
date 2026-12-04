@@ -8,6 +8,7 @@ import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.element.ElementStream
 
 class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     private val set: KCLinkedHashSet<ElementT> = KCLinkedHashSet(set)
@@ -106,7 +107,9 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): LinkedHashSet<ElementT> {
-            return DefaultElementStream.from(iterable).toLinkedHashSet()
+            val stream: ElementStream<ElementT> = DefaultElementStream(iterable)
+
+            return stream.toLinkedHashSet()
         }
     }
 }

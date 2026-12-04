@@ -10,6 +10,7 @@ import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.element.ElementStream
 
 class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     private val list: KCArrayList<ElementT> = KCArrayList(list)
@@ -161,7 +162,9 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): ArrayList<ElementT> {
-            return DefaultElementStream.from(iterable).toArrayList()
+            val stream: ElementStream<ElementT> = DefaultElementStream(iterable)
+
+            return stream.toArrayList()
         }
     }
 }

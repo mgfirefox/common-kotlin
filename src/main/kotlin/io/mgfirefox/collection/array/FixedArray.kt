@@ -9,6 +9,7 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.element.ElementStream
 import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
 class FixedArray<ElementT> private constructor(private val array: ObjectArray<ElementT>) :
@@ -125,7 +126,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): FixedArray<ElementT> {
-            return DefaultElementStream(iterable).toFixedArray()
+            val elementStream: ElementStream<ElementT> = DefaultElementStream(iterable)
+
+            return elementStream.toFixedArray()
         }
     }
 }
