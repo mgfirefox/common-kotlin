@@ -3,6 +3,7 @@ package io.mgfirefox.data.array.bool
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -23,23 +24,31 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
             initializer(Integer32.of(index)).unwrapBoolean()
         })
 
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is BooleanArray) {
-            return false
+            return Boolean.FALSE
         }
 
         if (!booleanArray.contentEquals(other.booleanArray)) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return booleanArray.contentHashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(booleanArray.contentHashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun get(index: Integer32): Boolean {

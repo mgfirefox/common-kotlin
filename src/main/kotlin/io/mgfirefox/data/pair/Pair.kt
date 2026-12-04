@@ -1,6 +1,9 @@
 package io.mgfirefox.data.pair
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
+import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
@@ -10,29 +13,37 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     Utf16StringConvertible {
     constructor(pair: KPair<FirstT, SecondT>) : this(pair.first, pair.second)
 
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is Pair<*, *>) {
-            return false
+            return Boolean.FALSE
         }
 
         if (first != other.first) {
-            return false
+            return Boolean.FALSE
         }
         if (second != other.second) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        var result = first.hashCode()
-        result = 31 * result + second.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
 
-        return result
+    override fun getHashCode(): Integer32 {
+        var hashCode = Integer32.of(31) * Integer32.of(first.hashCode())
+        hashCode += Integer32.of(second.hashCode())
+
+        return hashCode
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     fun unwrapPair(): KPair<FirstT, SecondT> {

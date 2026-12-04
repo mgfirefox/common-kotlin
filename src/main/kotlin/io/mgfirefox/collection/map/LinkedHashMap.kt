@@ -11,7 +11,10 @@ import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.collection.iterator.KCIterator
 import io.mgfirefox.collection.iterator.MapPairIterator
-import io.mgfirefox.collection.set.*
+import io.mgfirefox.collection.set.KCLinkedHashSet
+import io.mgfirefox.collection.set.KCReadOnlySet
+import io.mgfirefox.collection.set.LinkedHashSet
+import io.mgfirefox.collection.set.ReadOnlySet
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -36,23 +39,31 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     override val values: ReadOnlyCollection<ValueT>
         get() = DefaultElementStream(map.values).toArrayList()
 
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is Map<*, *>) {
-            return false
+            return Boolean.FALSE
         }
 
         if (map != other.unwrapMap()) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return map.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(map.hashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun get(key: KeyT): ValueT {
@@ -199,18 +210,18 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
         if (this === other) {
             return true
         }
-        if (other !is KCSet<*>) {
+        if (other !is KCCollection<*>) {
             return false
         }
 
-        if (set != other) {
+        if (set != other.toSet()) {
             return false
         }
 
-        return true
+        return false
     }
 
-    override fun hashCode(): Int {
+    override fun hashCode(): KInteger32 {
         return set.hashCode()
     }
 

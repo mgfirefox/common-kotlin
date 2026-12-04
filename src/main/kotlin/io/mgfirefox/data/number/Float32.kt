@@ -1,29 +1,38 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32> {
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
 
         if (other !is Number) {
-            return false
+            return Boolean.FALSE
         }
 
         if (float32 != other.toFloat32().float32) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return float32.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(float32.hashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun compareWith(other: Float32): Integer32 {

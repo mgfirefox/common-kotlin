@@ -4,6 +4,7 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf32Character
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -21,23 +22,31 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
             initializer(Integer32.of(index)).unwrapUtf32Character()
         })
 
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is Utf32CharacterArray) {
-            return false
+            return Boolean.FALSE
         }
 
         if (!utf32CharacterArray.contentEquals(other.utf32CharacterArray)) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return utf32CharacterArray.contentHashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(utf32CharacterArray.contentHashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun get(index: Integer32): Utf32Character {

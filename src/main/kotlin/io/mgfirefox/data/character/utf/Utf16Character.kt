@@ -1,30 +1,40 @@
 package io.mgfirefox.data.character.utf
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character> {
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is UtfCharacter) {
-            return false
+            return Boolean.FALSE
         }
 
         if (utf16Character != other.toUtf16Character().utf16Character) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return utf16Character.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(utf16Character.hashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun compareWith(other: Utf16Character): Integer32 {

@@ -4,6 +4,7 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Float64
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -21,23 +22,31 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
             initializer(Integer32.of(index)).unwrapFloat64()
         })
 
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
         if (other !is Float64Array) {
-            return false
+            return Boolean.FALSE
         }
 
         if (!float64Array.contentEquals(other.float64Array)) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return float64Array.contentHashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(float64Array.contentHashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun get(index: Integer32): Float64 {

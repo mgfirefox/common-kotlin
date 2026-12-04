@@ -1,5 +1,6 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -7,24 +8,32 @@ import io.mgfirefox.`object`.comparable.Comparable
 
 class Integer16 private constructor(private val integer16: KInteger16) : Number,
     Comparable<Integer16> {
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return Boolean.TRUE
         }
 
         if (other !is Number) {
-            return false
+            return Boolean.FALSE
         }
 
         if (integer16 != other.toInteger16().integer16) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
-    override fun hashCode(): Int {
-        return integer16.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(integer16.hashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun compareWith(other: Integer16): Integer32 {

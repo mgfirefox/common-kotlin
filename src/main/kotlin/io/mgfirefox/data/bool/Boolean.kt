@@ -1,6 +1,7 @@
 package io.mgfirefox.data.bool
 
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
@@ -9,23 +10,31 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
     Utf16StringConvertible {
-    override fun equals(other: Any?): KBoolean {
+    override fun isEqual(other: Any?): Boolean {
         if (this === other) {
-            return true
+            return TRUE
         }
         if (other !is Boolean) {
-            return false
+            return FALSE
         }
 
         if (boolean != other.boolean) {
-            return false
+            return FALSE
         }
 
-        return true
+        return TRUE
     }
 
-    override fun hashCode(): Int {
-        return boolean.hashCode()
+    override fun equals(other: Any?): KBoolean {
+        return isEqual(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        return Integer32.of(boolean.hashCode())
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
     }
 
     override fun compareWith(other: Boolean): Integer32 {
