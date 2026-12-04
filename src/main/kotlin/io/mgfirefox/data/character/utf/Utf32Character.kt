@@ -26,8 +26,8 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
         return utf32Character.hashCode()
     }
 
-    override fun compareTo(other: Utf32Character): Int {
-        return utf32Character.compareTo(other.utf32Character)
+    override fun compareWith(other: Utf32Character): Integer32 {
+        return Integer32.of(utf32Character.compareTo(other.utf32Character))
     }
 
     fun unwrapUtf32Character(): KUtf32Character {

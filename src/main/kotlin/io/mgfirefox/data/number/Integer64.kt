@@ -26,20 +26,8 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return integer64.hashCode()
     }
 
-    operator fun compareTo(other: Integer32): Int {
-        return integer64.compareTo(other.unwrapInteger32())
-    }
-
-    override fun compareTo(other: Integer64): Int {
-        return integer64.compareTo(other.integer64)
-    }
-
-    operator fun compareTo(other: Float32): Int {
-        return integer64.compareTo(other.unwrapFloat32())
-    }
-
-    operator fun compareTo(other: Float64): Int {
-        return integer64.compareTo(other.unwrapFloat64())
+    override fun compareWith(other: Integer64): Integer32 {
+        return Integer32.of(integer64.compareTo(other.integer64))
     }
 
     operator fun unaryPlus(): Integer64 {

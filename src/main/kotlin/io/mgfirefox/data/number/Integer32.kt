@@ -26,20 +26,8 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return integer32.hashCode()
     }
 
-    override fun compareTo(other: Integer32): Int {
-        return integer32.compareTo(other.integer32)
-    }
-
-    operator fun compareTo(other: Integer64): Int {
-        return integer32.compareTo(other.unwrapInteger64())
-    }
-
-    operator fun compareTo(other: Float32): Int {
-        return integer32.compareTo(other.unwrapFloat32())
-    }
-
-    operator fun compareTo(other: Float64): Int {
-        return integer32.compareTo(other.unwrapFloat64())
+    override fun compareWith(other: Integer32): Integer32 {
+        return of(integer32.compareTo(other.integer32))
     }
 
     operator fun unaryPlus(): Integer32 {

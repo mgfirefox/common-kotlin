@@ -25,20 +25,8 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         return float32.hashCode()
     }
 
-    operator fun compareTo(other: Integer32): Int {
-        return float32.compareTo(other.unwrapInteger32())
-    }
-
-    operator fun compareTo(other: Integer64): Int {
-        return float32.compareTo(other.unwrapInteger64())
-    }
-
-    override fun compareTo(other: Float32): Int {
-        return float32.compareTo(other.float32)
-    }
-
-    operator fun compareTo(other: Float64): Int {
-        return float32.compareTo(other.unwrapFloat64())
+    override fun compareWith(other: Float32): Integer32 {
+        return Integer32.of(float32.compareTo(other.float32))
     }
 
     operator fun unaryPlus(): Float32 {

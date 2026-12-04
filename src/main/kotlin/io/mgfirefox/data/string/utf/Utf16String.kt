@@ -30,8 +30,8 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
         return utf16String.hashCode()
     }
 
-    override fun compareTo(other: Utf16String): Int {
-        return utf16String.compareTo(other.utf16String)
+    override fun compareWith(other: Utf16String): Integer32 {
+        return Integer32.of(utf16String.compareTo(other.utf16String))
     }
 
     override fun get(index: Integer32): Utf16Character {

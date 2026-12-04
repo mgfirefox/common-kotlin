@@ -26,8 +26,8 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
         return integer16.hashCode()
     }
 
-    override fun compareTo(other: Integer16): Int {
-        return integer16.compareTo(other.integer16)
+    override fun compareWith(other: Integer16): Integer32 {
+        return Integer32.of(integer16.compareTo(other.integer16))
     }
 
     override fun unwrapNumber(): KNumber {
