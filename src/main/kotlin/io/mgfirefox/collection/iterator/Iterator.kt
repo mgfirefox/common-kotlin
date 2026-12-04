@@ -1,4 +1,5 @@
 package io.mgfirefox.collection.iterator
 
-interface Iterator<ElementT> : KCIterator<ElementT>, ReadOnlyIterator<ElementT>,
-    WriteOnlyIterator<ElementT>
+interface Iterator<ElementT> : ReadOnlyIterator<ElementT>, WriteOnlyIterator<ElementT> {
+    fun unwrapIterator(): KCIterator<ElementT>
+}

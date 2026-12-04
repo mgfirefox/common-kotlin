@@ -23,7 +23,15 @@ class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : It
         iterator.remove()
     }
 
+    override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT> {
+        return unwrapIterator()
+    }
+
     override fun unwrapWriteOnlyIterator(): KCWriteOnlyIterator<ElementT> {
+        return unwrapIterator()
+    }
+
+    override fun unwrapIterator(): KCIterator<ElementT> {
         return iterator
     }
 }

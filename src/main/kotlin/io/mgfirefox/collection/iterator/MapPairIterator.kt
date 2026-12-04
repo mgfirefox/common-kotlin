@@ -1,6 +1,7 @@
 package io.mgfirefox.collection.iterator
 
 import io.mgfirefox.collection.map.KCMapEntry
+import io.mgfirefox.collection.map.fromMapEntry
 import io.mgfirefox.data.pair.Pair
 
 class MapPairIterator<KeyT, ValueT>(
@@ -30,7 +31,31 @@ class MapPairIterator<KeyT, ValueT>(
         iterator.remove()
     }
 
+    override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Pair<KeyT, ValueT>> {
+        return unwrapIterator()
+    }
+
     override fun unwrapWriteOnlyIterator(): KCWriteOnlyIterator<*> {
-        return iterator
+        return unwrapIterator()
+    }
+
+    override fun unwrapIterator(): KCIterator<Pair<KeyT, ValueT>> {
+        return MapPairIteratorWrapper(iterator)
+    }
+}
+
+private class MapPairIteratorWrapper<KeyT, ValueT>(
+    private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
+) : KCIterator<Pair<KeyT, ValueT>> {
+    override fun hasNext(): Boolean {
+        return iterator.hasNext()
+    }
+
+    override fun next(): Pair<KeyT, ValueT> {
+        return Pair.fromMapEntry(iterator.next())
+    }
+
+    override fun remove() {
+        iterator.remove()
     }
 }

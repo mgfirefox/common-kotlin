@@ -1,10 +1,8 @@
 package io.mgfirefox.collection.iterator
 
-interface ReadOnlyIterator<out ElementT> : KCReadOnlyIterator<ElementT> {
-    override fun hasNext(): Boolean
+interface ReadOnlyIterator<out ElementT> {
+    fun hasNext(): Boolean
     fun getNext(): ElementT
 
-    override fun next(): ElementT {
-        return getNext()
-    }
+    fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT>
 }

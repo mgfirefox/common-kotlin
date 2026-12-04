@@ -7,6 +7,6 @@ interface ReadOnlyIterable<out ElementT> : KCReadOnlyIterable<ElementT> {
     fun getIterator(): ReadOnlyIterator<ElementT>
 
     override fun iterator(): KCReadOnlyIterator<ElementT> {
-        return getIterator()
+        return getIterator().unwrapReadOnlyIterator()
     }
 }

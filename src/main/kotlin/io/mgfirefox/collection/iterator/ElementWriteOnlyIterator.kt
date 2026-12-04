@@ -2,8 +2,13 @@ package io.mgfirefox.collection.iterator
 
 class ElementWriteOnlyIterator<in ElementT>(private val iterator: KCWriteOnlyIterator<ElementT>) :
     WriteOnlyIterator<ElementT> {
+
+    override fun hasNext(): Boolean {
+        return iterator.hasNext()
+    }
+
     override fun advance(): Boolean {
-        if (!iterator.hasNext()) {
+        if (!hasNext()) {
             return false
         }
 
