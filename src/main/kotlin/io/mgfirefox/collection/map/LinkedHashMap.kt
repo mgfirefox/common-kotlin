@@ -90,16 +90,16 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         return Boolean.TRUE
     }
 
-    override fun getIterator(): Iterator<Pair<KeyT, ValueT>> {
-        return MapPairIterator(map.iterator())
-    }
-
     override fun containsKey(key: KeyT): Boolean {
         return Boolean.of(map.containsKey(key))
     }
 
     override fun containsValue(value: ValueT): Boolean {
         return Boolean.of(map.containsValue(value))
+    }
+
+    override fun getIterator(): Iterator<Pair<KeyT, ValueT>> {
+        return MapPairIterator(map.iterator())
     }
 
     override fun add(element: Pair<KeyT, ValueT>) {
