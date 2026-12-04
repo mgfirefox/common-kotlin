@@ -7,6 +7,8 @@ import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -19,7 +21,7 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     override val count: Integer32
         get() = Integer32.of(set.size)
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -38,8 +40,8 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
         return set.hashCode()
     }
 
-    override fun contains(element: ElementT): Boolean {
-        return element in set
+    override fun isContaining(element: ElementT): Boolean {
+        return Boolean.of(element in set)
     }
 
     override fun getIterator(): Iterator<ElementT> {
@@ -51,13 +53,13 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     override fun insert(element: ElementT): Boolean {
-        val isElementInserted = set.add(element)
+        val isElementInserted = Boolean.of(set.add(element))
 
         return isElementInserted
     }
 
     override fun remove(element: ElementT): Boolean {
-        return set.remove(element)
+        return Boolean.of(set.remove(element))
     }
 
     override fun clear() {

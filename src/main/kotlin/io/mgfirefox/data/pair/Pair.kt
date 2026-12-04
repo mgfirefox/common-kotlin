@@ -1,5 +1,6 @@
 package io.mgfirefox.data.pair
 
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
@@ -9,7 +10,7 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     Utf16StringConvertible {
     constructor(pair: KPair<FirstT, SecondT>) : this(pair.first, pair.second)
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }

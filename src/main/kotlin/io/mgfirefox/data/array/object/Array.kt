@@ -1,5 +1,7 @@
 package io.mgfirefox.data.array.`object`
 
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -19,7 +21,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     constructor(count: Integer32, initializer: Initializer<ElementT>) : this(
         KArray(count.unwrapInteger32()) { index -> initializer(Integer32.of(index)) })
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -39,7 +41,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun get(index: Integer32): ElementT {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -47,19 +49,19 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         array[index.unwrapInteger32()] = element
     }
 
-    override fun contains(element: ElementT): Boolean {
-        return element in array
+    override fun isContaining(element: ElementT): Boolean {
+        return Boolean.of(element in array)
     }
 
     private fun isIndexValid(index: Integer32): Boolean {
-        return index.unwrapInteger32() in array.indices
+        return Boolean.of(index.unwrapInteger32() in array.indices)
     }
 
     fun unwrapArray(): KArray<ElementT> {

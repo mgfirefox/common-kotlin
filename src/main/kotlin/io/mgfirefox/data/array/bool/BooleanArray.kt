@@ -43,7 +43,7 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun get(index: Integer32): Boolean {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -51,19 +51,19 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun set(index: Integer32, element: Boolean) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
     }
 
-    override fun contains(element: Boolean): KBoolean {
-        return element.unwrapBoolean() in booleanArray
+    override fun isContaining(element: Boolean): Boolean {
+        return Boolean.of(element.unwrapBoolean() in booleanArray)
     }
 
-    private fun isIndexValid(index: Integer32): KBoolean {
-        return index.unwrapInteger32() in booleanArray.indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return Boolean.of(index.unwrapInteger32() in booleanArray.indices)
     }
 
     fun unwrapBooleanArray(): KBooleanArray {

@@ -7,6 +7,8 @@ import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
@@ -21,7 +23,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     override val count: Integer32
         get() = Integer32.of(list.size)
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -41,7 +43,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun get(index: Integer32): ElementT {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -49,19 +51,19 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         list[index.unwrapInteger32()] = element
     }
 
-    override fun contains(element: ElementT): Boolean {
-        return element in list
+    override fun isContaining(element: ElementT): Boolean {
+        return Boolean.of(element in list)
     }
 
     private fun isIndexValid(index: Integer32): Boolean {
-        return index.unwrapInteger32() in list.indices
+        return Boolean.of(index.unwrapInteger32() in list.indices)
     }
 
     override fun getIterator(): Iterator<ElementT> {
@@ -96,7 +98,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
 
             return
         }
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -104,11 +106,11 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun remove(element: ElementT): Boolean {
-        return list.remove(element)
+        return Boolean.of(list.remove(element))
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 

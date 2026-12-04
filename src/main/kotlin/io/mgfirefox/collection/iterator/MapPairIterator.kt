@@ -2,13 +2,15 @@ package io.mgfirefox.collection.iterator
 
 import io.mgfirefox.collection.map.KCMapEntry
 import io.mgfirefox.collection.map.fromMapEntry
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.pair.Pair
 
 class MapPairIterator<KeyT, ValueT>(
     private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
 ) : Iterator<Pair<KeyT, ValueT>> {
     override fun hasNext(): Boolean {
-        return iterator.hasNext()
+        return Boolean.of(iterator.hasNext())
     }
 
     override fun getNext(): Pair<KeyT, ValueT> {
@@ -18,13 +20,13 @@ class MapPairIterator<KeyT, ValueT>(
     }
 
     override fun advance(): Boolean {
-        if (!hasNext()) {
-            return false
+        if (!hasNext() == Boolean.TRUE) {
+            return Boolean.FALSE
         }
 
         getNext()
 
-        return true
+        return Boolean.TRUE
     }
 
     override fun remove() {
@@ -47,7 +49,7 @@ class MapPairIterator<KeyT, ValueT>(
 private class MapPairIteratorWrapper<KeyT, ValueT>(
     private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
 ) : KCIterator<Pair<KeyT, ValueT>> {
-    override fun hasNext(): Boolean {
+    override fun hasNext(): KBoolean {
         return iterator.hasNext()
     }
 

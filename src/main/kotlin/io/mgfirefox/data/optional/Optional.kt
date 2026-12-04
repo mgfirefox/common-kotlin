@@ -1,5 +1,6 @@
 package io.mgfirefox.data.optional
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.data.optional.EmptyValueException
@@ -9,23 +10,23 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
     Utf16StringConvertible {
     val value: ValueT
         get() {
-            if (!hasValue) {
+            if (!hasValue == Boolean.TRUE) {
                 throw EmptyValueException()
             }
 
             return _value!!
         }
 
-    private constructor() : this(false, null)
+    private constructor() : this(Boolean.FALSE, null)
 
-    private constructor(value: ValueT) : this(true, value)
+    private constructor(value: ValueT) : this(Boolean.TRUE, value)
 
     fun unwrapOptional(): ValueT? {
         return _value
     }
 
     override fun toUtf16String(): Utf16String {
-        val string: KUtf16String = if (hasValue) "($value)" else "Empty Value"
+        val string: KUtf16String = if (hasValue == Boolean.TRUE) "($value)" else "Empty Value"
 
         return Utf16String.of(string)
     }

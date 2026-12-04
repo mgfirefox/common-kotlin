@@ -1,5 +1,6 @@
 package io.mgfirefox.data.character.utf
 
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -7,7 +8,7 @@ import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character> {
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }

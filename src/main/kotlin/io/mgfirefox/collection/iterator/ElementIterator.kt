@@ -1,8 +1,10 @@
 package io.mgfirefox.collection.iterator
 
+import io.mgfirefox.data.bool.Boolean
+
 class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : Iterator<ElementT> {
     override fun hasNext(): Boolean {
-        return iterator.hasNext()
+        return Boolean.of(iterator.hasNext())
     }
 
     override fun getNext(): ElementT {
@@ -10,13 +12,13 @@ class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : It
     }
 
     override fun advance(): Boolean {
-        if (!hasNext()) {
-            return false
+        if (!hasNext() == Boolean.TRUE) {
+            return Boolean.FALSE
         }
 
         getNext()
 
-        return true
+        return Boolean.TRUE
     }
 
     override fun remove() {

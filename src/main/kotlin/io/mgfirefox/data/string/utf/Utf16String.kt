@@ -2,6 +2,7 @@ package io.mgfirefox.data.string.utf
 
 import io.mgfirefox.data.array.character.utf.KUtf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.`object`.comparable.Comparable
@@ -11,7 +12,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     override val count: Integer32
         get() = Integer32.of(utf16String.length)
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }

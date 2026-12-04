@@ -1,11 +1,12 @@
 package io.mgfirefox.data.number
 
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Float64 private constructor(private val float64: KFloat64) : Number, Comparable<Float64> {
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }

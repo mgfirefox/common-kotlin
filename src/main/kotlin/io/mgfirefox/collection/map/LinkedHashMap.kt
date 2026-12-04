@@ -12,6 +12,8 @@ import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.collection.iterator.KCIterator
 import io.mgfirefox.collection.iterator.MapPairIterator
 import io.mgfirefox.collection.set.*
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
@@ -33,7 +35,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     override val values: ReadOnlyCollection<ValueT>
         get() = DefaultElementStream(map.values).toArrayList()
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -53,7 +55,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun get(key: KeyT): ValueT {
-        if (!containsKey(key)) {
+        if (!containsKey(key) == Boolean.TRUE) {
             throw KeyNotValidException(key, keys)
         }
 
@@ -64,16 +66,16 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         map[key] = value
     }
 
-    override fun contains(element: Pair<KeyT, ValueT>): Boolean {
-        if (!containsKey(element.first)) {
-            return false
+    override fun isContaining(element: Pair<KeyT, ValueT>): Boolean {
+        if (!containsKey(element.first) == Boolean.TRUE) {
+            return Boolean.FALSE
         }
 
         if (element.second != this[element.first]) {
-            return false
+            return Boolean.FALSE
         }
 
-        return true
+        return Boolean.TRUE
     }
 
     override fun getIterator(): Iterator<Pair<KeyT, ValueT>> {
@@ -81,11 +83,11 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun containsKey(key: KeyT): Boolean {
-        return map.containsKey(key)
+        return Boolean.of(map.containsKey(key))
     }
 
     override fun containsValue(value: ValueT): Boolean {
-        return map.containsValue(value)
+        return Boolean.of(map.containsValue(value))
     }
 
     override fun add(element: Pair<KeyT, ValueT>) {
@@ -107,7 +109,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun removeBy(key: KeyT): Optional<ValueT> {
-        if (!containsKey(key)) {
+        if (!containsKey(key) == Boolean.TRUE) {
             return Optional.ofEmpty()
         }
 
@@ -192,7 +194,7 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
     override val size: Int
         get() = set.size
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -211,15 +213,15 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
         return set.hashCode()
     }
 
-    override fun contains(element: Pair<KeyT, ValueT>): Boolean {
+    override fun contains(element: Pair<KeyT, ValueT>): KBoolean {
         return element in set
     }
 
-    override fun containsAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): Boolean {
+    override fun containsAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
         return set.containsAll(elements)
     }
 
-    override fun isEmpty(): Boolean {
+    override fun isEmpty(): KBoolean {
         return set.isEmpty()
     }
 
@@ -227,7 +229,7 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
         return set.iterator()
     }
 
-    override fun add(element: Pair<KeyT, ValueT>): Boolean {
+    override fun add(element: Pair<KeyT, ValueT>): KBoolean {
         for (pair in set) {
             if (pair.first != element.first) {
                 continue
@@ -241,21 +243,21 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
         return set.add(element)
     }
 
-    override fun addAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): Boolean {
+    override fun addAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
         return set.addAll(elements)
     }
 
-    override fun remove(element: Pair<KeyT, ValueT>): Boolean {
+    override fun remove(element: Pair<KeyT, ValueT>): KBoolean {
         return set.remove(element)
     }
 
     @Suppress("ConvertArgumentToSet")
-    override fun removeAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): Boolean {
+    override fun removeAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
         return set.removeAll(elements)
     }
 
     @Suppress("ConvertArgumentToSet")
-    override fun retainAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): Boolean {
+    override fun retainAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
         return set.retainAll(elements)
     }
 

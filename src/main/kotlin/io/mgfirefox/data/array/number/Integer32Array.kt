@@ -1,5 +1,7 @@
 package io.mgfirefox.data.array.number
 
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -18,7 +20,7 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
             initializer(Integer32.of(index)).unwrapInteger32()
         })
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -38,7 +40,7 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer32 {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -46,19 +48,19 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun set(index: Integer32, element: Integer32) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         integer32Array[index.unwrapInteger32()] = element.unwrapInteger32()
     }
 
-    override fun contains(element: Integer32): Boolean {
-        return element.unwrapInteger32() in integer32Array
+    override fun isContaining(element: Integer32): Boolean {
+        return Boolean.of(element.unwrapInteger32() in integer32Array)
     }
 
     private fun isIndexValid(index: Integer32): Boolean {
-        return index.unwrapInteger32() in integer32Array.indices
+        return Boolean.of(index.unwrapInteger32() in integer32Array.indices)
     }
 
     fun unwrapInteger32Array(): KInteger32Array {

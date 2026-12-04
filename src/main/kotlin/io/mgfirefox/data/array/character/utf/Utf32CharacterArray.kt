@@ -1,5 +1,7 @@
 package io.mgfirefox.data.array.character.utf
 
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf32Character
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
@@ -19,7 +21,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
             initializer(Integer32.of(index)).unwrapUtf32Character()
         })
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -39,7 +41,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun get(index: Integer32): Utf32Character {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -47,19 +49,19 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun set(index: Integer32, element: Utf32Character) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         utf32CharacterArray[index.unwrapInteger32()] = element.unwrapUtf32Character()
     }
 
-    override fun contains(element: Utf32Character): Boolean {
-        return element.unwrapUtf32Character() in utf32CharacterArray
+    override fun isContaining(element: Utf32Character): Boolean {
+        return Boolean.of(element.unwrapUtf32Character() in utf32CharacterArray)
     }
 
     private fun isIndexValid(index: Integer32): Boolean {
-        return index.unwrapInteger32() in utf32CharacterArray.indices
+        return Boolean.of(index.unwrapInteger32() in utf32CharacterArray.indices)
     }
 
     fun unwrapUtf32CharacterArray(): KUtf32CharacterArray {

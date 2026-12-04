@@ -1,6 +1,7 @@
 package io.mgfirefox.collection.map
 
 import io.mgfirefox.collection.WriteOnlyCollection
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.accessor.key.WriteOnlyKeyAccessor
 

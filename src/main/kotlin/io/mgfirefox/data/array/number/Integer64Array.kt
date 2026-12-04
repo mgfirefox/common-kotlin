@@ -1,5 +1,7 @@
 package io.mgfirefox.data.array.number
 
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.string.utf.KUtf16String
@@ -19,7 +21,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
             initializer(Integer32.of(index)).unwrapInteger64()
         })
 
-    override fun equals(other: Any?): Boolean {
+    override fun equals(other: Any?): KBoolean {
         if (this === other) {
             return true
         }
@@ -39,7 +41,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer64 {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
@@ -47,19 +49,19 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     }
 
     override fun set(index: Integer32, element: Integer64) {
-        if (!isIndexValid(index)) {
+        if (!isIndexValid(index) == Boolean.TRUE) {
             throw IndexNotValidException(index, count)
         }
 
         integer64Array[index.unwrapInteger32()] = element.unwrapInteger64()
     }
 
-    override fun contains(element: Integer64): Boolean {
-        return element.unwrapInteger64() in integer64Array
+    override fun isContaining(element: Integer64): Boolean {
+        return Boolean.of(element.unwrapInteger64() in integer64Array)
     }
 
     private fun isIndexValid(index: Integer32): Boolean {
-        return index.unwrapInteger32() in integer64Array.indices
+        return Boolean.of(index.unwrapInteger32() in integer64Array.indices)
     }
 
     fun unwrapInteger64Array(): KInteger64Array {
