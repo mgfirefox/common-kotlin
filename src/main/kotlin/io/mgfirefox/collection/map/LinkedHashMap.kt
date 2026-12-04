@@ -4,7 +4,7 @@ import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
-import io.mgfirefox.collection.array.TypedArray
+import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.Iterator
@@ -156,7 +156,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     companion object {
         @JvmStatic
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
-            val array = TypedArray.of(*elements)
+            val array = FixedArray.of(*elements)
 
             return from(array)
         }

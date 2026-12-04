@@ -9,15 +9,15 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.Initializer
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
-class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
-    private val array: KTypedArray<ElementT> = KTypedArray(array.size) { index -> array[index] }
-
+class FixedArray<ElementT> private constructor(private val array: ObjectArray<ElementT>) :
+    Array<ElementT> {
     override val count: Int
-        get() = array.size
+        get() = array.count
 
     constructor(count: Int, initializer: Initializer<ElementT>) : this(
-        KTypedArray(count, initializer))
+        ObjectArray(count, initializer))
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -27,7 +27,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
             return false
         }
 
-        if (!array.contentEquals(other.unwrapArray())) {
+        if (unwrapArray() != other.unwrapArray()) {
             return false
         }
 
@@ -35,7 +35,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     override fun hashCode(): Int {
-        return array.contentHashCode()
+        return array.hashCode()
     }
 
     override fun get(index: Int): ElementT {
@@ -59,15 +59,15 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+        return index in array.unwrapArray().indices
     }
 
     override fun getIterator(): ReadOnlyIterator<ElementT> {
-        return ElementReadOnlyIterator(array.iterator())
+        return ElementReadOnlyIterator(array.unwrapArray().iterator())
     }
 
     override fun getIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = array.indexOf(element)
+        val index: Int = array.unwrapArray().indexOf(element)
         if (index == -1) {
             return Optional.ofEmpty()
         }
@@ -76,7 +76,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     override fun getLastIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = array.lastIndexOf(element)
+        val index: Int = array.unwrapArray().lastIndexOf(element)
         if (index == -1) {
             return Optional.ofEmpty()
         }
@@ -85,7 +85,7 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT> {
-        val stream: KCStream<ElementT> = array.toList()
+        val stream: KCStream<ElementT> = array.unwrapArray().toList()
 
         val collection = DefaultElementStream(stream).toArrayList().unwrapReadOnlyCollection()
 
@@ -101,31 +101,31 @@ class TypedArray<ElementT>(array: KReadOnlyArray<ElementT>) : Array<ElementT> {
     }
 
     override fun unwrapArray(): KArray<ElementT> {
-        return unwrapTypedArray()
+        return unwrapFixedArray()
     }
 
-    fun unwrapTypedArray(): KTypedArray<ElementT> {
-        return array.copyOf()
+    fun unwrapFixedArray(): KFixedArray<ElementT> {
+        return KFixedArray(array.unwrapArray().toList())
     }
 
     override fun toString(): String {
-        return array.contentToString()
+        return array.toString()
     }
 
     companion object {
         @JvmStatic
-        fun <ElementT> of(vararg elements: ElementT): TypedArray<ElementT> {
-            return TypedArray(elements.size) { index -> elements[index] }
+        fun <ElementT> of(vararg elements: ElementT): FixedArray<ElementT> {
+            return FixedArray(elements.size) { index -> elements[index] }
         }
 
         @JvmStatic
-        fun <ElementT> ofNulls(count: Int): TypedArray<ElementT?> {
-            return TypedArray(count) { null }
+        fun <ElementT> ofNulls(count: Int): FixedArray<ElementT?> {
+            return FixedArray(count) { null }
         }
 
         @JvmStatic
-        fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): TypedArray<ElementT> {
-            return DefaultElementStream.from(iterable).toTypedArray()
+        fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): FixedArray<ElementT> {
+            return DefaultElementStream(iterable).toFixedArray()
         }
     }
 }

@@ -1,6 +1,6 @@
 package io.mgfirefox.stream.element
 
-import io.mgfirefox.collection.array.TypedArray
+import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
@@ -110,11 +110,11 @@ abstract class AbstractElementStream<ElementT> protected constructor(
         return stream
     }
 
-    override fun toTypedArray(): TypedArray<ElementT> {
+    override fun toFixedArray(): FixedArray<ElementT> {
         val count: Int = stream.count()
         val iterator: Iterator<ElementT> = stream.iterator()
 
-        return TypedArray(count) { iterator.next() }
+        return FixedArray(count) { iterator.next() }
     }
 
     override fun toArrayList(): ArrayList<ElementT> {
