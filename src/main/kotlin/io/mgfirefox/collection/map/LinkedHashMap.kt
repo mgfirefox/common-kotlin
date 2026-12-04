@@ -15,6 +15,7 @@ import io.mgfirefox.collection.set.*
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
@@ -191,7 +192,7 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
             Pair.fromMapEntry(mapEntry)
         }.toLinkedHashSet().unwrapLinkedHashSet()
 
-    override val size: Int
+    override val size: KInteger32
         get() = set.size
 
     override fun equals(other: Any?): KBoolean {
