@@ -7,6 +7,7 @@ import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
 import io.mgfirefox.collection.set.LinkedHashSet
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
@@ -62,13 +63,13 @@ abstract class AbstractElementStream<ElementT> protected constructor(
         return create(stream.distinct())
     }
 
-    override fun take(count: Int): ElementStream<ElementT> {
-        if (count < 0) {
+    override fun take(count: Integer32): ElementStream<ElementT> {
+        if (count < Integer32.of(0)) {
             throw ArgumentNotValidException(Utf16String.of("count"), count,
                 Utf16String.of("Count must be non-negative"))
         }
 
-        return create(stream.take(count))
+        return create(stream.take(count.unwrapInteger32()))
     }
 
     override fun takeWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
@@ -81,13 +82,13 @@ abstract class AbstractElementStream<ElementT> protected constructor(
         return streamWithElementsUntilTrue
     }
 
-    override fun drop(count: Int): ElementStream<ElementT> {
-        if (count < 0) {
+    override fun drop(count: Integer32): ElementStream<ElementT> {
+        if (count < Integer32.of(0)) {
             throw ArgumentNotValidException(Utf16String.of("count"), count,
                 Utf16String.of("Count must be non-negative"))
         }
 
-        return create(stream.drop(count))
+        return create(stream.drop(count.unwrapInteger32()))
     }
 
     override fun dropWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
@@ -117,7 +118,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun toFixedArray(): FixedArray<ElementT> {
-        val count: Int = stream.count()
+        val count = Integer32.of(stream.count())
         val iterator: KCReadOnlyIterator<ElementT> = stream.iterator()
 
         return FixedArray(count) { iterator.next() }

@@ -1,6 +1,7 @@
 package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
@@ -33,11 +34,11 @@ interface ElementStream<ElementT> : Stream<ElementT>, TransformStream<ElementT>,
     override fun exclude(predicate: Predicate<ElementT>): ElementStream<ElementT>
     override fun distinct(): ElementStream<ElementT>
 
-    override fun take(count: Int): ElementStream<ElementT>
+    override fun take(count: Integer32): ElementStream<ElementT>
     override fun takeWhile(predicate: Predicate<ElementT>): ElementStream<ElementT>
     override fun takeUntil(predicate: Predicate<ElementT>): ElementStream<ElementT>
 
-    override fun drop(count: Int): ElementStream<ElementT>
+    override fun drop(count: Integer32): ElementStream<ElementT>
     override fun dropWhile(predicate: Predicate<ElementT>): ElementStream<ElementT>
     override fun dropUntil(predicate: Predicate<ElementT>): ElementStream<ElementT>
 

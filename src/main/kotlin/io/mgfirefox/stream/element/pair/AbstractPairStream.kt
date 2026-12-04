@@ -3,6 +3,7 @@ package io.mgfirefox.stream.element.pair
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.map.KCReadOnlyMap
 import io.mgfirefox.collection.map.LinkedHashMap
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.KCStream
@@ -25,7 +26,7 @@ abstract class AbstractPairStream<FirstT, SecondT> protected constructor(
         return createDerived(this.distinct())
     }
 
-    override fun take(count: Int): PairStream<FirstT, SecondT> {
+    override fun take(count: Integer32): PairStream<FirstT, SecondT> {
         return createDerived(this.take(count))
     }
 
@@ -41,7 +42,7 @@ abstract class AbstractPairStream<FirstT, SecondT> protected constructor(
         return createDerived(this.takeUntil(predicate))
     }
 
-    override fun drop(count: Int): PairStream<FirstT, SecondT> {
+    override fun drop(count: Integer32): PairStream<FirstT, SecondT> {
         return createDerived(this.drop(count))
     }
 

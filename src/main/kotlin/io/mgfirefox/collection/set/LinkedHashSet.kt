@@ -7,6 +7,7 @@ import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -15,8 +16,8 @@ import io.mgfirefox.stream.element.ElementStream
 class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     private val set: KCLinkedHashSet<ElementT> = KCLinkedHashSet(set)
 
-    override val count: Int
-        get() = set.size
+    override val count: Integer32
+        get() = Integer32.of(set.size)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {

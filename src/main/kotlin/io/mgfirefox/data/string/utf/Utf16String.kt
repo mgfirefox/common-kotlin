@@ -3,12 +3,13 @@ package io.mgfirefox.data.string.utf
 import io.mgfirefox.data.array.character.utf.KUtf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.character.utf.Utf16Character
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf16String private constructor(private val utf16String: KUtf16String) :
     UtfString<Utf16Character, Utf16CharacterArray>, Comparable<Utf16String> {
-    override val count: Int
-        get() = utf16String.length
+    override val count: Integer32
+        get() = Integer32.of(utf16String.length)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -33,8 +34,8 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
         return utf16String.compareTo(other.utf16String)
     }
 
-    override fun get(index: Int): Utf16Character {
-        return Utf16Character.of(utf16String[index])
+    override fun get(index: Integer32): Utf16Character {
+        return Utf16Character.of(utf16String[index.unwrapInteger32()])
     }
 
     fun unwrapUtf16String(): KUtf16String {
@@ -66,7 +67,8 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
         @JvmStatic
         fun of(vararg characters: Utf16Character): Utf16String {
-            val array = Utf16CharacterArray(characters.size) { index -> characters[index] }
+            val array = Utf16CharacterArray(
+                Integer32.of(characters.size)) { index -> characters[index.unwrapInteger32()] }
 
             return from(array)
         }

@@ -1,5 +1,6 @@
 package io.mgfirefox.data.array.`object`
 
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -12,11 +13,11 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatable,
     IndexAccessor<ElementT>, Container<ElementT>, Utf16StringConvertible {
-    override val count: Int
-        get() = array.size
+    override val count: Integer32
+        get() = Integer32.of(array.size)
 
-    constructor(count: Int, initializer: Initializer<ElementT>) : this(
-        KArray(count) { index -> initializer(index) })
+    constructor(count: Integer32, initializer: Initializer<ElementT>) : this(
+        KArray(count.unwrapInteger32()) { index -> initializer(Integer32.of(index)) })
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -37,28 +38,28 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         return array.contentHashCode()
     }
 
-    override fun get(index: Int): ElementT {
+    override fun get(index: Integer32): ElementT {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return array[index]
+        return array[index.unwrapInteger32()]
     }
 
-    override fun set(index: Int, element: ElementT) {
+    override fun set(index: Integer32, element: ElementT) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        array[index] = element
+        array[index.unwrapInteger32()] = element
     }
 
     override fun contains(element: ElementT): Boolean {
         return element in array
     }
 
-    private fun isIndexValid(index: Int): Boolean {
-        return index in array.indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return index.unwrapInteger32() in array.indices
     }
 
     fun unwrapArray(): KArray<ElementT> {
@@ -76,7 +77,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): Array<ElementT> {
-            return Array(elements.size) { index -> elements[index] }
+            return Array(Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
         }
     }
 }

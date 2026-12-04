@@ -1,6 +1,7 @@
 package io.mgfirefox.data.array.number
 
 import io.mgfirefox.data.number.Float64
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -10,11 +11,13 @@ import io.mgfirefox.`object`.container.Container
 
 class Float64Array(private val float64Array: KFloat64Array) : NumberArray, IndexAccessor<Float64>,
     Container<Float64> {
-    override val count: Int
-        get() = float64Array.size
+    override val count: Integer32
+        get() = Integer32.of(float64Array.size)
 
-    constructor(count: Int, initializer: Initializer<Float64>) : this(
-        KFloat64Array(count) { index -> initializer(index).unwrapFloat64() })
+    constructor(count: Integer32, initializer: Initializer<Float64>) : this(
+        KFloat64Array(count.unwrapInteger32()) { index ->
+            initializer(Integer32.of(index)).unwrapFloat64()
+        })
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -35,28 +38,28 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
         return float64Array.contentHashCode()
     }
 
-    override fun get(index: Int): Float64 {
+    override fun get(index: Integer32): Float64 {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return Float64.of(float64Array[index])
+        return Float64.of(float64Array[index.unwrapInteger32()])
     }
 
-    override fun set(index: Int, element: Float64) {
+    override fun set(index: Integer32, element: Float64) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        float64Array[index] = element.unwrapFloat64()
+        float64Array[index.unwrapInteger32()] = element.unwrapFloat64()
     }
 
     override fun contains(element: Float64): Boolean {
         return float64Array.any { it == element.unwrapFloat64() }
     }
 
-    private fun isIndexValid(index: Int): Boolean {
-        return index in float64Array.indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return index.unwrapInteger32() in float64Array.indices
     }
 
     fun unwrapFloat64Array(): KFloat64Array {
@@ -74,7 +77,8 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     companion object {
         @JvmStatic
         fun of(vararg elements: Float64): Float64Array {
-            return Float64Array(elements.size) { index -> elements[index] }
+            return Float64Array(
+                Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
         }
     }
 }

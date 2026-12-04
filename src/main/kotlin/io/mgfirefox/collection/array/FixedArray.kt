@@ -4,6 +4,7 @@ import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -16,10 +17,10 @@ import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
 class FixedArray<ElementT> private constructor(private val array: ObjectArray<ElementT>) :
     Array<ElementT> {
-    override val count: Int
+    override val count: Integer32
         get() = array.count
 
-    constructor(count: Int, initializer: Initializer<ElementT>) : this(
+    constructor(count: Integer32, initializer: Initializer<ElementT>) : this(
         ObjectArray(count, initializer))
 
     override fun equals(other: Any?): Boolean {
@@ -41,7 +42,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return array.hashCode()
     }
 
-    override fun get(index: Int): ElementT {
+    override fun get(index: Integer32): ElementT {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
@@ -49,7 +50,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return array[index]
     }
 
-    override fun set(index: Int, element: ElementT) {
+    override fun set(index: Integer32, element: ElementT) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
@@ -61,26 +62,26 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return element in array
     }
 
-    private fun isIndexValid(index: Int): Boolean {
-        return index in array.unwrapArray().indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return index.unwrapInteger32() in array.unwrapArray().indices
     }
 
     override fun getIterator(): ReadOnlyIterator<ElementT> {
         return ElementReadOnlyIterator(array.unwrapArray().iterator())
     }
 
-    override fun getIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = array.unwrapArray().indexOf(element)
-        if (index == -1) {
+    override fun getIndexOf(element: ElementT): Optional<Integer32> {
+        val index = Integer32.of(array.unwrapArray().indexOf(element))
+        if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
 
         return Optional.of(index)
     }
 
-    override fun getLastIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = array.unwrapArray().lastIndexOf(element)
-        if (index == -1) {
+    override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
+        val index = Integer32.of(array.unwrapArray().lastIndexOf(element))
+        if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
 
@@ -122,11 +123,12 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): FixedArray<ElementT> {
-            return FixedArray(elements.size) { index -> elements[index] }
+            return FixedArray(
+                Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
         }
 
         @JvmStatic
-        fun <ElementT> ofNulls(count: Int): FixedArray<ElementT?> {
+        fun <ElementT> ofNulls(count: Integer32): FixedArray<ElementT?> {
             return FixedArray(count) { null }
         }
 

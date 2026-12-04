@@ -1,6 +1,7 @@
 package io.mgfirefox.data.array.character.utf
 
 import io.mgfirefox.data.character.utf.Utf16Character
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -10,11 +11,13 @@ import io.mgfirefox.`object`.container.Container
 
 class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray) :
     UtfCharacterArray, IndexAccessor<Utf16Character>, Container<Utf16Character> {
-    override val count: Int
-        get() = utf16CharacterArray.size
+    override val count: Integer32
+        get() = Integer32.of(utf16CharacterArray.size)
 
-    constructor(count: Int, initializer: Initializer<Utf16Character>) : this(
-        KUtf16CharacterArray(count) { index -> initializer(index).unwrapUtf16Character() })
+    constructor(count: Integer32, initializer: Initializer<Utf16Character>) : this(
+        KUtf16CharacterArray(count.unwrapInteger32()) { index ->
+            initializer(Integer32.of(index)).unwrapUtf16Character()
+        })
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -35,28 +38,28 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
         return utf16CharacterArray.contentHashCode()
     }
 
-    override fun get(index: Int): Utf16Character {
+    override fun get(index: Integer32): Utf16Character {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return Utf16Character.of(utf16CharacterArray[index])
+        return Utf16Character.of(utf16CharacterArray[index.unwrapInteger32()])
     }
 
-    override fun set(index: Int, element: Utf16Character) {
+    override fun set(index: Integer32, element: Utf16Character) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        utf16CharacterArray[index] = element.unwrapUtf16Character()
+        utf16CharacterArray[index.unwrapInteger32()] = element.unwrapUtf16Character()
     }
 
     override fun contains(element: Utf16Character): Boolean {
         return element.unwrapUtf16Character() in utf16CharacterArray
     }
 
-    private fun isIndexValid(index: Int): Boolean {
-        return index in utf16CharacterArray.indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return index.unwrapInteger32() in utf16CharacterArray.indices
     }
 
     fun unwrapUtf16CharacterArray(): KUtf16CharacterArray {
@@ -74,7 +77,8 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
     companion object {
         @JvmStatic
         fun of(vararg elements: Utf16Character): Utf16CharacterArray {
-            return Utf16CharacterArray(elements.size) { index -> elements[index] }
+            return Utf16CharacterArray(
+                Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
         }
     }
 }

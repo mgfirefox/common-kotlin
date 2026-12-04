@@ -1,3 +1,5 @@
 package io.mgfirefox.function.initializer
 
-typealias Initializer<ElementT> = (Int) -> ElementT
+import io.mgfirefox.data.number.Integer32
+
+typealias Initializer<ElementT> = (Integer32) -> ElementT

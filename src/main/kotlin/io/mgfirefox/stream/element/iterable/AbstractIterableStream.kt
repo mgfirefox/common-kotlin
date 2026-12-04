@@ -1,6 +1,7 @@
 package io.mgfirefox.stream.element.iterable
 
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.KCStream
@@ -31,7 +32,7 @@ abstract class AbstractIterableStream<ElementT> protected constructor(
         return createDerived(this.distinct())
     }
 
-    override fun take(count: Int): IterableStream<ElementT> {
+    override fun take(count: Integer32): IterableStream<ElementT> {
         return createDerived(this.take(count))
     }
 
@@ -47,7 +48,7 @@ abstract class AbstractIterableStream<ElementT> protected constructor(
         return createDerived(this.takeUntil(predicate))
     }
 
-    override fun drop(count: Int): IterableStream<ElementT> {
+    override fun drop(count: Integer32): IterableStream<ElementT> {
         return createDerived(this.drop(count))
     }
 

@@ -12,6 +12,7 @@ import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.collection.iterator.KCIterator
 import io.mgfirefox.collection.iterator.MapPairIterator
 import io.mgfirefox.collection.set.*
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
@@ -24,8 +25,8 @@ import io.mgfirefox.stream.element.pair.PairStream
 class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, ValueT> {
     private val map: KCLinkedHashMap<KeyT, ValueT> = KCLinkedHashMap(map)
 
-    override val count: Int
-        get() = map.size
+    override val count: Integer32
+        get() = Integer32.of(map.size)
 
     override val keys: ReadOnlySet<KeyT>
         get() = LinkedHashSet(map.keys)

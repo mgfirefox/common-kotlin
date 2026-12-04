@@ -2,6 +2,7 @@ package io.mgfirefox.data.array.bool
 
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
@@ -14,11 +15,13 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
     IndexAccessor<Boolean>, Container<Boolean>, Utf16StringConvertible {
-    override val count: Int
-        get() = booleanArray.size
+    override val count: Integer32
+        get() = Integer32.of(booleanArray.size)
 
-    constructor(count: Int, initializer: Initializer<Boolean>) : this(
-        KBooleanArray(count) { index -> initializer(index).unwrapBoolean() })
+    constructor(count: Integer32, initializer: Initializer<Boolean>) : this(
+        KBooleanArray(count.unwrapInteger32()) { index ->
+            initializer(Integer32.of(index)).unwrapBoolean()
+        })
 
     override fun equals(other: Any?): KBoolean {
         if (this === other) {
@@ -39,28 +42,28 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         return booleanArray.contentHashCode()
     }
 
-    override fun get(index: Int): Boolean {
+    override fun get(index: Integer32): Boolean {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return Boolean.of(booleanArray[index])
+        return Boolean.of(booleanArray[index.unwrapInteger32()])
     }
 
-    override fun set(index: Int, element: Boolean) {
+    override fun set(index: Integer32, element: Boolean) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        booleanArray[index] = element.unwrapBoolean()
+        booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
     }
 
     override fun contains(element: Boolean): KBoolean {
         return element.unwrapBoolean() in booleanArray
     }
 
-    private fun isIndexValid(index: Int): KBoolean {
-        return index in booleanArray.indices
+    private fun isIndexValid(index: Integer32): KBoolean {
+        return index.unwrapInteger32() in booleanArray.indices
     }
 
     fun unwrapBooleanArray(): KBooleanArray {
@@ -78,7 +81,8 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     companion object {
         @JvmStatic
         fun of(vararg elements: Boolean): BooleanArray {
-            return BooleanArray(elements.size) { index -> elements[index] }
+            return BooleanArray(
+                Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
         }
     }
 }

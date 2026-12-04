@@ -7,6 +7,7 @@ import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
@@ -17,8 +18,8 @@ import io.mgfirefox.stream.element.ElementStream
 class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     private val list: KCArrayList<ElementT> = KCArrayList(list)
 
-    override val count: Int
-        get() = list.size
+    override val count: Integer32
+        get() = Integer32.of(list.size)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -39,46 +40,46 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
         return list.hashCode()
     }
 
-    override fun get(index: Int): ElementT {
+    override fun get(index: Integer32): ElementT {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return list[index]
+        return list[index.unwrapInteger32()]
     }
 
-    override fun set(index: Int, element: ElementT) {
+    override fun set(index: Integer32, element: ElementT) {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        list[index] = element
+        list[index.unwrapInteger32()] = element
     }
 
     override fun contains(element: ElementT): Boolean {
         return element in list
     }
 
-    private fun isIndexValid(index: Int): Boolean {
-        return index in list.indices
+    private fun isIndexValid(index: Integer32): Boolean {
+        return index.unwrapInteger32() in list.indices
     }
 
     override fun getIterator(): Iterator<ElementT> {
         return ElementIterator(list.iterator())
     }
 
-    override fun getIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = list.indexOf(element)
-        if (index == -1) {
+    override fun getIndexOf(element: ElementT): Optional<Integer32> {
+        val index = Integer32.of(list.indexOf(element))
+        if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
 
         return Optional.of(index)
     }
 
-    override fun getLastIndexOf(element: ElementT): Optional<Int> {
-        val index: Int = list.lastIndexOf(element)
-        if (index == -1) {
+    override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
+        val index = Integer32.of(list.lastIndexOf(element))
+        if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
 
@@ -89,7 +90,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
         list.add(element)
     }
 
-    override fun insertAt(index: Int, element: ElementT) {
+    override fun insertAt(index: Integer32, element: ElementT) {
         if (index == count) {
             add(element)
 
@@ -99,19 +100,19 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
             throw IndexNotValidException(index, count)
         }
 
-        list.add(index, element)
+        list.add(index.unwrapInteger32(), element)
     }
 
     override fun remove(element: ElementT): Boolean {
         return list.remove(element)
     }
 
-    override fun removeAt(index: Int): ElementT {
+    override fun removeAt(index: Integer32): ElementT {
         if (!isIndexValid(index)) {
             throw IndexNotValidException(index, count)
         }
 
-        return list.removeAt(index)
+        return list.removeAt(index.unwrapInteger32())
     }
 
     override fun clear() {
