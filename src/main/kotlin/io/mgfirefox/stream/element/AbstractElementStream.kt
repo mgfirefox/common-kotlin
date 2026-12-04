@@ -64,10 +64,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun take(count: Integer32): ElementStream<ElementT> {
-        if (count < Integer32.of(0)) {
-            throw ArgumentNotValidException(Utf16String.of("count"), count,
-                Utf16String.of("Count must be non-negative"))
-        }
+        validateCountNonNegative(count)
 
         return create(stream.take(count.unwrapInteger32()))
     }
@@ -83,10 +80,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun drop(count: Integer32): ElementStream<ElementT> {
-        if (count < Integer32.of(0)) {
-            throw ArgumentNotValidException(Utf16String.of("count"), count,
-                Utf16String.of("Count must be non-negative"))
-        }
+        validateCountNonNegative(count)
 
         return create(stream.drop(count.unwrapInteger32()))
     }
@@ -147,4 +141,13 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     protected abstract fun <ElementT> createIterable(
         stream: KCStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
+
+    protected fun validateCountNonNegative(count: Integer32) {
+        if (count >= Integer32.of(0)) {
+            return
+        }
+
+        throw ArgumentNotValidException(Utf16String.of("count"), count,
+            Utf16String.of("count must be non-negative"))
+    }
 }

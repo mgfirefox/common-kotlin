@@ -50,17 +50,13 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer16 {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return Integer16.of(integer16Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer16) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         integer16Array[index.unwrapInteger32()] = element.unwrapInteger16()
     }
@@ -69,8 +65,12 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
         return Boolean.of(element.unwrapInteger16() in integer16Array)
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in integer16Array.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in integer16Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapInteger16Array(): KInteger16Array {

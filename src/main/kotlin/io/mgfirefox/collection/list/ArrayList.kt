@@ -52,27 +52,19 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun get(index: Integer32): ElementT {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return list[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         list[index.unwrapInteger32()] = element
     }
 
     override fun isContaining(element: ElementT): Boolean {
         return Boolean.of(element in list)
-    }
-
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in list.indices)
     }
 
     override fun getIterator(): Iterator<ElementT> {
@@ -102,14 +94,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
-        if (index == count) {
-            add(element)
-
-            return
-        }
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndexForElementInsert(index)
 
         list.add(index.unwrapInteger32(), element)
     }
@@ -119,15 +104,29 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return list.removeAt(index.unwrapInteger32())
     }
 
     override fun clear() {
         list.clear()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in list.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
+    }
+
+    private fun validateIndexForElementInsert(index: Integer32) {
+        if (index == count || index.unwrapInteger32() in list.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count + Integer32.of(1))
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {

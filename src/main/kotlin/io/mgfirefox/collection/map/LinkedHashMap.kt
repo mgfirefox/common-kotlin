@@ -67,9 +67,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun get(key: KeyT): ValueT {
-        if (!containsKey(key) == Boolean.TRUE) {
-            throw KeyNotValidException(key, keys)
-        }
+        validateKey(key)
 
         return map[key]!!
     }
@@ -132,6 +130,14 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
 
     override fun clear() {
         map.clear()
+    }
+
+    private fun validateKey(key: KeyT) {
+        if (containsKey(key) == Boolean.TRUE) {
+            return
+        }
+
+        throw KeyNotValidException(key, keys)
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<Pair<KeyT, ValueT>> {

@@ -49,17 +49,13 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer32 {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return Integer32.of(integer32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer32) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         integer32Array[index.unwrapInteger32()] = element.unwrapInteger32()
     }
@@ -68,8 +64,12 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
         return Boolean.of(element.unwrapInteger32() in integer32Array)
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in integer32Array.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in integer32Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapInteger32Array(): KInteger32Array {

@@ -49,17 +49,13 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun get(index: Integer32): ElementT {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return array[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         array[index.unwrapInteger32()] = element
     }
@@ -68,8 +64,12 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         return Boolean.of(element in array)
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in array.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapArray(): KArray<ElementT> {

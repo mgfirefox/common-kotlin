@@ -54,27 +54,19 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun get(index: Integer32): ElementT {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return array[index]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         array[index] = element
     }
 
     override fun isContaining(element: ElementT): Boolean {
         return Boolean.of(element in array)
-    }
-
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in array.unwrapArray().indices)
     }
 
     override fun getIterator(): ReadOnlyIterator<ElementT> {
@@ -97,6 +89,14 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         }
 
         return Optional.of(index)
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in array.unwrapArray().indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT> {

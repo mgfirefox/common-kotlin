@@ -50,17 +50,13 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer64 {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return Integer64.of(integer64Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer64) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         integer64Array[index.unwrapInteger32()] = element.unwrapInteger64()
     }
@@ -69,8 +65,12 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
         return Boolean.of(element.unwrapInteger64() in integer64Array)
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in integer64Array.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in integer64Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapInteger64Array(): KInteger64Array {

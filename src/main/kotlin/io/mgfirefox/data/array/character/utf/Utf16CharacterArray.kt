@@ -50,17 +50,13 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
     }
 
     override fun get(index: Integer32): Utf16Character {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return Utf16Character.of(utf16CharacterArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Utf16Character) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         utf16CharacterArray[index.unwrapInteger32()] = element.unwrapUtf16Character()
     }
@@ -69,8 +65,12 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
         return Boolean.of(element.unwrapUtf16Character() in utf16CharacterArray)
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in utf16CharacterArray.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in utf16CharacterArray.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapUtf16CharacterArray(): KUtf16CharacterArray {

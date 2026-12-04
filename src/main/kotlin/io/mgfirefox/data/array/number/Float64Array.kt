@@ -50,17 +50,13 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     }
 
     override fun get(index: Integer32): Float64 {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         return Float64.of(float64Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Float64) {
-        if (!isIndexValid(index) == Boolean.TRUE) {
-            throw IndexNotValidException(index, count)
-        }
+        validateIndex(index)
 
         float64Array[index.unwrapInteger32()] = element.unwrapFloat64()
     }
@@ -69,8 +65,12 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
         return Boolean.of(float64Array.any { it == element.unwrapFloat64() })
     }
 
-    private fun isIndexValid(index: Integer32): Boolean {
-        return Boolean.of(index.unwrapInteger32() in float64Array.indices)
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in float64Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     fun unwrapFloat64Array(): KFloat64Array {
