@@ -2,7 +2,8 @@ package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.iterable.ReadOnlyIterable
-import io.mgfirefox.collection.iterator.KCReadOnlyIterator
+import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
+import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
@@ -22,13 +23,13 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     private val stream: KCStream<ElementT>
 ) : ElementStream<ElementT> {
     override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT> {
-        return create(stream.map(mapper))
+        return create(mapStream(mapper))
     }
 
     override fun <FirstT, SecondT> mapToPair(
         mapper: Mapper<ElementT, Pair<FirstT, SecondT>>
     ): PairStream<FirstT, SecondT> {
-        return createPair(map(mapper).unwrapStream())
+        return createPair(stream.map(mapper))
     }
 
     override fun <FirstT, SecondT> mapToPair(
@@ -40,7 +41,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     override fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
     ): IterableStream<ResultT> {
-        return createIterable(map(mapper).unwrapStream())
+        return createIterable(stream.map(mapper))
     }
 
     override fun <OtherT> zip(other: Stream<OtherT>): PairStream<ElementT, OtherT> {
@@ -113,9 +114,9 @@ abstract class AbstractElementStream<ElementT> protected constructor(
 
     override fun toFixedArray(): FixedArray<ElementT> {
         val count = Integer32.of(stream.count())
-        val iterator: KCReadOnlyIterator<ElementT> = stream.iterator()
+        val iterator: ReadOnlyIterator<ElementT> = ElementReadOnlyIterator(stream.iterator())
 
-        return FixedArray(count) { iterator.next() }
+        return FixedArray(count) { iterator.getNext() }
     }
 
     override fun toArrayList(): ArrayList<ElementT> {
@@ -149,5 +150,11 @@ abstract class AbstractElementStream<ElementT> protected constructor(
 
         throw ArgumentNotValidException(Utf16String.of("count"), count,
             Utf16String.of("count must be non-negative"))
+    }
+
+    private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KCStream<ResultT> {
+        val mappedStream = stream.map(mapper)
+
+        return mappedStream
     }
 }
