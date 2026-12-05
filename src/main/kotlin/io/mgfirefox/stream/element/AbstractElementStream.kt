@@ -14,6 +14,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
+import io.mgfirefox.function.predicate.unwrapPredicate
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.element.iterable.IterableStream
@@ -51,11 +52,11 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun filter(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(stream.filter(predicate))
+        return create(stream.filter(predicate.unwrapPredicate()))
     }
 
     override fun exclude(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        val streamWithoutExcludedElements = stream.filterNot(predicate)
+        val streamWithoutExcludedElements = stream.filterNot(predicate.unwrapPredicate())
 
         return create(streamWithoutExcludedElements)
     }
@@ -71,7 +72,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun takeWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(stream.takeWhile(predicate))
+        return create(stream.takeWhile(predicate.unwrapPredicate()))
     }
 
     override fun takeUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {
@@ -87,7 +88,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun dropWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(stream.dropWhile(predicate))
+        return create(stream.dropWhile(predicate.unwrapPredicate()))
     }
 
     override fun dropUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {

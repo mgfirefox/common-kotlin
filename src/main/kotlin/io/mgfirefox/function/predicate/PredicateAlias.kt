@@ -1,3 +1,5 @@
 package io.mgfirefox.function.predicate
 
-typealias Predicate<ElementT> = (ElementT) -> Boolean
+import io.mgfirefox.data.bool.KBoolean
+
+typealias KPredicate<ElementT> = (ElementT) -> KBoolean
