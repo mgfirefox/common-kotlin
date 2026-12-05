@@ -12,7 +12,7 @@ import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
-import io.mgfirefox.function.initializer.Initializer
+import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.ElementStream
@@ -23,7 +23,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     override val count: Integer32
         get() = array.count
 
-    constructor(count: Integer32, initializer: Initializer<ElementT>) : this(
+    constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         ObjectArray(count, initializer))
 
     override fun isEqual(other: Any?): Boolean {
