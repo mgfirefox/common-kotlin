@@ -95,14 +95,6 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return Optional.of(index)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in array.unwrapArray().indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT> {
         val stream: KCStream<ElementT> = array.unwrapArray().toList()
 
@@ -135,6 +127,14 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in array.unwrapArray().indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

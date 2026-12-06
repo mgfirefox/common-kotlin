@@ -117,22 +117,6 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
         list.clear()
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in list.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
-    private fun validateIndexForElementInsert(index: Integer32) {
-        if (index == count || index.unwrapInteger32() in list.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count + Integer32.of(1))
-    }
-
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
         return unwrapCollection()
     }
@@ -173,6 +157,22 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in list.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
+    }
+
+    private fun validateIndexForElementInsert(index: Integer32) {
+        if (index == count || index.unwrapInteger32() in list.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count + Integer32.of(1))
     }
 
     companion object {

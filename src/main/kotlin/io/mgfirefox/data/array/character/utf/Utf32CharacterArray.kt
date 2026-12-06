@@ -68,14 +68,6 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
         return Boolean.of(element.unwrapUtf32Character() in utf32CharacterArray)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in utf32CharacterArray.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapUtf32CharacterArray(): KUtf32CharacterArray {
         return utf32CharacterArray
     }
@@ -88,6 +80,14 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in utf32CharacterArray.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

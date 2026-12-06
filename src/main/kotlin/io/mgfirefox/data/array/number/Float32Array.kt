@@ -68,14 +68,6 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
         return Boolean.of(float32Array.any { it == element.unwrapFloat32() })
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in float32Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapFloat32Array(): KFloat32Array {
         return float32Array
     }
@@ -88,6 +80,14 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in float32Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

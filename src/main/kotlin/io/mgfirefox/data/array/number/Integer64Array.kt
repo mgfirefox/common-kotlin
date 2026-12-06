@@ -68,14 +68,6 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
         return Boolean.of(element.unwrapInteger64() in integer64Array)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in integer64Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapInteger64Array(): KInteger64Array {
         return integer64Array
     }
@@ -88,6 +80,14 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in integer64Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

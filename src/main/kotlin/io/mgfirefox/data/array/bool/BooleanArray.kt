@@ -70,14 +70,6 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         return Boolean.of(element.unwrapBoolean() in booleanArray)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in booleanArray.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapBooleanArray(): KBooleanArray {
         return booleanArray
     }
@@ -90,6 +82,14 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in booleanArray.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

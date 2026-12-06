@@ -67,14 +67,6 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         return Boolean.of(element in array)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapArray(): KArray<ElementT> {
         return array
     }
@@ -87,6 +79,14 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

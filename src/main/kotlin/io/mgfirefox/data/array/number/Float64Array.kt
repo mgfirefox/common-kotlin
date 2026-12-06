@@ -68,14 +68,6 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
         return Boolean.of(float64Array.any { it == element.unwrapFloat64() })
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in float64Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapFloat64Array(): KFloat64Array {
         return float64Array
     }
@@ -88,6 +80,14 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in float64Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

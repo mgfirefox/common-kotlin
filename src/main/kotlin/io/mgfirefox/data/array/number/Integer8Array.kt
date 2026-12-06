@@ -68,14 +68,6 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
         return Boolean.of(element.unwrapInteger8() in integer8Array)
     }
 
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in integer8Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
     fun unwrapInteger8Array(): KInteger8Array {
         return integer8Array
     }
@@ -88,6 +80,14 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateIndex(index: Integer32) {
+        if (index.unwrapInteger32() in integer8Array.indices) {
+            return
+        }
+
+        throw IndexNotValidException(index, count)
     }
 
     companion object {

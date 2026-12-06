@@ -136,14 +136,6 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         map.clear()
     }
 
-    private fun validateKey(key: KeyT) {
-        if (containsKey(key) == Boolean.TRUE) {
-            return
-        }
-
-        throw KeyNotValidException(key, keys)
-    }
-
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<Pair<KeyT, ValueT>> {
         return unwrapCollection()
     }
@@ -186,6 +178,14 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
+    }
+
+    private fun validateKey(key: KeyT) {
+        if (containsKey(key) == Boolean.TRUE) {
+            return
+        }
+
+        throw KeyNotValidException(key, keys)
     }
 
     companion object {
