@@ -49,18 +49,6 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
         return of(float64.unaryMinus())
     }
 
-    operator fun plus(other: Integer32): Float64 {
-        return of(float64.plus(other.unwrapInteger32()))
-    }
-
-    operator fun plus(other: Integer64): Float64 {
-        return of(float64.plus(other.unwrapInteger64()))
-    }
-
-    operator fun plus(other: Float32): Float64 {
-        return of(float64.plus(other.unwrapFloat32()))
-    }
-
     operator fun plus(other: Float64): Float64 {
         return of(float64.plus(other.float64))
     }
@@ -73,64 +61,16 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
         return of(float64.dec())
     }
 
-    operator fun minus(other: Integer32): Float64 {
-        return of(float64.minus(other.unwrapInteger32()))
-    }
-
-    operator fun minus(other: Integer64): Float64 {
-        return of(float64.minus(other.unwrapInteger64()))
-    }
-
-    operator fun minus(other: Float32): Float64 {
-        return of(float64.minus(other.unwrapFloat32()))
-    }
-
     operator fun minus(other: Float64): Float64 {
         return of(float64.minus(other.float64))
-    }
-
-    operator fun times(other: Integer32): Float64 {
-        return of(float64.times(other.unwrapInteger32()))
-    }
-
-    operator fun times(other: Integer64): Float64 {
-        return of(float64.times(other.unwrapInteger64()))
-    }
-
-    operator fun times(other: Float32): Float64 {
-        return of(float64.times(other.unwrapFloat32()))
     }
 
     operator fun times(other: Float64): Float64 {
         return of(float64.times(other.float64))
     }
 
-    operator fun div(other: Integer32): Float64 {
-        return of(float64.div(other.unwrapInteger32()))
-    }
-
-    operator fun div(other: Integer64): Float64 {
-        return of(float64.div(other.unwrapInteger64()))
-    }
-
-    operator fun div(other: Float32): Float64 {
-        return of(float64.div(other.unwrapFloat32()))
-    }
-
     operator fun div(other: Float64): Float64 {
         return of(float64.div(other.float64))
-    }
-
-    operator fun rem(other: Integer32): Float64 {
-        return of(float64.rem(other.unwrapInteger32()))
-    }
-
-    operator fun rem(other: Integer64): Float64 {
-        return of(float64.rem(other.unwrapInteger64()))
-    }
-
-    operator fun rem(other: Float32): Float64 {
-        return of(float64.rem(other.unwrapFloat32()))
     }
 
     operator fun rem(other: Float64): Float64 {
