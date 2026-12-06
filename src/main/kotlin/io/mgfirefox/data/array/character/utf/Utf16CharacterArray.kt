@@ -9,6 +9,7 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
+import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
@@ -19,7 +20,7 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Utf16Character>) : this(
         KUtf16CharacterArray(count.unwrapInteger32()) { index ->
-            initializer(Integer32.of(index)).unwrapUtf16Character()
+            initializer.unwrapArrayInitializer()(index).unwrapUtf16Character()
         })
 
     override fun isEqual(other: Any?): Boolean {

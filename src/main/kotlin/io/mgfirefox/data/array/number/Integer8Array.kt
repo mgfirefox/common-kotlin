@@ -9,6 +9,7 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
+import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 
@@ -19,7 +20,7 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
 
     constructor(count: Integer32, initializer: ArrayInitializer<Integer8>) : this(
         KInteger8Array(count.unwrapInteger32()) { index ->
-            initializer(Integer32.of(index)).unwrapInteger8()
+            initializer.unwrapArrayInitializer()(index).unwrapInteger8()
         })
 
     override fun isEqual(other: Any?): Boolean {

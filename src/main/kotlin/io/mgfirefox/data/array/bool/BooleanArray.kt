@@ -8,6 +8,7 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
+import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.container.Container
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
@@ -21,7 +22,7 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
 
     constructor(count: Integer32, initializer: ArrayInitializer<Boolean>) : this(
         KBooleanArray(count.unwrapInteger32()) { index ->
-            initializer(Integer32.of(index)).unwrapBoolean()
+            initializer.unwrapArrayInitializer()(index).unwrapBoolean()
         })
 
     override fun isEqual(other: Any?): Boolean {
