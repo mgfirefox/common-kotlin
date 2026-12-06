@@ -24,7 +24,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     override val count: Integer32
         get() = Integer32.of(list.size)
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -40,7 +40,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

@@ -6,7 +6,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 
 interface Equatable {
-    fun isEqual(other: Any?): Boolean
+    fun isEqualTo(other: Any?): Boolean
     fun getHashCode(): Integer32
 
     override fun equals(other: Any?): KBoolean

@@ -39,7 +39,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     override val values: ReadOnlyCollection<ValueT>
         get() = DefaultElementStream(map.values).toArrayList()
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -55,7 +55,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

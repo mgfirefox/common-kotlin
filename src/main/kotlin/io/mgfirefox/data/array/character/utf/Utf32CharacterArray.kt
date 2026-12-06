@@ -23,7 +23,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
             initializer.unwrapArrayInitializer()(index).unwrapUtf32Character()
         })
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -39,7 +39,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

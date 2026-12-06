@@ -8,7 +8,7 @@ import io.mgfirefox.`object`.comparable.Comparable
 
 class Integer32 private constructor(private val integer32: KInteger32) : Number,
     Comparable<Integer32> {
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -25,7 +25,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

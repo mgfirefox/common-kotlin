@@ -23,7 +23,7 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
             initializer.unwrapArrayInitializer()(index).unwrapFloat32()
         })
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -39,7 +39,7 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

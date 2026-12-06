@@ -10,7 +10,7 @@ import io.mgfirefox.`object`.equatable.Equatable
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
     Utf16StringConvertible {
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return TRUE
         }
@@ -26,7 +26,7 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

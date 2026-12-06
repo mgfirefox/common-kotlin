@@ -14,7 +14,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     override val count: Integer32
         get() = Integer32.of(utf16String.length)
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -30,7 +30,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

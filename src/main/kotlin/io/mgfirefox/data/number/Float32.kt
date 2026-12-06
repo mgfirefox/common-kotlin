@@ -7,7 +7,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32> {
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -24,7 +24,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

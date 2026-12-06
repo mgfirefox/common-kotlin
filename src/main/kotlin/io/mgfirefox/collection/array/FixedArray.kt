@@ -26,7 +26,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         ObjectArray(count, initializer))
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -42,7 +42,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

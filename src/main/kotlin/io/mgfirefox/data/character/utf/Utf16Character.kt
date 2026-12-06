@@ -10,7 +10,7 @@ import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character> {
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -26,7 +26,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

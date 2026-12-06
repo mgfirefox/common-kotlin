@@ -13,7 +13,7 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     Utf16StringConvertible {
     constructor(pair: KPair<FirstT, SecondT>) : this(pair.first, pair.second)
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -32,7 +32,7 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

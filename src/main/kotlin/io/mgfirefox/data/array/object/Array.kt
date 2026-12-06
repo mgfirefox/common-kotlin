@@ -22,7 +22,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         KArray(count.unwrapInteger32(), initializer.unwrapArrayInitializer()))
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -38,7 +38,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun equals(other: Any?): kotlin.Boolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {

@@ -23,7 +23,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
             initializer.unwrapArrayInitializer()(index).unwrapInteger64()
         })
 
-    override fun isEqual(other: Any?): Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
@@ -39,7 +39,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     }
 
     override fun equals(other: Any?): KBoolean {
-        return isEqual(other).unwrapBoolean()
+        return isEqualTo(other).unwrapBoolean()
     }
 
     override fun getHashCode(): Integer32 {
