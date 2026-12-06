@@ -42,7 +42,9 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(array.contentHashCode())
+        val hashCode = Integer32.of(array.contentHashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -78,7 +80,9 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(array.contentToString())
+        val utf16String = Utf16String.of(array.contentToString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

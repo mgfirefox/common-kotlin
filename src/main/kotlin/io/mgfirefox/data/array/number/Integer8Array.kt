@@ -43,7 +43,9 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(integer8Array.contentHashCode())
+        val hashCode = Integer32.of(integer8Array.contentHashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -79,7 +81,9 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(integer8Array.contentToString())
+        val utf16String = Utf16String.of(integer8Array.contentToString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

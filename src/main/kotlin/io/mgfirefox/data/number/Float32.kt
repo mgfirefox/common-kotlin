@@ -28,7 +28,9 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(float32.hashCode())
+        val hashCode = Integer32.of(float32.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -144,7 +146,9 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(float32.toString())
+        val utf16String = Utf16String.of(float32.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {
@@ -152,19 +156,27 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun toInteger8(): Integer8 {
-        return Integer8.of(float32.toInt().toByte())
+        val integer8 = Integer8.of(float32.toInt().toByte())
+
+        return integer8
     }
 
     override fun toInteger16(): Integer16 {
-        return Integer16.of(float32.toInt().toShort())
+        val integer16 = Integer16.of(float32.toInt().toShort())
+
+        return integer16
     }
 
     override fun toInteger32(): Integer32 {
-        return Integer32.of(float32.toInt())
+        val integer32 = Integer32.of(float32.toInt())
+
+        return integer32
     }
 
     override fun toInteger64(): Integer64 {
-        return Integer64.of(float32.toLong())
+        val integer64 = Integer64.of(float32.toLong())
+
+        return integer64
     }
 
     override fun toFloat32(): Float32 {
@@ -172,7 +184,9 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun toFloat64(): Float64 {
-        return Float64.of(float32.toDouble())
+        val float64 = Float64.of(float32.toDouble())
+
+        return float64
     }
 
     companion object {

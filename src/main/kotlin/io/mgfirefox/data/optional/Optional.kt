@@ -26,9 +26,9 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
     }
 
     override fun toUtf16String(): Utf16String {
-        val string: KUtf16String = if (hasValue == Boolean.TRUE) "($value)" else "Empty Value"
+        val string = Utf16String.of(if (hasValue == Boolean.TRUE) "($value)" else "Empty Value")
 
-        return Utf16String.of(string)
+        return string
     }
 
     override fun toString(): KUtf16String {

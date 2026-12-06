@@ -30,7 +30,9 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(utf16Character.hashCode())
+        val hashCode = Integer32.of(utf16Character.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -46,7 +48,9 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(utf16Character.toString())
+        val utf16String = Utf16String.of(utf16Character.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {
@@ -58,7 +62,9 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun toUtf32Character(): Utf32Character {
-        return Utf32Character.of(utf16Character.code)
+        val utf32Character = Utf32Character.of(utf16Character.code)
+
+        return utf32Character
     }
 
     fun toInteger32(): Integer32 {

@@ -28,7 +28,9 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(integer8.hashCode())
+        val hashCode = Integer32.of(integer8.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -48,7 +50,9 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(integer8.toString())
+        val utf16String = Utf16String.of(integer8.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {
@@ -60,23 +64,33 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
     }
 
     override fun toInteger16(): Integer16 {
-        return Integer16.of(integer8.toShort())
+        val integer16 = Integer16.of(integer8.toShort())
+
+        return integer16
     }
 
     override fun toInteger32(): Integer32 {
-        return Integer32.of(integer8.toInt())
+        val integer32 = Integer32.of(integer8.toInt())
+
+        return integer32
     }
 
     override fun toInteger64(): Integer64 {
-        return Integer64.of(integer8.toLong())
+        val integer64 = Integer64.of(integer8.toLong())
+
+        return integer64
     }
 
     override fun toFloat32(): Float32 {
-        return Float32.of(integer8.toFloat())
+        val float32 = Float32.of(integer8.toFloat())
+
+        return float32
     }
 
     override fun toFloat64(): Float64 {
-        return Float64.of(integer8.toDouble())
+        val float64 = Float64.of(integer8.toDouble())
+
+        return float64
     }
 
     companion object {

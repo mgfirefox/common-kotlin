@@ -30,7 +30,9 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(boolean.hashCode())
+        val hashCode = Integer32.of(boolean.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -50,7 +52,9 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(boolean.toString())
+        val utf16String = Utf16String.of(boolean.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

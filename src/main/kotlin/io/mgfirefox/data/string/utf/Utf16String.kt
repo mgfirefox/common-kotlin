@@ -34,7 +34,9 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(utf16String.hashCode())
+        val integer32 = Integer32.of(utf16String.hashCode())
+
+        return integer32
     }
 
     override fun hashCode(): KInteger32 {

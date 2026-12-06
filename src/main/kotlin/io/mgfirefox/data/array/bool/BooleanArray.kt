@@ -45,7 +45,9 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(booleanArray.contentHashCode())
+        val hashCode = Integer32.of(booleanArray.contentHashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -81,7 +83,9 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(booleanArray.contentToString())
+        val utf16String = Utf16String.of(booleanArray.contentToString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {
