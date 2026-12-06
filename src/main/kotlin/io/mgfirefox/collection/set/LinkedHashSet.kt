@@ -42,7 +42,9 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(set.hashCode())
+        val hashCode = Integer32.of(set.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -54,7 +56,9 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     override fun getIterator(): Iterator<ElementT> {
-        return ElementIterator(set.iterator())
+        val iterator = ElementIterator(set.iterator())
+
+        return iterator
     }
 
     override fun add(element: ElementT) {
@@ -108,7 +112,9 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(set.toString())
+        val utf16String = Utf16String.of(set.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

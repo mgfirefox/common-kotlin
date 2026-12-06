@@ -44,7 +44,9 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(list.hashCode())
+        val hashCode = Integer32.of(list.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -68,7 +70,9 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun getIterator(): Iterator<ElementT> {
-        return ElementIterator(list.iterator())
+        val iterator = ElementIterator(list.iterator())
+
+        return iterator
     }
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
@@ -162,7 +166,9 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(list.toString())
+        val utf16String = Utf16String.of(list.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

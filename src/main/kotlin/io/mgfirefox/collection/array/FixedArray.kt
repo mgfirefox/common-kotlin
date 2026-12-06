@@ -46,7 +46,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(array.hashCode())
+        val hashCode = Integer32.of(array.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -70,7 +72,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun getIterator(): ReadOnlyIterator<ElementT> {
-        return ElementReadOnlyIterator(array.unwrapArray().iterator())
+        val iterator = ElementReadOnlyIterator(array.unwrapArray().iterator())
+
+        return iterator
     }
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
@@ -124,7 +128,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(array.toString())
+        val utf16String = Utf16String.of(array.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {

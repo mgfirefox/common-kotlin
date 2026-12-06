@@ -59,7 +59,9 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun getHashCode(): Integer32 {
-        return Integer32.of(map.hashCode())
+        val hashCode = Integer32.of(map.hashCode())
+
+        return hashCode
     }
 
     override fun hashCode(): KInteger32 {
@@ -97,7 +99,9 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun getIterator(): Iterator<Pair<KeyT, ValueT>> {
-        return MapPairIterator(map.iterator())
+        val iterator = MapPairIterator(map.iterator())
+
+        return iterator
     }
 
     override fun add(element: Pair<KeyT, ValueT>) {
@@ -175,7 +179,9 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun toUtf16String(): Utf16String {
-        return Utf16String.of(map.toString())
+        val utf16String = Utf16String.of(map.toString())
+
+        return utf16String
     }
 
     override fun toString(): KUtf16String {
