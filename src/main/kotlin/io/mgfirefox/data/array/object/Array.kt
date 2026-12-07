@@ -14,13 +14,12 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
-import io.mgfirefox.`object`.container.Container
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
 
 class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatable,
-    IndexAccessor<ElementT>, Container<ElementT>, Utf16StringConvertible {
+    IndexAccessor<ElementT>, Utf16StringConvertible {
     override val count: Integer32
         get() = Integer32.of(array.size)
 
@@ -66,10 +65,6 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         validateIndex(index)
 
         array[index.unwrapInteger32()] = element
-    }
-
-    override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in array)
     }
 
     fun unwrapArray(): KArray<ElementT> {

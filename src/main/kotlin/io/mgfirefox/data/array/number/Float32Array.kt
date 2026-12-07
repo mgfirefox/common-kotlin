@@ -12,10 +12,8 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
-import io.mgfirefox.`object`.container.Container
 
-class Float32Array(private val float32Array: KFloat32Array) : NumberArray, IndexAccessor<Float32>,
-    Container<Float32> {
+class Float32Array(private val float32Array: KFloat32Array) : NumberArray, IndexAccessor<Float32> {
     override val count: Integer32
         get() = Integer32.of(float32Array.size)
 
@@ -63,10 +61,6 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
         validateIndex(index)
 
         float32Array[index.unwrapInteger32()] = element.unwrapFloat32()
-    }
-
-    override fun isContaining(element: Float32): Boolean {
-        return Boolean.of(float32Array.any { it == element.unwrapFloat32() })
     }
 
     fun unwrapFloat32Array(): KFloat32Array {

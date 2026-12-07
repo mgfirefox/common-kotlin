@@ -12,10 +12,9 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
-import io.mgfirefox.`object`.container.Container
 
 class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
-    IndexAccessor<Integer64>, Container<Integer64> {
+    IndexAccessor<Integer64> {
     override val count: Integer32
         get() = Integer32.of(integer64Array.size)
 
@@ -63,10 +62,6 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
         validateIndex(index)
 
         integer64Array[index.unwrapInteger32()] = element.unwrapInteger64()
-    }
-
-    override fun isContaining(element: Integer64): Boolean {
-        return Boolean.of(element.unwrapInteger64() in integer64Array)
     }
 
     fun unwrapInteger64Array(): KInteger64Array {

@@ -11,13 +11,12 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
-import io.mgfirefox.`object`.container.Container
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
-    IndexAccessor<Boolean>, Container<Boolean>, Utf16StringConvertible {
+    IndexAccessor<Boolean>, Utf16StringConvertible {
     override val count: Integer32
         get() = Integer32.of(booleanArray.size)
 
@@ -65,10 +64,6 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         validateIndex(index)
 
         booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
-    }
-
-    override fun isContaining(element: Boolean): Boolean {
-        return Boolean.of(element.unwrapBoolean() in booleanArray)
     }
 
     fun unwrapBooleanArray(): KBooleanArray {
