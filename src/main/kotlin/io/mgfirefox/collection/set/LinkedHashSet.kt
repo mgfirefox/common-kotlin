@@ -14,7 +14,6 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.stream.element.ElementStream
 
 class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     private val set: KCLinkedHashSet<ElementT> = KCLinkedHashSet(set)
@@ -131,9 +130,9 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): LinkedHashSet<ElementT> {
-            val stream: ElementStream<ElementT> = DefaultElementStream(iterable)
+            val linkedHashSet = DefaultElementStream.fromIterable(iterable)
 
-            return stream.toLinkedHashSet()
+            return linkedHashSet.toLinkedHashSet()
         }
     }
 }

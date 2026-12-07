@@ -1,5 +1,6 @@
 package io.mgfirefox.data.array.character.utf
 
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf32Character
@@ -95,6 +96,11 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
         fun of(vararg elements: Utf32Character): Utf32CharacterArray {
             return Utf32CharacterArray(
                 Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+        }
+
+        @JvmStatic
+        fun fromArray(array: Array<Utf32Character>): Utf32CharacterArray {
+            return of(*array.unwrapArray())
         }
     }
 }

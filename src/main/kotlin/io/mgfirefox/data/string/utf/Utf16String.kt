@@ -80,14 +80,14 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
         @JvmStatic
         fun of(vararg characters: Utf16Character): Utf16String {
-            val array = Utf16CharacterArray(
+            val characterArray = Utf16CharacterArray(
                 Integer32.of(characters.size)) { index -> characters[index.unwrapInteger32()] }
 
-            return from(array)
+            return fromCharacterArray(characterArray)
         }
 
         @JvmStatic
-        fun from(characterArray: Utf16CharacterArray): Utf16String {
+        fun fromCharacterArray(characterArray: Utf16CharacterArray): Utf16String {
             val string: KUtf16String = String(characterArray.unwrapUtf16CharacterArray())
 
             return of(string)

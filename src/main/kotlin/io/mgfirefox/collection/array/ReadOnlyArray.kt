@@ -10,5 +10,5 @@ interface ReadOnlyArray<out ElementT> : ReadOnlyCollection<ElementT>,
     fun getIndexOf(element: @UnsafeVariance ElementT): Optional<Integer32>
     fun getLastIndexOf(element: @UnsafeVariance ElementT): Optional<Integer32>
 
-    fun unwrapReadOnlyArray(): KReadOnlyArray<ElementT>
+    fun unwrapReadOnlyArray(): KCReadOnlyArray<ElementT>
 }

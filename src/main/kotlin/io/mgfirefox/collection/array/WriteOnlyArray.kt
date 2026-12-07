@@ -4,5 +4,5 @@ import io.mgfirefox.`object`.accessor.index.WriteOnlyIndexAccessor
 import io.mgfirefox.`object`.countable.Countable
 
 interface WriteOnlyArray<in ElementT> : WriteOnlyIndexAccessor<ElementT>, Countable {
-    fun unwrapWriteOnlyArray(): KWriteOnlyArray<ElementT>
+    fun unwrapWriteOnlyArray(): KCWriteOnlyArray<ElementT>
 }

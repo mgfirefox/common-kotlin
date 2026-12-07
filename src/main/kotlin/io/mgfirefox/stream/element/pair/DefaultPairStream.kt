@@ -34,7 +34,7 @@ class DefaultPairStream<FirstT, SecondT>(stream: KCStream<Pair<FirstT, SecondT>>
 
     companion object {
         @JvmStatic
-        fun <FirstT, SecondT> from(
+        fun <FirstT, SecondT> fromIterable(
             iterable: ReadOnlyIterable<Pair<FirstT, SecondT>>
         ): DefaultPairStream<FirstT, SecondT> {
             return DefaultPairStream(iterable)

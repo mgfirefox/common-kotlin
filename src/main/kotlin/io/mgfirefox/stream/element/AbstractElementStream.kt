@@ -8,6 +8,7 @@ import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
 import io.mgfirefox.collection.set.LinkedHashSet
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String
@@ -111,6 +112,13 @@ abstract class AbstractElementStream<ElementT> protected constructor(
 
     override fun unwrapStream(): KCStream<ElementT> {
         return stream
+    }
+
+    override fun toArray(): Array<ElementT> {
+        val count = Integer32.of(stream.count())
+        val iterator: ReadOnlyIterator<ElementT> = ElementReadOnlyIterator(stream.iterator())
+
+        return Array(count) { iterator.getNext() }
     }
 
     override fun toFixedArray(): FixedArray<ElementT> {

@@ -1,5 +1,6 @@
 package io.mgfirefox.data.array.bool
 
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -97,6 +98,11 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         fun of(vararg elements: Boolean): BooleanArray {
             return BooleanArray(
                 Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+        }
+
+        @JvmStatic
+        fun fromArray(array: Array<Boolean>): BooleanArray {
+            return of(*array.unwrapArray())
         }
     }
 }

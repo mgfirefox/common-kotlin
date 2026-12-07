@@ -26,7 +26,6 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
-import io.mgfirefox.stream.element.pair.PairStream
 
 class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, ValueT> {
     private val map: KCLinkedHashMap<KeyT, ValueT> = KCLinkedHashMap(map)
@@ -200,9 +199,9 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         fun <KeyT, ValueT> from(
             iterable: ReadOnlyIterable<Pair<KeyT, ValueT>>
         ): LinkedHashMap<KeyT, ValueT> {
-            val stream: PairStream<KeyT, ValueT> = DefaultPairStream(iterable)
+            val linkedHashMap = DefaultPairStream.fromIterable(iterable).toLinkedHashMap()
 
-            return stream.toLinkedHashMap()
+            return linkedHashMap
         }
     }
 }

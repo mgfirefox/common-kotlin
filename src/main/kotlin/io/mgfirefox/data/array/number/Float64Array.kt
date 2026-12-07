@@ -1,5 +1,6 @@
 package io.mgfirefox.data.array.number
 
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Float64
@@ -95,6 +96,11 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
         fun of(vararg elements: Float64): Float64Array {
             return Float64Array(
                 Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+        }
+
+        @JvmStatic
+        fun fromArray(array: Array<Float64>): Float64Array {
+            return of(*array.unwrapArray())
         }
     }
 }

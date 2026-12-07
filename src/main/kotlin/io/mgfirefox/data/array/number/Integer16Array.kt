@@ -1,5 +1,6 @@
 package io.mgfirefox.data.array.number
 
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer16
@@ -95,6 +96,11 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
         fun of(vararg elements: Integer16): Integer16Array {
             return Integer16Array(
                 Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+        }
+
+        @JvmStatic
+        fun fromArray(array: Array<Integer16>): Integer16Array {
+            return of(*array.unwrapArray())
         }
     }
 }

@@ -15,7 +15,6 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.stream.element.ElementStream
 import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
 class FixedArray<ElementT> private constructor(private val array: ObjectArray<ElementT>) :
@@ -25,6 +24,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         ObjectArray(count, initializer))
+
+    constructor(array: KCReadOnlyArray<ElementT>) : this(Integer32.of(array.size),
+        { index -> array[index.unwrapInteger32()] })
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -103,20 +105,20 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return collection
     }
 
-    override fun unwrapReadOnlyArray(): KReadOnlyArray<ElementT> {
+    override fun unwrapReadOnlyArray(): KCReadOnlyArray<ElementT> {
         return unwrapArray()
     }
 
-    override fun unwrapWriteOnlyArray(): KWriteOnlyArray<ElementT> {
+    override fun unwrapWriteOnlyArray(): KCWriteOnlyArray<ElementT> {
         return unwrapArray()
     }
 
-    override fun unwrapArray(): KArray<ElementT> {
+    override fun unwrapArray(): KCArray<ElementT> {
         return unwrapFixedArray()
     }
 
-    fun unwrapFixedArray(): KFixedArray<ElementT> {
-        return KFixedArray(array.unwrapArray().toList())
+    fun unwrapFixedArray(): KCFixedArray<ElementT> {
+        return KCFixedArray(array.unwrapArray().toList())
     }
 
     override fun toUtf16String(): Utf16String {
@@ -140,8 +142,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): FixedArray<ElementT> {
-            return FixedArray(
-                Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+            val array: KCReadOnlyArray<ElementT> = listOf(*elements)
+
+            return FixedArray(array)
         }
 
         @JvmStatic
@@ -151,9 +154,9 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
         @JvmStatic
         fun <ElementT> from(iterable: ReadOnlyIterable<ElementT>): FixedArray<ElementT> {
-            val elementStream: ElementStream<ElementT> = DefaultElementStream(iterable)
+            val fixedArray = DefaultElementStream.fromIterable(iterable).toFixedArray()
 
-            return elementStream.toFixedArray()
+            return fixedArray
         }
     }
 }
