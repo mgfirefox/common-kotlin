@@ -70,7 +70,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in array)
+        return Boolean.of(element in array.unwrapArray())
     }
 
     override fun getIterator(): ReadOnlyIterator<ElementT> {
