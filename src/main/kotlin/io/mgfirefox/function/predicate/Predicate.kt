@@ -6,6 +6,10 @@ import io.mgfirefox.data.bool.Boolean
 
 typealias Predicate<ElementT> = (ElementT) -> Boolean
 
+fun <ElementT> KPredicate<ElementT>.wrapPredicate(): Predicate<ElementT> {
+    return { element -> Boolean.of(this(element)) }
+}
+
 fun <ElementT> Predicate<ElementT>.unwrapPredicate(): KPredicate<ElementT> {
     return { element -> this(element).unwrapBoolean() }
 }
