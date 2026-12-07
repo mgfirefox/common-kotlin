@@ -1,3 +1,5 @@
+@file:JvmName("PredicateUtility")
+
 package io.mgfirefox.function.predicate
 
 import io.mgfirefox.data.bool.Boolean

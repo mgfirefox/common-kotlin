@@ -1,3 +1,5 @@
+@file:JvmName("DefaultElementStreamUtility")
+
 package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.iterable.ReadOnlyIterable

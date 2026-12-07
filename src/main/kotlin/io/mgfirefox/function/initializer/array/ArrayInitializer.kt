@@ -1,3 +1,5 @@
+@file:JvmName("ArrayInitializerUtility")
+
 package io.mgfirefox.function.initializer.array
 
 import io.mgfirefox.data.number.Integer32
