@@ -2,7 +2,7 @@
 
 package io.mgfirefox.stream.element
 
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.array.bool.BooleanArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf32CharacterArray

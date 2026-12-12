@@ -1,6 +1,6 @@
 package io.mgfirefox.stream.element.pair
 
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream

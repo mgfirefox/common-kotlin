@@ -1,6 +1,6 @@
 package io.mgfirefox.stream
 
-import io.mgfirefox.collection.iterable.KCReadOnlyIterable
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import java.util.stream.BaseStream
 
 typealias KCStream<ElementT> = KCReadOnlyIterable<ElementT>

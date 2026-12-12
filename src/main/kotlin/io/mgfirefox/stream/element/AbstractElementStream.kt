@@ -1,7 +1,7 @@
 package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.array.FixedArray
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.collection.list.ArrayList

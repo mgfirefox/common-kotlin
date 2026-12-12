@@ -1,4 +1,4 @@
-package io.mgfirefox.collection.iterable
+package io.mgfirefox.`object`.iterable
 
 import io.mgfirefox.collection.iterator.WriteOnlyIterator
 

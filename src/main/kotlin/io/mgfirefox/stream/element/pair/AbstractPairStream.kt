@@ -1,6 +1,6 @@
 package io.mgfirefox.stream.element.pair
 
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.map.KCReadOnlyMap
 import io.mgfirefox.collection.map.LinkedHashMap
 import io.mgfirefox.data.number.Integer32

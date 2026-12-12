@@ -1,6 +1,6 @@
 package io.mgfirefox.collection
 
-import io.mgfirefox.collection.iterable.WriteOnlyIterable
+import io.mgfirefox.`object`.iterable.WriteOnlyIterable
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.`object`.countable.Countable
 

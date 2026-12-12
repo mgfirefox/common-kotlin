@@ -3,8 +3,8 @@ package io.mgfirefox.collection.set
 import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
-import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementIterator
 import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.data.bool.Boolean

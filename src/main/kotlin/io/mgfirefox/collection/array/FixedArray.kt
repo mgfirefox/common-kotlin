@@ -1,7 +1,7 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.KCReadOnlyCollection
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
 import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.data.bool.Boolean

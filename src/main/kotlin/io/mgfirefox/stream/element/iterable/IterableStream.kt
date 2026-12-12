@@ -1,6 +1,6 @@
 package io.mgfirefox.stream.element.iterable
 
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.convert.iterable.IterableConvertStream

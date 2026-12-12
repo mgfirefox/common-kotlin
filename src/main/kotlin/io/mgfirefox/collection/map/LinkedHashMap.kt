@@ -6,8 +6,8 @@ import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
 import io.mgfirefox.collection.array.Array
 import io.mgfirefox.collection.array.FixedArray
-import io.mgfirefox.collection.iterable.KCWriteOnlyIterable
-import io.mgfirefox.collection.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.collection.iterator.KCIterator
 import io.mgfirefox.collection.iterator.MapPairIterator
