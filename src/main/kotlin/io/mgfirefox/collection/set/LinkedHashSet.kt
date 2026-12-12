@@ -11,6 +11,7 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.iterator.collection.CollectionIterator
 import io.mgfirefox.iterator.collection.ElementIterator
+import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -79,6 +80,10 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
+        return unwrapIterable()
+    }
+
+    override fun unwrapIterable(): KCIterable<ElementT> {
         return unwrapCollection()
     }
 

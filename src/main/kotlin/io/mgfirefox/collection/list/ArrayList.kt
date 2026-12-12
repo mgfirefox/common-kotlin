@@ -13,6 +13,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.iterator.collection.CollectionIterator
 import io.mgfirefox.iterator.collection.ElementIterator
+import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -117,6 +118,10 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
+        return unwrapIterable()
+    }
+
+    override fun unwrapIterable(): KCIterable<ElementT> {
         return unwrapCollection()
     }
 

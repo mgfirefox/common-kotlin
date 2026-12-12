@@ -22,6 +22,7 @@ import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.iterator.collection.CollectionIterator
 import io.mgfirefox.iterator.collection.KCCollectionIterator
 import io.mgfirefox.iterator.collection.MapPairIterator
+import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -136,6 +137,10 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<Pair<KeyT, ValueT>> {
+        return unwrapIterable()
+    }
+
+    override fun unwrapIterable(): KCIterable<Pair<KeyT, ValueT>> {
         return unwrapCollection()
     }
 
