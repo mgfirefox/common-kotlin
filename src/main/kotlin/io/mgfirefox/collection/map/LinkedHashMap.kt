@@ -19,8 +19,8 @@ import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
-import io.mgfirefox.iterator.KCIterator
 import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.iterator.collection.KCCollectionIterator
 import io.mgfirefox.iterator.collection.MapPairIterator
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
@@ -248,7 +248,7 @@ private class LinkedHashMapCollection<KeyT, ValueT>(
         return set.isEmpty()
     }
 
-    override fun iterator(): KCIterator<Pair<KeyT, ValueT>> {
+    override fun iterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {
         return set.iterator()
     }
 

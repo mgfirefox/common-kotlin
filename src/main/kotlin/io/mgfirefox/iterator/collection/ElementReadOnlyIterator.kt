@@ -14,6 +14,10 @@ class ElementReadOnlyIterator<out ElementT>(private val iterator: KCReadOnlyIter
     }
 
     override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT> {
+        return unwrapReadOnlyCollectionIterator()
+    }
+
+    override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ElementT> {
         return iterator
     }
 }

@@ -4,7 +4,7 @@ import kotlin.collections.LinkedHashMap
 import kotlin.collections.Map
 
 typealias KCReadOnlyMap<KeyT, ValueT> = Map<KeyT, ValueT>
-typealias KCWriteOnlyMap<KeyT, ValueT> = MutableMap<in KeyT, in ValueT>
+typealias KCWriteOnlyMap<KeyT, ValueT> = KCMap<in KeyT, in ValueT>
 typealias KCMap<KeyT, ValueT> = MutableMap<KeyT, ValueT>
 
 typealias KCLinkedHashMap<KeyT, ValueT> = LinkedHashMap<KeyT, ValueT>

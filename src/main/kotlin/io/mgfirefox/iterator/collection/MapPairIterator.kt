@@ -10,7 +10,7 @@ import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.KCWriteOnlyIterator
 
 class MapPairIterator<KeyT, ValueT>(
-    private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
+    private val iterator: KCCollectionIterator<KCMapEntry<KeyT, ValueT>>
 ) : CollectionIterator<Pair<KeyT, ValueT>> {
     override fun hasNext(): Boolean {
         return Boolean.of(iterator.hasNext())
@@ -39,13 +39,25 @@ class MapPairIterator<KeyT, ValueT>(
     }
 
     override fun unwrapIterator(): KCIterator<Pair<KeyT, ValueT>> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<Pair<KeyT, ValueT>> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapWriteOnlyCollectionIterator(): KCWriteOnlyCollectionIterator<Pair<KeyT, ValueT>> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapCollectionIterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {
         return MapPairIteratorWrapper(iterator)
     }
 }
 
 private class MapPairIteratorWrapper<KeyT, ValueT>(
-    private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
-) : KCIterator<Pair<KeyT, ValueT>> {
+    private val iterator: KCCollectionIterator<KCMapEntry<KeyT, ValueT>>
+) : KCCollectionIterator<Pair<KeyT, ValueT>> {
     override fun hasNext(): KBoolean {
         return iterator.hasNext()
     }

@@ -5,7 +5,7 @@ import io.mgfirefox.iterator.KCIterator
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.KCWriteOnlyIterator
 
-class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) :
+class ElementIterator<ElementT>(private val iterator: KCCollectionIterator<ElementT>) :
     CollectionIterator<ElementT> {
     override fun hasNext(): Boolean {
         return Boolean.of(iterator.hasNext())
@@ -32,6 +32,18 @@ class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) :
     }
 
     override fun unwrapIterator(): KCIterator<ElementT> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ElementT> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapWriteOnlyCollectionIterator(): KCWriteOnlyCollectionIterator<ElementT> {
+        return unwrapCollectionIterator()
+    }
+
+    override fun unwrapCollectionIterator(): KCCollectionIterator<ElementT> {
         return iterator
     }
 }
