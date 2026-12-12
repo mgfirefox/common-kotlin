@@ -5,11 +5,15 @@ import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.ElementStream
+import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
 import io.mgfirefox.stream.element.pair.PairStream
 
-class DefaultIterableStream<ElementT>(stream: KCStream<ReadOnlyIterable<ElementT>>) :
-    AbstractIterableStream<ElementT>(stream) {
+class DefaultIterableStream<ElementT>(iterableStream: KCStream<ReadOnlyIterable<ElementT>>) :
+    AbstractIterableStream<ElementT>(iterableStream) {
+    constructor(iterableStream: JUSElementStream<ReadOnlyIterable<ElementT>>) : this(
+        iterableStream.toList())
+
     override fun createDerived(
         stream: ElementStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT> {

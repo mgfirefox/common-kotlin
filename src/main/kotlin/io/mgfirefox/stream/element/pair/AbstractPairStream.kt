@@ -9,11 +9,15 @@ import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.AbstractElementStream
 import io.mgfirefox.stream.element.ElementStream
+import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.iterable.IterableStream
 
 abstract class AbstractPairStream<FirstT, SecondT> protected constructor(
-    stream: KCStream<Pair<FirstT, SecondT>>
-) : AbstractElementStream<Pair<FirstT, SecondT>>(stream), PairStream<FirstT, SecondT> {
+    pairStream: KCStream<Pair<FirstT, SecondT>>
+) : AbstractElementStream<Pair<FirstT, SecondT>>(pairStream), PairStream<FirstT, SecondT> {
+    protected constructor(pairStream: JUSElementStream<Pair<FirstT, SecondT>>) : this(
+        pairStream.toList())
+
     override fun filter(predicate: Predicate<Pair<FirstT, SecondT>>): PairStream<FirstT, SecondT> {
         return createDerived(this.filter(predicate))
     }

@@ -7,13 +7,17 @@ import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.AbstractElementStream
 import io.mgfirefox.stream.element.ElementStream
+import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.PairStream
 
 abstract class AbstractIterableStream<ElementT> protected constructor(
-    private val stream: KCStream<ReadOnlyIterable<ElementT>>
-) : AbstractElementStream<ReadOnlyIterable<ElementT>>(stream), IterableStream<ElementT> {
+    private val iterableStream: KCStream<ReadOnlyIterable<ElementT>>
+) : AbstractElementStream<ReadOnlyIterable<ElementT>>(iterableStream), IterableStream<ElementT> {
+    protected constructor(iterableStream: JUSElementStream<ReadOnlyIterable<ElementT>>) : this(
+        iterableStream.toList())
+
     override fun flatten(): ElementStream<ElementT> {
-        return create(stream.flatten())
+        return create(iterableStream.flatten())
     }
 
     override fun filter(

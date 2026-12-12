@@ -29,8 +29,10 @@ import io.mgfirefox.stream.element.iterable.IterableStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
 import io.mgfirefox.stream.element.pair.PairStream
 
-class DefaultElementStream<ElementT>(stream: KCStream<ElementT>) :
-    AbstractElementStream<ElementT>(stream) {
+class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
+    AbstractElementStream<ElementT>(elementStream) {
+    constructor(elementStream: JUSElementStream<ElementT>) : this(elementStream.toList())
+
     override fun createDerived(stream: ElementStream<ElementT>): ElementStream<ElementT> {
         return stream
     }

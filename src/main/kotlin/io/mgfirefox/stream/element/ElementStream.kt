@@ -45,4 +45,6 @@ interface ElementStream<ElementT> : Stream<ElementT>, TransformStream<ElementT>,
     override fun reverse(): ElementStream<ElementT>
 
     override fun shuffle(): ElementStream<ElementT>
+
+    fun unwrapJavaElementStream(): JUSElementStream<ElementT>
 }
