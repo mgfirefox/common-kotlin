@@ -11,14 +11,8 @@ class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : It
         return iterator.next()
     }
 
-    override fun advance(): Boolean {
-        if (!hasNext() == Boolean.TRUE) {
-            return Boolean.FALSE
-        }
-
+    override fun moveToNext() {
         getNext()
-
-        return Boolean.TRUE
     }
 
     override fun remove() {

@@ -19,14 +19,8 @@ class MapPairIterator<KeyT, ValueT>(
         return Pair(nextEntry.key, nextEntry.value)
     }
 
-    override fun advance(): Boolean {
-        if (!hasNext() == Boolean.TRUE) {
-            return Boolean.FALSE
-        }
-
+    override fun moveToNext() {
         getNext()
-
-        return Boolean.TRUE
     }
 
     override fun remove() {
