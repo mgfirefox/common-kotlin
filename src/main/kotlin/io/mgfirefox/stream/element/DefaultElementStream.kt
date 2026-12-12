@@ -2,7 +2,6 @@
 
 package io.mgfirefox.stream.element
 
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.array.bool.BooleanArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf32CharacterArray
@@ -23,6 +22,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.iterable.DefaultIterableStream
 import io.mgfirefox.stream.element.iterable.IterableStream

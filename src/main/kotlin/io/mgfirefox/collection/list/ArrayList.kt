@@ -3,10 +3,6 @@ package io.mgfirefox.collection.list
 import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
-import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.collection.iterator.ElementIterator
-import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -15,6 +11,10 @@ import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.iterator.collection.ElementIterator
+import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
@@ -68,7 +68,7 @@ class ArrayList<ElementT>(list: KCReadOnlyList<ElementT>) : List<ElementT> {
         return Boolean.of(element in list)
     }
 
-    override fun getIterator(): Iterator<ElementT> {
+    override fun getIterator(): CollectionIterator<ElementT> {
         val iterator = ElementIterator(list.iterator())
 
         return iterator

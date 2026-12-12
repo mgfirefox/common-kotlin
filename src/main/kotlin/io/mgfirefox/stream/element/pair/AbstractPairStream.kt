@@ -1,11 +1,11 @@
 package io.mgfirefox.stream.element.pair
 
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.collection.map.KCReadOnlyMap
 import io.mgfirefox.collection.map.LinkedHashMap
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.predicate.Predicate
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.AbstractElementStream
 import io.mgfirefox.stream.element.ElementStream

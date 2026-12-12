@@ -1,14 +1,17 @@
-package io.mgfirefox.collection.iterator
+package io.mgfirefox.iterator.collection
 
 import io.mgfirefox.collection.map.KCMapEntry
 import io.mgfirefox.collection.map.fromMapEntry
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.iterator.KCIterator
+import io.mgfirefox.iterator.KCReadOnlyIterator
+import io.mgfirefox.iterator.KCWriteOnlyIterator
 
 class MapPairIterator<KeyT, ValueT>(
     private val iterator: KCIterator<KCMapEntry<KeyT, ValueT>>
-) : Iterator<Pair<KeyT, ValueT>> {
+) : CollectionIterator<Pair<KeyT, ValueT>> {
     override fun hasNext(): Boolean {
         return Boolean.of(iterator.hasNext())
     }

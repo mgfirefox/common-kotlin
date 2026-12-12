@@ -1,10 +1,10 @@
 package io.mgfirefox.stream.element
 
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.convert.ConvertStream
 import io.mgfirefox.stream.element.iterable.IterableStream

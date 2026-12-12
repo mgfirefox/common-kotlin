@@ -3,16 +3,16 @@ package io.mgfirefox.collection.set
 import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
-import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.collection.iterator.ElementIterator
-import io.mgfirefox.collection.iterator.Iterator
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.iterator.collection.ElementIterator
+import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 
 class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
@@ -54,7 +54,7 @@ class LinkedHashSet<ElementT>(set: KCReadOnlySet<ElementT>) : Set<ElementT> {
         return Boolean.of(element in set)
     }
 
-    override fun getIterator(): Iterator<ElementT> {
+    override fun getIterator(): CollectionIterator<ElementT> {
         val iterator = ElementIterator(set.iterator())
 
         return iterator

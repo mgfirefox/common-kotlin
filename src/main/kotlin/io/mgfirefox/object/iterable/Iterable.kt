@@ -1,7 +1,7 @@
 package io.mgfirefox.`object`.iterable
 
-import io.mgfirefox.collection.iterator.Iterator
-import io.mgfirefox.collection.iterator.KCIterator
+import io.mgfirefox.iterator.Iterator
+import io.mgfirefox.iterator.KCIterator
 
 interface Iterable<ElementT> : KCIterable<ElementT>, ReadOnlyIterable<ElementT>,
     WriteOnlyIterable<ElementT> {

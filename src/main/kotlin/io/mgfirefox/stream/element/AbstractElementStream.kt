@@ -1,9 +1,6 @@
 package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.array.FixedArray
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
-import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.collection.set.KCReadOnlySet
@@ -16,6 +13,9 @@ import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
+import io.mgfirefox.iterator.collection.ElementReadOnlyIterator
+import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.JUSStream
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream
@@ -128,14 +128,16 @@ abstract class AbstractElementStream<ElementT> protected constructor(
 
     override fun toArray(): Array<ElementT> {
         val count = Integer32.of(elementStream.count())
-        val iterator: ReadOnlyIterator<ElementT> = ElementReadOnlyIterator(elementStream.iterator())
+        val iterator: ReadOnlyCollectionIterator<ElementT> =
+            ElementReadOnlyIterator(elementStream.iterator())
 
         return Array(count) { iterator.getNext() }
     }
 
     override fun toFixedArray(): FixedArray<ElementT> {
         val count = Integer32.of(elementStream.count())
-        val iterator: ReadOnlyIterator<ElementT> = ElementReadOnlyIterator(elementStream.iterator())
+        val iterator: ReadOnlyCollectionIterator<ElementT> =
+            ElementReadOnlyIterator(elementStream.iterator())
 
         return FixedArray(count) { iterator.getNext() }
     }

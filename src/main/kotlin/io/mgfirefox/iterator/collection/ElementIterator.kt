@@ -1,8 +1,12 @@
-package io.mgfirefox.collection.iterator
+package io.mgfirefox.iterator.collection
 
 import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.iterator.KCIterator
+import io.mgfirefox.iterator.KCReadOnlyIterator
+import io.mgfirefox.iterator.KCWriteOnlyIterator
 
-class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) : Iterator<ElementT> {
+class ElementIterator<ElementT>(private val iterator: KCIterator<ElementT>) :
+    CollectionIterator<ElementT> {
     override fun hasNext(): Boolean {
         return Boolean.of(iterator.hasNext())
     }

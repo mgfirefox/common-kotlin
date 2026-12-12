@@ -1,9 +1,10 @@
-package io.mgfirefox.collection.iterator
+package io.mgfirefox.iterator.collection
 
 import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.iterator.KCWriteOnlyIterator
 
 class ElementWriteOnlyIterator<in ElementT>(private val iterator: KCWriteOnlyIterator<ElementT>) :
-    WriteOnlyIterator<ElementT> {
+    WriteOnlyCollectionIterator<ElementT> {
     override fun hasNext(): Boolean {
         return Boolean.of(iterator.hasNext())
     }

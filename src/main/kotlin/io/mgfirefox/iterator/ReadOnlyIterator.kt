@@ -1,4 +1,4 @@
-package io.mgfirefox.collection.iterator
+package io.mgfirefox.iterator
 
 import io.mgfirefox.data.bool.Boolean
 

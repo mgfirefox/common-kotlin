@@ -1,9 +1,6 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.KCReadOnlyCollection
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.collection.iterator.ElementReadOnlyIterator
-import io.mgfirefox.collection.iterator.ReadOnlyIterator
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -13,6 +10,9 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
+import io.mgfirefox.iterator.collection.ElementReadOnlyIterator
+import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.data.array.`object`.Array as ObjectArray
@@ -73,7 +73,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         return Boolean.of(element in array.unwrapArray())
     }
 
-    override fun getIterator(): ReadOnlyIterator<ElementT> {
+    override fun getIterator(): ReadOnlyCollectionIterator<ElementT> {
         val iterator = ElementReadOnlyIterator(array.unwrapArray().iterator())
 
         return iterator

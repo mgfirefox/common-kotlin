@@ -1,8 +1,8 @@
 package io.mgfirefox.stream.transform
 
-import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.mapper.Mapper
+import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 import io.mgfirefox.stream.transform.pair.PairTransformStream
