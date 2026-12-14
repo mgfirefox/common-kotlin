@@ -11,11 +11,7 @@ open class RuntimeException(
     final override val cause: KThrowable?
         get() = innerCause?.unwrapThrowable()
 
-    constructor() : this(Utf16String.EMPTY)
-
     constructor(utf16Message: Utf16String) : this(utf16Message, null)
-
-    constructor(innerCause: Throwable?) : this(Utf16String.EMPTY, innerCause)
 
     constructor(runtimeException: KRuntimeException) : this(
         Utf16String.of(runtimeException.message ?: ""),

@@ -11,11 +11,7 @@ open class Exception(
     final override val cause: KThrowable?
         get() = innerCause?.unwrapThrowable()
 
-    constructor() : this(Utf16String.EMPTY)
-
     constructor(utf16Message: Utf16String) : this(utf16Message, null)
-
-    constructor(innerCause: Throwable?) : this(Utf16String.EMPTY, innerCause)
 
     constructor(exception: KException) : this(Utf16String.of(exception.message ?: ""),
         exception.cause?.let { Throwable.of(it) })
