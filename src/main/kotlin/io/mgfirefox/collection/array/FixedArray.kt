@@ -344,6 +344,14 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             override fun remove() {
                 throw UnsupportedOperationException()
             }
+
+            override fun forEachRemaining(action: Consumer<in ElementT>) {
+                while (this@Iterator.hasNext() == Boolean.TRUE) {
+                    val nextElement: ElementT = getNext()
+
+                    action.accept(nextElement)
+                }
+            }
         }
     }
 

@@ -316,6 +316,14 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
                     throw e.unwrapStateNotValidIteratorException()
                 }
             }
+
+            override fun forEachRemaining(action: Consumer<in Pair<KeyT, ValueT>>) {
+                while (this@Iterator.hasNext() == Boolean.TRUE) {
+                    val nextElement: Pair<KeyT, ValueT> = getNext()
+
+                    action.accept(nextElement)
+                }
+            }
         }
     }
 

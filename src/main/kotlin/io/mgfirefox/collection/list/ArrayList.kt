@@ -29,6 +29,7 @@ import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
+import java.util.function.Consumer
 
 class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<ElementT>,
     RandomAccess {
@@ -445,6 +446,14 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
                     this@Iterator.remove()
                 } catch (e: CursorNotValidIteratorException) {
                     throw e.unwrapStateNotValidIteratorException()
+                }
+            }
+
+            override fun forEachRemaining(action: Consumer<in ElementT>) {
+                while (this@Iterator.hasNext() == Boolean.TRUE) {
+                    val nextElement: ElementT = getNext()
+
+                    action.accept(nextElement)
                 }
             }
         }
