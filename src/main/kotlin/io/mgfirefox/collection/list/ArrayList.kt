@@ -30,13 +30,14 @@ import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 
-class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<ElementT>, RandomAccess {
+class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<ElementT>,
+    RandomAccess {
     constructor(capacity: Integer32) : this(KCArrayList(capacity.unwrapInteger32()))
 
     constructor(list: KCReadOnlyList<ElementT>) : this(KCArrayList(list))
 
     override val count: Integer32
-        get() = Integer32.of(list.size)
+        get() = Integer32.of(arrayList.size)
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -48,7 +49,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
 
         when (other) {
             is ArrayList<*> -> {
-                if (list != other.list) {
+                if (arrayList != other.arrayList) {
                     return Boolean.FALSE
                 }
             }
@@ -74,7 +75,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(list.hashCode())
+        val hashCode = Integer32.of(arrayList.hashCode())
 
         return hashCode
     }
@@ -86,17 +87,17 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     override fun get(index: Integer32): ElementT {
         validateIndex(index)
 
-        return list[index.unwrapInteger32()]
+        return arrayList[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
         validateIndex(index)
 
-        list[index.unwrapInteger32()] = element
+        arrayList[index.unwrapInteger32()] = element
     }
 
     override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in list)
+        return Boolean.of(element in arrayList)
     }
 
     override fun getIterator(): ListIterator<ElementT> {
@@ -104,7 +105,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(list.indexOf(element))
+        val index = Integer32.of(arrayList.indexOf(element))
         if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
@@ -113,7 +114,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(list.lastIndexOf(element))
+        val index = Integer32.of(arrayList.lastIndexOf(element))
         if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
@@ -122,27 +123,27 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     override fun add(element: ElementT) {
-        list.add(element)
+        arrayList.add(element)
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
         validateIndexForInsert(index)
 
-        list.add(index.unwrapInteger32(), element)
+        arrayList.add(index.unwrapInteger32(), element)
     }
 
     override fun remove(element: ElementT): Boolean {
-        return Boolean.of(list.remove(element))
+        return Boolean.of(arrayList.remove(element))
     }
 
     override fun removeAt(index: Integer32): ElementT {
         validateIndex(index)
 
-        return list.removeAt(index.unwrapInteger32())
+        return arrayList.removeAt(index.unwrapInteger32())
     }
 
     override fun clear() {
-        list.clear()
+        arrayList.clear()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
@@ -174,11 +175,11 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     override fun unwrapList(): KCList<ElementT> {
-        return list
+        return arrayList
     }
 
     override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(list.toString())
+        val utf16String = Utf16String.of(arrayList.toString())
 
         return utf16String
     }
@@ -188,7 +189,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in list.indices) {
+        if (index.unwrapInteger32() in arrayList.indices) {
             return
         }
 
@@ -196,7 +197,7 @@ class ArrayList<ElementT>(private val list: KCArrayList<ElementT>) : List<Elemen
     }
 
     private fun validateIndexForInsert(index: Integer32) {
-        if (index == count || index.unwrapInteger32() in list.indices) {
+        if (index == count || index.unwrapInteger32() in arrayList.indices) {
             return
         }
 
