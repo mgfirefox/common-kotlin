@@ -7,7 +7,6 @@ import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
@@ -18,6 +17,7 @@ import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.element.iterable.IterableStream
 import io.mgfirefox.stream.element.pair.PairStream
+import io.mgfirefox.utility.validation.validateNonNegative
 
 abstract class AbstractElementStream<ElementT> protected constructor(
     private val elementStream: KCStream<ElementT>
@@ -69,7 +69,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun take(count: Integer32): ElementStream<ElementT> {
-        validateCountNonNegative(count)
+        count.validateNonNegative(Utf16String.of("count"))
 
         return create(elementStream.take(count.unwrapInteger32()))
     }
@@ -85,7 +85,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun drop(count: Integer32): ElementStream<ElementT> {
-        validateCountNonNegative(count)
+        count.validateNonNegative(Utf16String.of("count"))
 
         return create(elementStream.drop(count.unwrapInteger32()))
     }
@@ -160,15 +160,6 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     protected abstract fun <ElementT> createIterable(
         stream: KCStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
-
-    protected fun validateCountNonNegative(count: Integer32) {
-        if (count >= Integer32.of(0)) {
-            return
-        }
-
-        throw ArgumentNotValidException(Utf16String.of("count"), count,
-            Utf16String.of("count must be non-negative"))
-    }
 
     private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KCStream<ResultT> {
         val mappedStream = elementStream.map(mapper)

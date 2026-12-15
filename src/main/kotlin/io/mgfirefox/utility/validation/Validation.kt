@@ -9,7 +9,8 @@ import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 
 fun Integer32.validateIndex(minIndex: Integer32, maxIndexExclusive: Integer32) {
     if (maxIndexExclusive < minIndex) {
-        throw ArgumentNotValidException(Utf16String.of("maxIndexExclusive"), maxIndexExclusive, Utf16String.of("maxIndexExclusive must be more than minIndex ($minIndex)"))
+        throw ArgumentNotValidException(Utf16String.of("maxIndexExclusive"), maxIndexExclusive,
+            Utf16String.of("maxIndexExclusive must be more than minIndex ($minIndex)"))
     }
 
     if (this !in minIndex..<maxIndexExclusive) {
@@ -23,7 +24,8 @@ fun Integer32.validateIndex(maxIndexExclusive: Integer32) {
 
 fun Integer32.validateIndexForInsert(minIndex: Integer32, maxIndex: Integer32) {
     if (maxIndex < minIndex) {
-        throw ArgumentNotValidException(Utf16String.of("maxIndex"), maxIndex, Utf16String.of("maxIndex must be more than minIndex ($minIndex)"))
+        throw ArgumentNotValidException(Utf16String.of("maxIndex"), maxIndex,
+            Utf16String.of("maxIndex must be more than minIndex ($minIndex)"))
     }
 
     if (this !in minIndex..<maxIndex) {
@@ -33,4 +35,11 @@ fun Integer32.validateIndexForInsert(minIndex: Integer32, maxIndex: Integer32) {
 
 fun Integer32.validateIndexForInsert(maxIndex: Integer32) {
     return this.validateIndexForInsert(Integer32.of(0), maxIndex)
+}
+
+fun Integer32.validateNonNegative(argumentName: Utf16String) {
+    if (this >= Integer32.of(0)) {
+        throw ArgumentNotValidException(argumentName, this,
+            Utf16String.of("$argumentName must be non-negative"))
+    }
 }
