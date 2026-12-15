@@ -28,6 +28,7 @@ import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
+import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
 import java.util.function.Consumer
 import java.util.function.IntFunction
@@ -85,13 +86,13 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return data[index]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         data[index] = element
     }
@@ -169,14 +170,6 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         return Boolean.TRUE
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in data.unwrapArray().indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {
@@ -452,7 +445,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun listIterator(index: KInteger32): KCArrayIterator<ElementT> {
             try {
-                validateIndex(Integer32.of(index))
+                Integer32.of(index).validateIndex(count)
             } catch (e: IndexNotValidException) {
                 throw e.unwrapIndexNotValidException()
             }

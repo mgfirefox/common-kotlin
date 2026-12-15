@@ -8,10 +8,10 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.utility.validation.validateIndex
 
 class Float64Array(private val float64Array: KFloat64Array) : NumberArray, IndexAccessor<Float64> {
     override val count: Integer32
@@ -52,13 +52,13 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     }
 
     override fun get(index: Integer32): Float64 {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return Float64.of(float64Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Float64) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         float64Array[index.unwrapInteger32()] = element.unwrapFloat64()
     }
@@ -75,14 +75,6 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in float64Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {

@@ -7,13 +7,13 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.utility.validation.validateIndex
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
     IndexAccessor<Boolean>, Utf16StringConvertible {
@@ -55,13 +55,13 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun get(index: Integer32): Boolean {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return Boolean.of(booleanArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Boolean) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
     }
@@ -78,14 +78,6 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in booleanArray.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {

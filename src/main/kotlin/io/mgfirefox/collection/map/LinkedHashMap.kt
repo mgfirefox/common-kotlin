@@ -204,11 +204,9 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     private fun validateKey(key: KeyT) {
-        if (containsKey(key).unwrapBoolean()) {
-            return
+        if (!containsKey(key).unwrapBoolean()) {
+            throw KeyNotValidException(key, keys)
         }
-
-        throw KeyNotValidException(key, keys)
     }
 
     companion object {

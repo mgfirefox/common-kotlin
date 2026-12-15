@@ -12,7 +12,6 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.iterator.CursorNotValidIteratorException
 import io.mgfirefox.exception.iterator.EmptyElementIteratorException
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.iterator.KCIterator
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.KCWriteOnlyIterator
@@ -29,6 +28,8 @@ import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.utility.validation.validateIndex
+import io.mgfirefox.utility.validation.validateIndexForInsert
 import java.util.function.Consumer
 
 class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<ElementT>,
@@ -86,13 +87,13 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return arrayList[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         arrayList[index.unwrapInteger32()] = element
     }
@@ -128,7 +129,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
-        validateIndexForInsert(index)
+        index.validateIndexForInsert(count)
 
         arrayList.add(index.unwrapInteger32(), element)
     }
@@ -138,7 +139,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return arrayList.removeAt(index.unwrapInteger32())
     }
@@ -187,22 +188,6 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in arrayList.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
-    }
-
-    private fun validateIndexForInsert(index: Integer32) {
-        if (index == count || index.unwrapInteger32() in arrayList.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count + Integer32.of(1))
     }
 
     private fun equalsRandomAccessList(other: ReadOnlyList<*>): Boolean {

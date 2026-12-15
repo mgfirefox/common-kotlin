@@ -7,10 +7,10 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.utility.validation.validateIndex
 
 class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     IndexAccessor<Integer32> {
@@ -52,13 +52,13 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer32 {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return Integer32.of(integer32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer32) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         integer32Array[index.unwrapInteger32()] = element.unwrapInteger32()
     }
@@ -75,14 +75,6 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in integer32Array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {

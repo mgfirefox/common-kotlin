@@ -8,10 +8,10 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.utility.validation.validateIndex
 
 class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray) :
     UtfCharacterArray, IndexAccessor<Utf32Character> {
@@ -53,13 +53,13 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun get(index: Integer32): Utf32Character {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return Utf32Character.of(utf32CharacterArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Utf32Character) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         utf32CharacterArray[index.unwrapInteger32()] = element.unwrapUtf32Character()
     }
@@ -76,14 +76,6 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in utf32CharacterArray.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {

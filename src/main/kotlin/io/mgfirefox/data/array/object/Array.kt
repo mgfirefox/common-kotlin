@@ -21,13 +21,13 @@ import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.utility.validation.validateIndex
 
 class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatable,
     IndexAccessor<ElementT>, Utf16StringConvertible {
@@ -67,13 +67,13 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index)
+        index.validateIndex(count)
 
         return array[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index)
+        index.validateIndex(count)
 
         array[index.unwrapInteger32()] = element
     }
@@ -90,14 +90,6 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in array.indices) {
-            return
-        }
-
-        throw IndexNotValidException(index, count)
     }
 
     companion object {
