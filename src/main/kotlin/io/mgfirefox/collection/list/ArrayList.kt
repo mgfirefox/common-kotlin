@@ -263,7 +263,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         private var cursor: Integer32 = Integer32.of(0)
         private val isCursorValid: Boolean
             get() = Boolean.of(
-                !hasPrevious() == Boolean.TRUE || !isElementInserted == Boolean.TRUE || !isElementRemoved == Boolean.TRUE)
+                hasPrevious() == Boolean.TRUE && !isElementInserted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
 
         private var isElementInserted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
