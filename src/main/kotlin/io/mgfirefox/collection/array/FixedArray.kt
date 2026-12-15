@@ -34,10 +34,10 @@ import java.util.function.IntFunction
 import java.util.function.UnaryOperator
 import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
-class FixedArray<ElementT> private constructor(private val array: ObjectArray<ElementT>) :
+class FixedArray<ElementT> private constructor(private val data: ObjectArray<ElementT>) :
     Array<ElementT> {
     override val count: Integer32
-        get() = array.count
+        get() = data.count
 
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         ObjectArray(count, initializer))
@@ -55,7 +55,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
         when (other) {
             is FixedArray<*> -> {
-                if (array != other.array) {
+                if (data != other.data) {
                     return Boolean.FALSE
                 }
             }
@@ -75,7 +75,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(array.hashCode())
+        val hashCode = Integer32.of(data.hashCode())
 
         return hashCode
     }
@@ -87,17 +87,17 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     override fun get(index: Integer32): ElementT {
         validateIndex(index)
 
-        return array[index]
+        return data[index]
     }
 
     override fun set(index: Integer32, element: ElementT) {
         validateIndex(index)
 
-        array[index] = element
+        data[index] = element
     }
 
     override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in array.unwrapArray())
+        return Boolean.of(element in data.unwrapArray())
     }
 
     override fun getIterator(): ArrayIterator<ElementT> {
@@ -105,7 +105,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(array.unwrapArray().indexOf(element))
+        val index = Integer32.of(data.unwrapArray().indexOf(element))
         if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
@@ -114,7 +114,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(array.unwrapArray().lastIndexOf(element))
+        val index = Integer32.of(data.unwrapArray().lastIndexOf(element))
         if (index == Integer32.of(-1)) {
             return Optional.ofEmpty()
         }
@@ -143,7 +143,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(array.toString())
+        val utf16String = Utf16String.of(data.toString())
 
         return utf16String
     }
@@ -172,7 +172,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
     }
 
     private fun validateIndex(index: Integer32) {
-        if (index.unwrapInteger32() in array.unwrapArray().indices) {
+        if (index.unwrapInteger32() in data.unwrapArray().indices) {
             return
         }
 
@@ -469,7 +469,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         }
 
         override fun parallelStream(): JUSElementStream<ElementT> {
-            return array.unwrapArray().toList().parallelStream()
+            return data.unwrapArray().toList().parallelStream()
         }
 
         override fun reversed(): KCArray<ElementT?> {
@@ -565,16 +565,16 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
 
         override fun sort(c: Comparator<in ElementT>?) {
             if (c == null) {
-                array.unwrapArray().sort()
+                data.unwrapArray().sort()
 
                 return
             }
 
-            array.unwrapArray().sortWith { element1, element2 -> c.compare(element1, element2) }
+            data.unwrapArray().sortWith { element1, element2 -> c.compare(element1, element2) }
         }
 
         override fun forEach(action: Consumer<in ElementT>) {
-            array.unwrapArray().forEach { element -> action.accept(element) }
+            data.unwrapArray().forEach { element -> action.accept(element) }
         }
 
         override fun toString(): String {
@@ -585,7 +585,7 @@ class FixedArray<ElementT> private constructor(private val array: ObjectArray<El
         override fun <ResultT> toArray(
             generator: IntFunction<KArray<out ResultT>>
         ): KArray<out ResultT> {
-            val array = KCFixedArray(array.unwrapArray().toList()).toArray(generator.apply(0))
+            val array = KCFixedArray(data.unwrapArray().toList()).toArray(generator.apply(0))
 
             return array
         }
