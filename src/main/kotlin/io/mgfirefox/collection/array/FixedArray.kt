@@ -203,7 +203,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     private inner class Iterator : ArrayIterator<ElementT> {
         private var cursor: Integer32 = Integer32.of(0)
         private val isCursorValid: Boolean
-            get() = Boolean.of(cursor <= Integer32.of(0))
+            get() = Boolean.of(cursor > Integer32.of(0))
 
         override fun set(element: ElementT) {
             if (!isCursorValid == Boolean.TRUE) {
