@@ -1,0 +1,5 @@
+package io.mgfirefox.exception.iterator
+
+typealias KEmptyElementIteratorException = NoSuchElementException
+
+typealias KCursorNotValidIteratorException = IllegalStateException
