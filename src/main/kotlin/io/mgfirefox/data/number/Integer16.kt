@@ -112,9 +112,9 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
 
         @JvmStatic
         fun of(integer32: KInteger32): Integer16 {
-            val integer16: KInteger16 = integer32.toShort()
+            val integer16 = of(integer32.toShort())
 
-            return of(integer16)
+            return integer16
         }
     }
 }

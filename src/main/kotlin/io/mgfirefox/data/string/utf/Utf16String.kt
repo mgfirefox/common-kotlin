@@ -1,6 +1,5 @@
 package io.mgfirefox.data.string.utf
 
-import io.mgfirefox.data.array.character.utf.KUtf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
@@ -64,9 +63,9 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     override fun toCharacterArray(): Utf16CharacterArray {
-        val utf16CharacterArray: KUtf16CharacterArray = utf16String.toCharArray()
+        val utf16CharacterArray = Utf16CharacterArray(utf16String.toCharArray())
 
-        return Utf16CharacterArray(utf16CharacterArray)
+        return utf16CharacterArray
     }
 
     companion object {
@@ -88,9 +87,9 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
         @JvmStatic
         fun fromCharacterArray(characterArray: Utf16CharacterArray): Utf16String {
-            val string: KUtf16String = String(characterArray.unwrapUtf16CharacterArray())
+            val utf16String = of(String(characterArray.unwrapUtf16CharacterArray()))
 
-            return of(string)
+            return utf16String
         }
     }
 }

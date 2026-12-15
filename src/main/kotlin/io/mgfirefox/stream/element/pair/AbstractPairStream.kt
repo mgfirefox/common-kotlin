@@ -1,6 +1,5 @@
 package io.mgfirefox.stream.element.pair
 
-import io.mgfirefox.collection.map.KCReadOnlyMap
 import io.mgfirefox.collection.map.LinkedHashMap
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
@@ -71,10 +70,9 @@ abstract class AbstractPairStream<FirstT, SecondT> protected constructor(
     }
 
     override fun toLinkedHashMap(): LinkedHashMap<FirstT, SecondT> {
-        val map: KCReadOnlyMap<FirstT, SecondT> =
-            map { pair -> pair.unwrapPair() }.unwrapStream().toMap()
+        val linkedHashMap = LinkedHashMap(map { pair -> pair.unwrapPair() }.unwrapStream().toMap())
 
-        return LinkedHashMap(map)
+        return linkedHashMap
     }
 
     abstract override fun createDerived(

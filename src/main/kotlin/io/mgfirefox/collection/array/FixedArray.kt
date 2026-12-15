@@ -470,14 +470,16 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun stream(): JUSElementStream<ElementT> {
-            val elementStream =
+            val stream =
                 DefaultElementStream.fromIterable(this@FixedArray).unwrapJavaElementStream()
 
-            return elementStream
+            return stream
         }
 
         override fun parallelStream(): JUSElementStream<ElementT> {
-            return data.unwrapArray().toList().parallelStream()
+            val parallelStream = data.unwrapArray().toList().parallelStream()
+
+            return parallelStream
         }
 
         override fun reversed(): KCArray<ElementT?> {

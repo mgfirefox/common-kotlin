@@ -89,9 +89,9 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
 
         @JvmStatic
         fun of(utf32Character: KUtf32Character): Utf16Character {
-            val utf16Character: KUtf16Character = utf32Character.toChar()
+            val utf16Character = of(utf32Character.toChar())
 
-            return of(utf16Character)
+            return utf16Character
         }
 
         @JvmStatic

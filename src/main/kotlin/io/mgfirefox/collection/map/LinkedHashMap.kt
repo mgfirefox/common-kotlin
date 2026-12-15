@@ -4,12 +4,12 @@ import io.mgfirefox.collection.KCCollection
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
-import io.mgfirefox.collection.array.Array
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.array.KCFixedArray
 import io.mgfirefox.collection.set.KCSet
 import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.collection.set.ReadOnlySet
+import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.array.`object`.KArray
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
@@ -214,9 +214,13 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     companion object {
         @JvmStatic
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
-            val array: Array<Pair<KeyT, ValueT>> = FixedArray.of(*elements)
+            val elementArray = Array(elements)
 
-            return from(array)
+            val pairs = Array(elementArray.count) { index -> elementArray[index].unwrapPair() }
+
+            val linkedHashMap = LinkedHashMap(linkedMapOf(*pairs.unwrapArray()))
+
+            return linkedHashMap
         }
 
         @JvmStatic

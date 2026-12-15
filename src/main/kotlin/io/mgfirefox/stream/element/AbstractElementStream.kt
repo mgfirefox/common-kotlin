@@ -2,8 +2,6 @@ package io.mgfirefox.stream.element
 
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.list.ArrayList
-import io.mgfirefox.collection.list.KCReadOnlyList
-import io.mgfirefox.collection.set.KCReadOnlySet
 import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.number.Integer32
@@ -60,9 +58,10 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun exclude(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        val streamWithoutExcludedElements = elementStream.filterNot(predicate.unwrapPredicate())
+        val streamWithoutExcludedElements =
+            create(elementStream.filterNot(predicate.unwrapPredicate()))
 
-        return create(streamWithoutExcludedElements)
+        return streamWithoutExcludedElements
     }
 
     override fun distinct(): ElementStream<ElementT> {
@@ -139,15 +138,15 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun toArrayList(): ArrayList<ElementT> {
-        val list: KCReadOnlyList<ElementT> = elementStream.toList()
+        val arrayList = ArrayList(elementStream.toList())
 
-        return ArrayList(list)
+        return arrayList
     }
 
     override fun toLinkedHashSet(): LinkedHashSet<ElementT> {
-        val set: KCReadOnlySet<ElementT> = elementStream.toSet()
+        val linkedHashSet = LinkedHashSet(elementStream.toSet())
 
-        return LinkedHashSet(set)
+        return linkedHashSet
     }
 
     protected abstract fun createDerived(stream: ElementStream<ElementT>): ElementStream<ElementT>

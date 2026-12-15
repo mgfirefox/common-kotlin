@@ -111,9 +111,9 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
 
         @JvmStatic
         fun of(integer32: KInteger32): Integer8 {
-            val integer8: KInteger8 = integer32.toByte()
+            val integer8 = of(integer32.toByte())
 
-            return of(integer8)
+            return integer8
         }
     }
 }
