@@ -73,14 +73,14 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
 
     companion object {
         @JvmField
-        val MIN_VALUE = of(KUtf32Character.MIN_VALUE)
+        val MIN_VALUE: Utf32Character = of(KUtf32Character.MIN_VALUE)
         @JvmField
-        val MAX_VALUE = of(KUtf32Character.MAX_VALUE)
+        val MAX_VALUE: Utf32Character = of(KUtf32Character.MAX_VALUE)
 
         @JvmField
-        val BYTE_COUNT = Integer32.of(KUtf32Character.SIZE_BYTES)
+        val BYTE_COUNT: Integer32 = Integer32.of(KUtf32Character.SIZE_BYTES)
         @JvmField
-        val BIT_COUNT = Integer32.of(KUtf32Character.SIZE_BITS)
+        val BIT_COUNT: Integer32 = Integer32.of(KUtf32Character.SIZE_BITS)
 
         @JvmStatic
         fun of(utf32Character: KUtf32Character): Utf32Character {

@@ -95,14 +95,14 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
 
     companion object {
         @JvmField
-        val MIN_VALUE = of(KInteger8.MIN_VALUE)
+        val MIN_VALUE: Integer8 = of(KInteger8.MIN_VALUE)
         @JvmField
-        val MAX_VALUE = of(KInteger8.MAX_VALUE)
+        val MAX_VALUE: Integer8 = of(KInteger8.MAX_VALUE)
 
         @JvmField
-        val BYTE_COUNT = Integer32.of(KInteger8.SIZE_BYTES)
+        val BYTE_COUNT: Integer32 = Integer32.of(KInteger8.SIZE_BYTES)
         @JvmField
-        val BIT_COUNT = Integer32.of(KInteger8.SIZE_BITS)
+        val BIT_COUNT: Integer32 = Integer32.of(KInteger8.SIZE_BITS)
 
         @JvmStatic
         fun of(integer8: KInteger8): Integer8 {

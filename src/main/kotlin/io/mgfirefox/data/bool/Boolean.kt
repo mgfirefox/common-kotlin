@@ -63,9 +63,9 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
 
     companion object {
         @JvmField
-        val FALSE = Boolean(false)
+        val FALSE: Boolean = Boolean(false)
         @JvmField
-        val TRUE = Boolean(true)
+        val TRUE: Boolean = Boolean(true)
 
         @JvmStatic
         fun of(boolean: KBoolean): Boolean {
