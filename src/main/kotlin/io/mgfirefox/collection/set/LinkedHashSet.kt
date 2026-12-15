@@ -23,13 +23,14 @@ import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 
-class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<ElementT> {
+class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
+    Set<ElementT> {
     constructor() : this(KCLinkedHashSet<ElementT>())
 
     constructor(set: KCReadOnlySet<ElementT>) : this(KCLinkedHashSet(set))
 
     override val count: Integer32
-        get() = Integer32.of(set.size)
+        get() = Integer32.of(linkedHashSet.size)
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -41,13 +42,13 @@ class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<
 
         when (other) {
             is LinkedHashSet<*> -> {
-                if (set != other.set) {
+                if (linkedHashSet != other.linkedHashSet) {
                     return Boolean.FALSE
                 }
             }
 
             else -> {
-                if (set != other.unwrapReadOnlySet()) {
+                if (linkedHashSet != other.unwrapReadOnlySet()) {
                     return Boolean.FALSE
                 }
             }
@@ -61,7 +62,7 @@ class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(set.hashCode())
+        val hashCode = Integer32.of(linkedHashSet.hashCode())
 
         return hashCode
     }
@@ -71,11 +72,11 @@ class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<
     }
 
     override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in set)
+        return Boolean.of(element in linkedHashSet)
     }
 
     override fun getIterator(): SetIterator<ElementT> {
-        val iterator = Iterator(set.iterator())
+        val iterator = Iterator(linkedHashSet.iterator())
 
         return iterator
     }
@@ -85,17 +86,17 @@ class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<
     }
 
     override fun insert(element: ElementT): Boolean {
-        val isElementInserted = Boolean.of(set.add(element))
+        val isElementInserted = Boolean.of(linkedHashSet.add(element))
 
         return isElementInserted
     }
 
     override fun remove(element: ElementT): Boolean {
-        return Boolean.of(set.remove(element))
+        return Boolean.of(linkedHashSet.remove(element))
     }
 
     override fun clear() {
-        set.clear()
+        linkedHashSet.clear()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
@@ -127,11 +128,11 @@ class LinkedHashSet<ElementT>(private val set: KCLinkedHashSet<ElementT>) : Set<
     }
 
     override fun unwrapSet(): KCSet<ElementT> {
-        return set
+        return linkedHashSet
     }
 
     override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(set.toString())
+        val utf16String = Utf16String.of(linkedHashSet.toString())
 
         return utf16String
     }
