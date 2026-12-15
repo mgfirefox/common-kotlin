@@ -10,7 +10,7 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
     Utf16StringConvertible {
     val value: ValueT
         get() {
-            if (!hasValue == Boolean.TRUE) {
+            if (!hasValue.unwrapBoolean()) {
                 throw EmptyValueException()
             }
 
@@ -27,7 +27,7 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
 
     override fun toUtf16String(): Utf16String {
         val utf16String =
-            Utf16String.of(if (hasValue == Boolean.TRUE) "($value)" else "EMPTY_VALUE")
+            Utf16String.of(if (hasValue.unwrapBoolean()) "($value)" else "EMPTY_VALUE")
 
         return utf16String
     }

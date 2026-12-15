@@ -104,7 +104,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     override fun isContaining(element: Pair<KeyT, ValueT>): Boolean {
-        if (!containsKey(element.first) == Boolean.TRUE) {
+        if (!containsKey(element.first).unwrapBoolean()) {
             return Boolean.FALSE
         }
 
@@ -148,7 +148,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     override fun removeBy(key: KeyT): Optional<ValueT> {
-        if (!containsKey(key) == Boolean.TRUE) {
+        if (!containsKey(key).unwrapBoolean()) {
             return Optional.EMPTY
         }
 
@@ -204,7 +204,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     private fun validateKey(key: KeyT) {
-        if (containsKey(key) == Boolean.TRUE) {
+        if (containsKey(key).unwrapBoolean()) {
             return
         }
 
@@ -237,7 +237,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         private val iterator: KCCollectionIterator<KCMapEntry<KeyT, ValueT>>
     ) : MapIterator<KeyT, ValueT> {
         private val isCursorValid: Boolean
-            get() = Boolean.of(isStarted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
+            get() = Boolean.of(isStarted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
 
         private var isStarted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
@@ -247,7 +247,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         }
 
         override fun getNext(): Pair<KeyT, ValueT> {
-            if (!hasNext() == Boolean.TRUE) {
+            if (!hasNext().unwrapBoolean()) {
                 throw EmptyElementIteratorException()
             }
 
@@ -264,7 +264,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         }
 
         override fun remove() {
-            if (!isCursorValid == Boolean.TRUE) {
+            if (!isCursorValid.unwrapBoolean()) {
                 throw CursorNotValidIteratorException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
@@ -320,7 +320,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             }
 
             override fun forEachRemaining(action: Consumer<in Pair<KeyT, ValueT>>) {
-                while (this@Iterator.hasNext() == Boolean.TRUE) {
+                while (this@Iterator.hasNext().unwrapBoolean()) {
                     val nextElement: Pair<KeyT, ValueT> = getNext()
 
                     action.accept(nextElement)
@@ -359,7 +359,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         }
 
         override fun get(key: KeyT): ValueT? {
-            if (!this@LinkedHashMap.containsKey(key) == Boolean.TRUE) {
+            if (!this@LinkedHashMap.containsKey(key).unwrapBoolean()) {
                 return null
             }
 
@@ -475,7 +475,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             var isAnyElementRemoved = Boolean.FALSE
 
             for (element in this@LinkedHashMap) {
-                if (predicate(element) == Boolean.TRUE) {
+                if (predicate(element).unwrapBoolean()) {
                     this@LinkedHashMap.remove(element)
 
                     isAnyElementRemoved = Boolean.TRUE
@@ -487,7 +487,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         override fun remove(key: KeyT): ValueT? {
             val value: Optional<ValueT> = this@LinkedHashMap.removeBy(key)
-            if (!value.hasValue == Boolean.TRUE) {
+            if (!value.hasValue.unwrapBoolean()) {
                 return null
             }
 

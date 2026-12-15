@@ -158,7 +158,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     private inner class Iterator(private val iterator: KCCollectionIterator<ElementT>) :
         SetIterator<ElementT> {
         private val isCursorValid: Boolean
-            get() = Boolean.of(isStarted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
+            get() = Boolean.of(isStarted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
 
         private var isStarted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
@@ -168,7 +168,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         }
 
         override fun getNext(): ElementT {
-            if (!hasNext() == Boolean.TRUE) {
+            if (!hasNext().unwrapBoolean()) {
                 throw EmptyElementIteratorException()
             }
 
@@ -185,7 +185,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         }
 
         override fun remove() {
-            if (!isCursorValid == Boolean.TRUE) {
+            if (!isCursorValid.unwrapBoolean()) {
                 throw CursorNotValidIteratorException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
