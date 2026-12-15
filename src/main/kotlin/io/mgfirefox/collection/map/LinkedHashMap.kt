@@ -42,19 +42,19 @@ import java.util.Spliterator
 import java.util.function.Consumer
 import java.util.function.IntFunction
 
-class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>) :
+class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<KeyT, ValueT>) :
     Map<KeyT, ValueT> {
     constructor() : this(KCLinkedHashMap())
 
     constructor(map: KCReadOnlyMap<KeyT, ValueT>) : this(KCLinkedHashMap(map))
 
     override val count: Integer32
-        get() = Integer32.of(map.size)
+        get() = Integer32.of(linkedHashMap.size)
 
     override val keys: ReadOnlySet<KeyT>
-        get() = LinkedHashSet(map.keys)
+        get() = LinkedHashSet(linkedHashMap.keys)
     override val values: ReadOnlyCollection<ValueT>
-        get() = DefaultElementStream(map.values).toFixedArray()
+        get() = DefaultElementStream(linkedHashMap.values).toFixedArray()
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -66,13 +66,13 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
 
         when (other) {
             is LinkedHashMap<*, *> -> {
-                if (map != other.map) {
+                if (linkedHashMap != other.linkedHashMap) {
                     return Boolean.FALSE
                 }
             }
 
             else -> {
-                if (map != other.unwrapReadOnlyMap()) {
+                if (linkedHashMap != other.unwrapReadOnlyMap()) {
                     return Boolean.FALSE
                 }
             }
@@ -86,7 +86,7 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(map.hashCode())
+        val hashCode = Integer32.of(linkedHashMap.hashCode())
 
         return hashCode
     }
@@ -98,11 +98,11 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
     override fun get(key: KeyT): ValueT {
         validateKey(key)
 
-        return map[key]!!
+        return linkedHashMap[key]!!
     }
 
     override fun set(key: KeyT, value: ValueT) {
-        map[key] = value
+        linkedHashMap[key] = value
     }
 
     override fun isContaining(element: Pair<KeyT, ValueT>): Boolean {
@@ -118,15 +118,15 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
     }
 
     override fun containsKey(key: KeyT): Boolean {
-        return Boolean.of(map.containsKey(key))
+        return Boolean.of(linkedHashMap.containsKey(key))
     }
 
     override fun containsValue(value: ValueT): Boolean {
-        return Boolean.of(map.containsValue(value))
+        return Boolean.of(linkedHashMap.containsValue(value))
     }
 
     override fun getIterator(): MapIterator<KeyT, ValueT> {
-        val iterator = Iterator(map.iterator())
+        val iterator = Iterator(linkedHashMap.iterator())
 
         return iterator
     }
@@ -154,13 +154,13 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
             return Optional.ofEmpty()
         }
 
-        val removedValue: ValueT = map.remove(key)!!
+        val removedValue: ValueT = linkedHashMap.remove(key)!!
 
         return Optional.of(removedValue)
     }
 
     override fun clear() {
-        map.clear()
+        linkedHashMap.clear()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<Pair<KeyT, ValueT>> {
@@ -196,7 +196,7 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
     }
 
     override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(map.toString())
+        val utf16String = Utf16String.of(linkedHashMap.toString())
 
         return utf16String
     }
@@ -324,12 +324,12 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
             get() = count.unwrapInteger32()
 
         override val entries: KCSet<MutableMap.MutableEntry<KeyT, ValueT>>
-            get() = map.entries
+            get() = linkedHashMap.entries
 
         override val keys: KCSet<KeyT>
-            get() = map.keys
+            get() = linkedHashMap.keys
         override val values: KCCollection<ValueT>
-            get() = map.values
+            get() = linkedHashMap.values
 
         override fun equals(other: Any?): KBoolean {
             if (this === other) {
@@ -503,7 +503,7 @@ class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>
         }
 
         override fun forEach(action: Consumer<in Pair<KeyT, ValueT>>) {
-            map.forEach { entry -> action.accept(Pair.fromMapEntry(entry)) }
+            linkedHashMap.forEach { entry -> action.accept(Pair.fromMapEntry(entry)) }
         }
 
         override fun toString(): String {
