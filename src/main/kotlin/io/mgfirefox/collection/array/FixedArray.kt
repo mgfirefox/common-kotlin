@@ -361,7 +361,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
             val otherFixedArray = FixedArray(other)
 
-            return this@FixedArray.isEqualTo(otherFixedArray).unwrapBoolean()
+            return this@FixedArray == otherFixedArray
         }
 
         override fun hashCode(): KInteger32 {
