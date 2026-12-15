@@ -1,8 +1,12 @@
 package io.mgfirefox.collection.array
 
+import io.mgfirefox.iterator.collection.array.ArrayIterator
+import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 
-interface Array<ElementT> : IndexAccessor<ElementT>, ReadOnlyArray<ElementT>,
-    WriteOnlyArray<ElementT> {
+interface Array<ElementT> : Iterable<ElementT>, IndexAccessor<ElementT>, ReadOnlyArray<ElementT>,
+    WriteOnlyArray<ElementT>, RandomAccess {
+    override fun getIterator(): ArrayIterator<ElementT>
+
     fun unwrapArray(): KCArray<ElementT>
 }
