@@ -6,10 +6,11 @@ import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
 import io.mgfirefox.collection.array.Array
 import io.mgfirefox.collection.array.FixedArray
-import io.mgfirefox.collection.set.KCLinkedHashSet
-import io.mgfirefox.collection.set.KCReadOnlySet
+import io.mgfirefox.collection.array.KCFixedArray
+import io.mgfirefox.collection.set.KCSet
 import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.collection.set.ReadOnlySet
+import io.mgfirefox.data.array.`object`.KArray
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -18,18 +19,34 @@ import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.exception.iterator.CursorNotValidIteratorException
+import io.mgfirefox.exception.iterator.EmptyElementIteratorException
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
-import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.function.predicate.JUFPredicate
+import io.mgfirefox.function.predicate.Predicate
+import io.mgfirefox.function.predicate.wrapPredicate
+import io.mgfirefox.iterator.KCIterator
+import io.mgfirefox.iterator.KCReadOnlyIterator
+import io.mgfirefox.iterator.KCWriteOnlyIterator
 import io.mgfirefox.iterator.collection.KCCollectionIterator
-import io.mgfirefox.iterator.collection.MapPairIterator
+import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
+import io.mgfirefox.iterator.collection.KCWriteOnlyCollectionIterator
+import io.mgfirefox.iterator.collection.map.MapIterator
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
+import java.util.Spliterator
+import java.util.function.Consumer
+import java.util.function.IntFunction
 
-class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, ValueT> {
-    private val map: KCLinkedHashMap<KeyT, ValueT> = KCLinkedHashMap(map)
+class LinkedHashMap<KeyT, ValueT>(private val map: KCLinkedHashMap<KeyT, ValueT>) :
+    Map<KeyT, ValueT> {
+    constructor() : this(KCLinkedHashMap())
+
+    constructor(map: KCReadOnlyMap<KeyT, ValueT>) : this(KCLinkedHashMap(map))
 
     override val count: Integer32
         get() = Integer32.of(map.size)
@@ -37,18 +54,28 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     override val keys: ReadOnlySet<KeyT>
         get() = LinkedHashSet(map.keys)
     override val values: ReadOnlyCollection<ValueT>
-        get() = DefaultElementStream(map.values).toArrayList()
+        get() = DefaultElementStream(map.values).toFixedArray()
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
         }
-        if (other !is Map<*, *>) {
+        if (other !is ReadOnlyMap<*, *>) {
             return Boolean.FALSE
         }
 
-        if (map != other.unwrapMap()) {
-            return Boolean.FALSE
+        when (other) {
+            is LinkedHashMap<*, *> -> {
+                if (map != other.map) {
+                    return Boolean.FALSE
+                }
+            }
+
+            else -> {
+                if (map != other.unwrapReadOnlyMap()) {
+                    return Boolean.FALSE
+                }
+            }
         }
 
         return Boolean.TRUE
@@ -98,8 +125,8 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
         return Boolean.of(map.containsValue(value))
     }
 
-    override fun getIterator(): CollectionIterator<Pair<KeyT, ValueT>> {
-        val iterator = MapPairIterator(map.iterator())
+    override fun getIterator(): MapIterator<KeyT, ValueT> {
+        val iterator = Iterator(map.iterator())
 
         return iterator
     }
@@ -153,9 +180,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun unwrapCollection(): KCCollection<Pair<KeyT, ValueT>> {
-        val collection = LinkedHashMapCollection(map.entries)
-
-        return collection
+        return Wrapper()
     }
 
     override fun unwrapReadOnlyMap(): KCReadOnlyMap<KeyT, ValueT> {
@@ -167,11 +192,7 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
     }
 
     override fun unwrapMap(): KCMap<KeyT, ValueT> {
-        return unwrapLinkedHashMap()
-    }
-
-    fun unwrapLinkedHashMap(): KCLinkedHashMap<KeyT, ValueT> {
-        return KCLinkedHashMap(map)
+        return Wrapper()
     }
 
     override fun toUtf16String(): Utf16String {
@@ -209,87 +230,295 @@ class LinkedHashMap<KeyT, ValueT>(map: KCReadOnlyMap<KeyT, ValueT>) : Map<KeyT, 
             return linkedHashMap
         }
     }
-}
 
-private class LinkedHashMapCollection<KeyT, ValueT>(
-    mapEntries: KCReadOnlySet<KCMapEntry<KeyT, ValueT>>
-) : KCCollection<Pair<KeyT, ValueT>> {
-    private val set: KCLinkedHashSet<Pair<KeyT, ValueT>> =
-        DefaultElementStream(mapEntries).mapToPair { mapEntry ->
-            Pair.fromMapEntry(mapEntry)
-        }.toLinkedHashSet().unwrapLinkedHashSet()
+    private inner class Iterator(
+        private val iterator: KCCollectionIterator<KCMapEntry<KeyT, ValueT>>
+    ) : MapIterator<KeyT, ValueT> {
+        private val isCursorValid: Boolean
+            get() = Boolean.of(isStarted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
 
-    override val size: KInteger32
-        get() = set.size
+        private var isStarted: Boolean = Boolean.FALSE
+        private var isElementRemoved: Boolean = Boolean.FALSE
 
-    override fun equals(other: Any?): KBoolean {
-        if (this === other) {
-            return true
-        }
-        if (other !is KCCollection<*>) {
-            return false
+        override fun hasNext(): Boolean {
+            return Boolean.of(iterator.hasNext())
         }
 
-        if (set != other.toSet()) {
-            return false
-        }
-
-        return false
-    }
-
-    override fun hashCode(): KInteger32 {
-        return set.hashCode()
-    }
-
-    override fun contains(element: Pair<KeyT, ValueT>): KBoolean {
-        return element in set
-    }
-
-    override fun containsAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
-        return set.containsAll(elements)
-    }
-
-    override fun isEmpty(): KBoolean {
-        return set.isEmpty()
-    }
-
-    override fun iterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {
-        return set.iterator()
-    }
-
-    override fun add(element: Pair<KeyT, ValueT>): KBoolean {
-        for (pair in set) {
-            if (pair.first != element.first) {
-                continue
+        override fun getNext(): Pair<KeyT, ValueT> {
+            if (!hasNext() == Boolean.TRUE) {
+                throw EmptyElementIteratorException()
             }
 
-            set.remove(pair)
+            val nextElement = Pair.fromMapEntry(iterator.next())
 
-            break
+            isStarted = Boolean.TRUE
+            isElementRemoved = Boolean.FALSE
+
+            return nextElement
         }
 
-        return set.add(element)
+        override fun moveToNext() {
+            getNext()
+        }
+
+        override fun remove() {
+            if (!isCursorValid == Boolean.TRUE) {
+                throw CursorNotValidIteratorException(Utf16String.of(
+                    "Iterator cursor is not valid. Reason: getNext method must be called first"))
+            }
+
+            iterator.remove()
+
+            isElementRemoved = Boolean.TRUE
+        }
+
+        override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Pair<KeyT, ValueT>> {
+            return unwrapIterator()
+        }
+
+        override fun unwrapWriteOnlyIterator(): KCWriteOnlyIterator<Pair<KeyT, ValueT>> {
+            return unwrapIterator()
+        }
+
+        override fun unwrapIterator(): KCIterator<Pair<KeyT, ValueT>> {
+            return unwrapCollectionIterator()
+        }
+
+        override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<Pair<KeyT, ValueT>> {
+            return unwrapCollectionIterator()
+        }
+
+        override fun unwrapWriteOnlyCollectionIterator(): KCWriteOnlyCollectionIterator<Pair<KeyT, ValueT>> {
+            return unwrapCollectionIterator()
+        }
+
+        override fun unwrapCollectionIterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {
+            return Wrapper()
+        }
+
+        private inner class Wrapper : KCCollectionIterator<Pair<KeyT, ValueT>> {
+            override fun hasNext(): KBoolean {
+                return this@Iterator.hasNext().unwrapBoolean()
+            }
+
+            override fun next(): Pair<KeyT, ValueT> {
+                try {
+                    return getNext()
+                } catch (e: EmptyElementIteratorException) {
+                    throw e.unwrapEmptyElementIteratorException()
+                }
+            }
+
+            override fun remove() {
+                try {
+                    this@Iterator.remove()
+                } catch (e: CursorNotValidIteratorException) {
+                    throw e.unwrapStateNotValidIteratorException()
+                }
+            }
+        }
     }
 
-    override fun addAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
-        return set.addAll(elements)
-    }
+    private inner class Wrapper : KCMap<KeyT, ValueT>, KCCollection<Pair<KeyT, ValueT>> {
+        override val size: KInteger32
+            get() = count.unwrapInteger32()
 
-    override fun remove(element: Pair<KeyT, ValueT>): KBoolean {
-        return set.remove(element)
-    }
+        override val entries: KCSet<MutableMap.MutableEntry<KeyT, ValueT>>
+            get() = map.entries
 
-    @Suppress("ConvertArgumentToSet")
-    override fun removeAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
-        return set.removeAll(elements)
-    }
+        override val keys: KCSet<KeyT>
+            get() = map.keys
+        override val values: KCCollection<ValueT>
+            get() = map.values
 
-    @Suppress("ConvertArgumentToSet")
-    override fun retainAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
-        return set.retainAll(elements)
-    }
+        override fun equals(other: Any?): KBoolean {
+            if (this === other) {
+                return true
+            }
+            if (other !is KCReadOnlyMap<*, *>) {
+                return false
+            }
 
-    override fun clear() {
-        set.clear()
+            val otherLinkedHashMap = LinkedHashMap(other)
+
+            return this@LinkedHashMap == otherLinkedHashMap
+        }
+
+        override fun hashCode(): KInteger32 {
+            return getHashCode().unwrapInteger32()
+        }
+
+        override fun get(key: KeyT): ValueT? {
+            if (!this@LinkedHashMap.containsKey(key) == Boolean.TRUE) {
+                return null
+            }
+
+            return this@LinkedHashMap[key]
+        }
+
+        override fun put(key: KeyT, value: ValueT): ValueT? {
+            val oldValue = this@LinkedHashMap[key]
+
+            this@LinkedHashMap[key] = value
+
+            return oldValue
+        }
+
+        override fun putAll(from: KCReadOnlyMap<out KeyT, ValueT>) {
+            for (entry in from) {
+                this@LinkedHashMap.add(Pair.fromMapEntry(entry))
+            }
+        }
+
+        override fun contains(element: Pair<KeyT, ValueT>): KBoolean {
+            return element in this@LinkedHashMap
+        }
+
+        override fun containsAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
+            for (element in elements) {
+                if (element !in this@LinkedHashMap) {
+                    return false
+                }
+            }
+
+            return true
+        }
+
+        override fun containsKey(key: KeyT): KBoolean {
+            return this@LinkedHashMap.containsKey(key).unwrapBoolean()
+        }
+
+        override fun containsValue(value: ValueT): KBoolean {
+            return this@LinkedHashMap.containsValue(value).unwrapBoolean()
+        }
+
+        override fun isEmpty(): KBoolean {
+            return count == Integer32.of(0)
+        }
+
+        override fun iterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {
+            return getIterator().unwrapCollectionIterator()
+        }
+
+        override fun spliterator(): Spliterator<Pair<KeyT, ValueT>?> {
+            TODO("Not yet implemented")
+        }
+
+        override fun stream(): JUSElementStream<Pair<KeyT, ValueT>> {
+            val stream =
+                DefaultPairStream.fromIterable(this@LinkedHashMap).unwrapJavaElementStream()
+
+            return stream
+        }
+
+        override fun parallelStream(): JUSElementStream<Pair<KeyT, ValueT>> {
+            val parallelStream =
+                DefaultPairStream.fromIterable(this@LinkedHashMap).toFixedArray().unwrapArray()
+                    .parallelStream()
+
+            return parallelStream
+        }
+
+        override fun add(element: Pair<KeyT, ValueT>): KBoolean {
+            val isElementAdded = element !in this@LinkedHashMap
+
+            this@LinkedHashMap.add(element)
+
+            return isElementAdded
+        }
+
+        override fun addAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
+            var isAnyElementAdded = Boolean.FALSE
+
+            for (element in elements) {
+                if (element in this@LinkedHashMap) {
+                    isAnyElementAdded = Boolean.TRUE
+                }
+
+                this@LinkedHashMap.add(element)
+            }
+
+            return isAnyElementAdded.unwrapBoolean()
+        }
+
+        override fun remove(element: Pair<KeyT, ValueT>): KBoolean {
+            return this@LinkedHashMap.remove(element).unwrapBoolean()
+        }
+
+        override fun removeAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
+            var isAnyElementRemoved = Boolean.FALSE
+
+            for (element in elements) {
+                if (element in this@LinkedHashMap) {
+                    isAnyElementRemoved = Boolean.TRUE
+                }
+
+                this@LinkedHashMap.remove(element)
+            }
+
+            return isAnyElementRemoved.unwrapBoolean()
+        }
+
+        override fun removeIf(filter: JUFPredicate<Pair<KeyT, ValueT>>): KBoolean {
+            val predicate: Predicate<Pair<KeyT, ValueT>> = filter.wrapPredicate()
+
+            var isAnyElementRemoved = Boolean.FALSE
+
+            for (element in this@LinkedHashMap) {
+                if (predicate(element) == Boolean.TRUE) {
+                    this@LinkedHashMap.remove(element)
+
+                    isAnyElementRemoved = Boolean.TRUE
+                }
+            }
+
+            return isAnyElementRemoved.unwrapBoolean()
+        }
+
+        override fun remove(key: KeyT): ValueT? {
+            val value: Optional<ValueT> = this@LinkedHashMap.removeBy(key)
+            if (!value.hasValue == Boolean.TRUE) {
+                return null
+            }
+
+            return value.value
+        }
+
+        override fun clear() {
+            this@LinkedHashMap.clear()
+        }
+
+        override fun retainAll(elements: KCReadOnlyCollection<Pair<KeyT, ValueT>>): KBoolean {
+            var isAnyElementRemoved = Boolean.FALSE
+
+            for (element in this@LinkedHashMap) {
+                if (element !in elements) {
+                    this@LinkedHashMap.remove(element)
+
+                    isAnyElementRemoved = Boolean.TRUE
+                }
+            }
+
+            return isAnyElementRemoved.unwrapBoolean()
+        }
+
+        override fun forEach(action: Consumer<in Pair<KeyT, ValueT>>) {
+            map.forEach { entry -> action.accept(Pair.fromMapEntry(entry)) }
+        }
+
+        override fun toString(): String {
+            return toUtf16String().unwrapUtf16String()
+        }
+
+        @Suppress("OVERRIDE_DEPRECATION")
+        override fun <ResultT> toArray(
+            generator: IntFunction<KArray<out ResultT>>
+        ): KArray<out ResultT> {
+            val fixedArray = FixedArray.from(this@LinkedHashMap)
+
+            val array = KCFixedArray(fixedArray.unwrapArray()).toArray(generator.apply(0))
+
+            return array
+        }
     }
 }
