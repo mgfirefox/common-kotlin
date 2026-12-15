@@ -159,14 +159,14 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val MIN_VALUE = of(KInteger32.MIN_VALUE)
-        @JvmStatic
+        @JvmField
         val MAX_VALUE = of(KInteger32.MAX_VALUE)
 
-        @JvmStatic
+        @JvmField
         val BYTE_COUNT = of(KInteger32.SIZE_BYTES)
-        @JvmStatic
+        @JvmField
         val BIT_COUNT = of(KInteger32.SIZE_BITS)
 
         @JvmStatic

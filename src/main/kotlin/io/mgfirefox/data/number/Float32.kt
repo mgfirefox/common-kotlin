@@ -130,14 +130,14 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val MIN_VALUE = of(KFloat32.MIN_VALUE)
-        @JvmStatic
+        @JvmField
         val MAX_VALUE = of(KFloat32.MAX_VALUE)
 
-        @JvmStatic
+        @JvmField
         val BYTE_COUNT = Integer32.of(KFloat32.SIZE_BYTES)
-        @JvmStatic
+        @JvmField
         val BIT_COUNT = Integer32.of(KFloat32.SIZE_BITS)
 
         @JvmStatic

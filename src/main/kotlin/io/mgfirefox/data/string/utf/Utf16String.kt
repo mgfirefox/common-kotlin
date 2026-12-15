@@ -70,7 +70,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val EMPTY = of("")
 
         @JvmStatic
