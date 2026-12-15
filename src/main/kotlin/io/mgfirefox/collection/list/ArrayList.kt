@@ -45,7 +45,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         if (this === other) {
             return Boolean.TRUE
         }
-        if (other !is List<*>) {
+        if (other !is ReadOnlyList<*>) {
             return Boolean.FALSE
         }
 
