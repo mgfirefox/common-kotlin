@@ -108,7 +108,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(arrayList.indexOf(element))
         if (index == Integer32.of(-1)) {
-            return Optional.ofEmpty()
+            return Optional.EMPTY
         }
 
         return Optional.of(index)
@@ -117,7 +117,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(arrayList.lastIndexOf(element))
         if (index == Integer32.of(-1)) {
-            return Optional.ofEmpty()
+            return Optional.EMPTY
         }
 
         return Optional.of(index)
@@ -247,9 +247,9 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): ArrayList<ElementT> {
-            val list: KCReadOnlyList<ElementT> = listOf(*elements)
+            val arrayList = ArrayList(arrayListOf(*elements))
 
-            return ArrayList(list)
+            return arrayList
         }
 
         @JvmStatic

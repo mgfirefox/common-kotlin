@@ -36,14 +36,12 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
     }
 
     companion object {
+        @JvmField
+        val EMPTY: Optional<Nothing> = Optional()
+
         @JvmStatic
         fun <ValueT> of(value: ValueT): Optional<ValueT> {
             return Optional(value)
-        }
-
-        @JvmStatic
-        fun <ValueT> ofEmpty(): Optional<ValueT> {
-            return Optional()
         }
     }
 }

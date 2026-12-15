@@ -44,8 +44,6 @@ import java.util.function.IntFunction
 
 class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<KeyT, ValueT>) :
     Map<KeyT, ValueT> {
-    constructor() : this(KCLinkedHashMap())
-
     constructor(map: KCReadOnlyMap<KeyT, ValueT>) : this(KCLinkedHashMap(map))
 
     override val count: Integer32
@@ -151,7 +149,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
     override fun removeBy(key: KeyT): Optional<ValueT> {
         if (!containsKey(key) == Boolean.TRUE) {
-            return Optional.ofEmpty()
+            return Optional.EMPTY
         }
 
         val removedValue: ValueT = linkedHashMap.remove(key)!!

@@ -107,6 +107,11 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         }
 
         @JvmStatic
+        fun <ElementT> ofNulls(count: Integer32): Array<ElementT?> {
+            return Array(count) { null }
+        }
+
+        @JvmStatic
         fun fromInteger8Array(integer8Array: Integer8Array): Array<Integer8> {
             return Array(integer8Array.count) { index -> integer8Array[index] }
         }

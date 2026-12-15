@@ -25,8 +25,6 @@ import io.mgfirefox.stream.element.DefaultElementStream
 
 class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
     Set<ElementT> {
-    constructor() : this(KCLinkedHashSet<ElementT>())
-
     constructor(set: KCReadOnlySet<ElementT>) : this(KCLinkedHashSet(set))
 
     override val count: Integer32
@@ -144,9 +142,9 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): LinkedHashSet<ElementT> {
-            val set: KCReadOnlySet<ElementT> = setOf(*elements)
+            val linkedHashSet = LinkedHashSet(linkedSetOf(*elements))
 
-            return LinkedHashSet(set)
+            return linkedHashSet
         }
 
         @JvmStatic

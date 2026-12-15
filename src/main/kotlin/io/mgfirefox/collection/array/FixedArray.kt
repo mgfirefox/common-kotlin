@@ -107,7 +107,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(data.unwrapArray().indexOf(element))
         if (index == Integer32.of(-1)) {
-            return Optional.ofEmpty()
+            return Optional.EMPTY
         }
 
         return Optional.of(index)
@@ -116,7 +116,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(data.unwrapArray().lastIndexOf(element))
         if (index == Integer32.of(-1)) {
-            return Optional.ofEmpty()
+            return Optional.EMPTY
         }
 
         return Optional.of(index)
@@ -182,9 +182,9 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     companion object {
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): FixedArray<ElementT> {
-            val array: KCReadOnlyArray<ElementT> = listOf(*elements)
+            val fixedArray = FixedArray(arrayListOf(*elements))
 
-            return FixedArray(array)
+            return fixedArray
         }
 
         @JvmStatic
