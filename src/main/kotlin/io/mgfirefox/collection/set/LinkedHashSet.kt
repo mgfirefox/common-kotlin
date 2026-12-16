@@ -22,6 +22,7 @@ import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.utility.hash.HashBuilder
 
 class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
     Set<ElementT> {
@@ -60,7 +61,16 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(linkedHashSet.hashCode())
+        val builder = HashBuilder()
+
+        val iterator: SetIterator<ElementT> = getIterator()
+        while (iterator.hasNext().unwrapBoolean()) {
+            val element: ElementT = iterator.getNext()
+
+            builder.add(element)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }

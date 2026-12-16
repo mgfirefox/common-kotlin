@@ -27,6 +27,7 @@ import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.utility.hash.HashBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatable,
@@ -57,7 +58,17 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(array.contentHashCode())
+        val builder = HashBuilder()
+
+        for (index in array.indices) {
+            val index32 = Integer32.of(index)
+
+            val element: ElementT = this[index32]
+
+            builder.add(element)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }

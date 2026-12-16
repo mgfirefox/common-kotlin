@@ -28,6 +28,7 @@ import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.utility.hash.HashBuilder
 import io.mgfirefox.utility.validation.validateIndex
 import io.mgfirefox.utility.validation.validateIndexForInsert
 import java.util.function.Consumer
@@ -77,7 +78,17 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(arrayList.hashCode())
+        val builder = HashBuilder()
+
+        for (index in 0 until count.unwrapInteger32()) {
+            val index32 = Integer32.of(index)
+
+            val element: ElementT = this[index32]
+
+            builder.add(element)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }

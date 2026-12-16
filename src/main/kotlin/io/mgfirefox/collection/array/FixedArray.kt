@@ -76,9 +76,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(data.hashCode())
-
-        return hashCode
+        return data.getHashCode()
     }
 
     override fun hashCode(): KInteger32 {

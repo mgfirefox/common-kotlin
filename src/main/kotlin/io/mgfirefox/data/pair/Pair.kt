@@ -8,6 +8,7 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.utility.hash.HashBuilder
 
 class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Equatable,
     Utf16StringConvertible {
@@ -36,8 +37,7 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     }
 
     override fun getHashCode(): Integer32 {
-        var hashCode = Integer32.of(31) * Integer32.of(first.hashCode())
-        hashCode += Integer32.of(second.hashCode())
+        val hashCode = HashBuilder().add(first).add(second).build()
 
         return hashCode
     }

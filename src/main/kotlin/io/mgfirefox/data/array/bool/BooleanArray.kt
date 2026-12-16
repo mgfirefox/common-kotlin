@@ -13,6 +13,7 @@ import io.mgfirefox.`object`.accessor.index.IndexAccessor
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.utility.hash.HashBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
@@ -45,7 +46,17 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(booleanArray.contentHashCode())
+        val builder = HashBuilder()
+
+        for (index in booleanArray.indices) {
+            val index32 = Integer32.of(index)
+
+            val boolean: Boolean = this[index32]
+
+            builder.add(boolean)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }

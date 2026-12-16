@@ -10,6 +10,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.utility.hash.HashBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
@@ -42,7 +43,17 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(integer32Array.contentHashCode())
+        val builder = HashBuilder()
+
+        for (index in integer32Array.indices) {
+            val index32 = Integer32.of(index)
+
+            val integer32: Integer32 = this[index32]
+
+            builder.add(integer32)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }

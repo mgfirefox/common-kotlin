@@ -11,6 +11,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.utility.hash.HashBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray) :
@@ -43,7 +44,17 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(utf16CharacterArray.contentHashCode())
+        val builder = HashBuilder()
+
+        for (index in utf16CharacterArray.indices) {
+            val index32 = Integer32.of(index)
+
+            val utf16Character: Utf16Character = this[index32]
+
+            builder.add(utf16Character)
+        }
+
+        val hashCode = builder.build()
 
         return hashCode
     }
