@@ -11,7 +11,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
-import io.mgfirefox.utility.hash.HashBuilder
+import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class Float64Array(private val float64Array: KFloat64Array) : NumberArray, IndexAccessor<Float64> {
@@ -43,7 +43,7 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     }
 
     override fun getHashCode(): Integer32 {
-        val builder = HashBuilder()
+        val builder = HashCodeBuilder()
 
         for (index in float64Array.indices) {
             val index32 = Integer32.of(index)

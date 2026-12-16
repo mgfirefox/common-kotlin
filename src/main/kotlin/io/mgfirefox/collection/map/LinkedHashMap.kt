@@ -38,7 +38,7 @@ import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
-import io.mgfirefox.utility.hash.HashBuilder
+import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.function.Consumer
 import java.util.function.IntFunction
@@ -85,7 +85,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     override fun getHashCode(): Integer32 {
-        val builder = HashBuilder()
+        val builder = HashCodeBuilder()
 
         val iterator: MapIterator<KeyT, ValueT> = getIterator()
         while (iterator.hasNext().unwrapBoolean()) {

@@ -7,7 +7,7 @@ import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.`object`.comparable.Comparable
-import io.mgfirefox.utility.hash.HashBuilder
+import io.mgfirefox.utility.hash.HashCodeBuilder
 
 class Utf16String private constructor(private val utf16String: KUtf16String) :
     UtfString<Utf16Character, Utf16CharacterArray>, Comparable<Utf16String> {
@@ -34,7 +34,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = HashBuilder().add(utf16String).build()
+        val hashCode = HashCodeBuilder().add(utf16String).build()
 
         return hashCode
     }
