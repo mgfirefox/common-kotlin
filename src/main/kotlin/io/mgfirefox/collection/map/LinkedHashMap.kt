@@ -319,9 +319,9 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
             override fun forEachRemaining(action: Consumer<in Pair<KeyT, ValueT>>) {
                 while (this@Iterator.hasNext().unwrapBoolean()) {
-                    val nextElement: Pair<KeyT, ValueT> = getNext()
+                    val element: Pair<KeyT, ValueT> = getNext()
 
-                    action.accept(nextElement)
+                    action.accept(element)
                 }
             }
         }

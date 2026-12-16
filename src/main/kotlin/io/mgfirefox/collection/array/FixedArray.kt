@@ -340,9 +340,9 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
             override fun forEachRemaining(action: Consumer<in ElementT>) {
                 while (this@Iterator.hasNext().unwrapBoolean()) {
-                    val nextElement: ElementT = getNext()
+                    val element: ElementT = getNext()
 
-                    action.accept(nextElement)
+                    action.accept(element)
                 }
             }
         }
