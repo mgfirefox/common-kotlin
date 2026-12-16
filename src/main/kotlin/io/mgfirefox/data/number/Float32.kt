@@ -28,7 +28,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode: Integer32 = toBits()
+        val hashCode = toBits()
 
         return hashCode
     }
