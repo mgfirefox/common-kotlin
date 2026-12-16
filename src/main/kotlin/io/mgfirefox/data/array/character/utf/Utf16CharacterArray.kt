@@ -28,6 +28,7 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Utf16CharacterArray) {
             return Boolean.FALSE
         }

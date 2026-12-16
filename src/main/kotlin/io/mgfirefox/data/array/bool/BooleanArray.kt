@@ -30,6 +30,7 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is BooleanArray) {
             return Boolean.FALSE
         }

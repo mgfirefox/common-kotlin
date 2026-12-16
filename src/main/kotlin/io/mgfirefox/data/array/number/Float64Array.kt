@@ -27,6 +27,7 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Float64Array) {
             return Boolean.FALSE
         }

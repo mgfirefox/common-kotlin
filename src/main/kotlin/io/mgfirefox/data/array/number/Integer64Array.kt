@@ -28,6 +28,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Integer64Array) {
             return Boolean.FALSE
         }

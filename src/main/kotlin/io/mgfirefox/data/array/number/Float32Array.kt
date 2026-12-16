@@ -27,6 +27,7 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Float32Array) {
             return Boolean.FALSE
         }

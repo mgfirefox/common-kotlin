@@ -28,6 +28,7 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Integer8Array) {
             return Boolean.FALSE
         }

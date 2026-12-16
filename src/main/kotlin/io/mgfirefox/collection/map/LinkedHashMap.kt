@@ -59,6 +59,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is ReadOnlyMap<*, *>) {
             return Boolean.FALSE
         }

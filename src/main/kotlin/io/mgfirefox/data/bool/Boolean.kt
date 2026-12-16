@@ -14,6 +14,7 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
         if (this === other) {
             return TRUE
         }
+
         if (other !is Boolean) {
             return FALSE
         }

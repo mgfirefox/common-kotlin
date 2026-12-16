@@ -46,6 +46,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is ReadOnlyList<*>) {
             return Boolean.FALSE
         }
@@ -67,6 +68,45 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
                 if (!equalsIterableList(other).unwrapBoolean()) {
                     return Boolean.FALSE
                 }
+            }
+        }
+
+        return Boolean.TRUE
+    }
+
+    private fun equalsRandomAccessList(other: ReadOnlyList<*>): Boolean {
+        if (count != other.count) {
+            return Boolean.FALSE
+        }
+
+        for (index in 0 until count.unwrapInteger32()) {
+            val index32 = Integer32.of(index)
+
+            val element: ElementT = this@ArrayList[index32]
+            val otherElement: Any? = other[index32]
+
+            if (element != otherElement) {
+                return Boolean.FALSE
+            }
+        }
+
+        return Boolean.TRUE
+    }
+
+    private fun equalsIterableList(other: ReadOnlyList<*>): Boolean {
+        if (count != other.count) {
+            return Boolean.FALSE
+        }
+
+        val iterator: ReadOnlyListIterator<*> = other.getIterator()
+        for (index in 0 until count.unwrapInteger32()) {
+            val index32 = Integer32.of(index)
+
+            val element: ElementT = this@ArrayList[index32]
+            val otherElement: Any? = iterator.getNext()
+
+            if (element != otherElement) {
+                return Boolean.FALSE
             }
         }
 
@@ -199,45 +239,6 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun equalsRandomAccessList(other: ReadOnlyList<*>): Boolean {
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this@ArrayList[index32]
-            val otherElement: Any? = other[index32]
-
-            if (element != otherElement) {
-                return Boolean.FALSE
-            }
-        }
-
-        return Boolean.TRUE
-    }
-
-    private fun equalsIterableList(other: ReadOnlyList<*>): Boolean {
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        val iterator: ReadOnlyListIterator<*> = other.getIterator()
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this@ArrayList[index32]
-            val otherElement: Any? = iterator.getNext()
-
-            if (element != otherElement) {
-                return Boolean.FALSE
-            }
-        }
-
-        return Boolean.TRUE
     }
 
     companion object {

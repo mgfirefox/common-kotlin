@@ -18,6 +18,7 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Utf16String) {
             return Boolean.FALSE
         }

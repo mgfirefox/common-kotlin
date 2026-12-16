@@ -28,6 +28,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Utf32CharacterArray) {
             return Boolean.FALSE
         }

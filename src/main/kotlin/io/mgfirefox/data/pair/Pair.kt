@@ -18,6 +18,7 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Pair<*, *>) {
             return Boolean.FALSE
         }

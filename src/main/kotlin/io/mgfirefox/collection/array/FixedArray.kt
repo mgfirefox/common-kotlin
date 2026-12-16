@@ -50,6 +50,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is ReadOnlyArray<*>) {
             return Boolean.FALSE
         }
@@ -65,6 +66,25 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
                 if (!equalsArray(other).unwrapBoolean()) {
                     return Boolean.FALSE
                 }
+            }
+        }
+
+        return Boolean.TRUE
+    }
+
+    private fun equalsArray(other: ReadOnlyArray<*>): Boolean {
+        if (count != other.count) {
+            return Boolean.FALSE
+        }
+
+        for (index in 0 until count.unwrapInteger32()) {
+            val index32 = Integer32.of(index)
+
+            val element: ElementT = this@FixedArray[index32]
+            val otherElement: Any? = other[index32]
+
+            if (element != otherElement) {
+                return Boolean.FALSE
             }
         }
 
@@ -149,25 +169,6 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun equalsArray(other: ReadOnlyArray<*>): Boolean {
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this@FixedArray[index32]
-            val otherElement: Any? = other[index32]
-
-            if (element != otherElement) {
-                return Boolean.FALSE
-            }
-        }
-
-        return Boolean.TRUE
     }
 
     companion object {

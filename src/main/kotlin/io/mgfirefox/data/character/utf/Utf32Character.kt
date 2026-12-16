@@ -14,6 +14,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is UtfCharacter) {
             return Boolean.FALSE
         }

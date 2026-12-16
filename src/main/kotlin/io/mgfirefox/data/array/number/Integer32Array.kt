@@ -27,6 +27,7 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Integer32Array) {
             return Boolean.FALSE
         }

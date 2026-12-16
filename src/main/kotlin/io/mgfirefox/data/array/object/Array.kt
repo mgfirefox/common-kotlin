@@ -42,6 +42,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Array<ElementT>) {
             return Boolean.FALSE
         }

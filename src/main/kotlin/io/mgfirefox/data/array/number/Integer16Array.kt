@@ -28,6 +28,7 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is Integer16Array) {
             return Boolean.FALSE
         }

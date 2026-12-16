@@ -35,6 +35,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         if (this === other) {
             return Boolean.TRUE
         }
+
         if (other !is ReadOnlySet<*>) {
             return Boolean.FALSE
         }
