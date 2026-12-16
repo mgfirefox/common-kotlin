@@ -46,17 +46,21 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
-        for (index in float32Array.indices) {
-            val index32 = Integer32.of(index)
-
-            val float32: Float32 = this[index32]
-
-            builder.add(float32)
-        }
+        buildHashCode(builder)
 
         val hashCode = builder.build()
 
         return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
+        for (index in booleanArray.indices) {
+            val index32 = Integer32.of(index)
+
+            val boolean: Boolean = this[index32]
+
+            builder.add(boolean)
+        }
     }
 
     override fun hashCode(): KInteger32 {

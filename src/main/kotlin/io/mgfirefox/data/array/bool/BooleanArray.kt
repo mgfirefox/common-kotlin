@@ -49,6 +49,14 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         for (index in booleanArray.indices) {
             val index32 = Integer32.of(index)
 
@@ -56,10 +64,6 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
 
             builder.add(boolean)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

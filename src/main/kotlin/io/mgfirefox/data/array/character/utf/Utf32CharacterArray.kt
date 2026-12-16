@@ -47,6 +47,14 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         for (index in utf32CharacterArray.indices) {
             val index32 = Integer32.of(index)
 
@@ -54,10 +62,6 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
 
             builder.add(utf32Character)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

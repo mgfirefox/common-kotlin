@@ -61,6 +61,14 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         for (index in array.indices) {
             val index32 = Integer32.of(index)
 
@@ -68,10 +76,6 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
 
             builder.add(element)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

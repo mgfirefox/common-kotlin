@@ -38,9 +38,17 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = HashCodeBuilder().add(first).add(second).build()
+        val builder = HashCodeBuilder()
+
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
 
         return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
+        builder.add(first).add(second)
     }
 
     override fun hashCode(): KInteger32 {

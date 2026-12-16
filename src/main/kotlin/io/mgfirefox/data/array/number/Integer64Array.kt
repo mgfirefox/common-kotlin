@@ -47,6 +47,14 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         for (index in integer64Array.indices) {
             val index32 = Integer32.of(index)
 
@@ -54,10 +62,6 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
 
             builder.add(integer64)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

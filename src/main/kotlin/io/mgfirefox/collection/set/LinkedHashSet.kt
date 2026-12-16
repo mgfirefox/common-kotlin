@@ -64,16 +64,20 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         val iterator: SetIterator<ElementT> = getIterator()
         while (iterator.hasNext().unwrapBoolean()) {
             val element: ElementT = iterator.getNext()
 
             builder.add(element)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

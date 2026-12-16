@@ -120,6 +120,14 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         for (index in 0 until count.unwrapInteger32()) {
             val index32 = Integer32.of(index)
 
@@ -127,10 +135,6 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
             builder.add(element)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

@@ -88,16 +88,20 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     override fun getHashCode(): Integer32 {
         val builder = HashCodeBuilder()
 
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
         val iterator: MapIterator<KeyT, ValueT> = getIterator()
         while (iterator.hasNext().unwrapBoolean()) {
             val element: Pair<KeyT, ValueT> = iterator.getNext()
 
             builder.add(element)
         }
-
-        val hashCode = builder.build()
-
-        return hashCode
     }
 
     override fun hashCode(): KInteger32 {

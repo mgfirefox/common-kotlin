@@ -28,6 +28,7 @@ import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
+import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
 import java.util.function.Consumer
@@ -96,7 +97,17 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     override fun getHashCode(): Integer32 {
-        return data.getHashCode()
+        val builder = HashCodeBuilder()
+
+        buildHashCode(builder)
+
+        val hashCode = builder.build()
+
+        return hashCode
+    }
+
+    private fun buildHashCode(builder: HashCodeBuilder) {
+        builder.add(data)
     }
 
     override fun hashCode(): KInteger32 {
