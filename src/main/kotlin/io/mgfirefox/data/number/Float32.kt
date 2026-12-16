@@ -129,6 +129,10 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         return float64
     }
 
+    fun toBits(): Integer32 {
+        return Integer32.of(float32.toBits())
+    }
+
     companion object {
         @JvmField
         val MIN_VALUE: Float32 = of(KFloat32.MIN_VALUE)

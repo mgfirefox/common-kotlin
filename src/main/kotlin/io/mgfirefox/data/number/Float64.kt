@@ -129,6 +129,10 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
         return this
     }
 
+    fun toBits(): Integer64 {
+        return Integer64.of(float64.toBits())
+    }
+
     companion object {
         @JvmField
         val MIN_VALUE: Float64 = of(KFloat64.MIN_VALUE)
