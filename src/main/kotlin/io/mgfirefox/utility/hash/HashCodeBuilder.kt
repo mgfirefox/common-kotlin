@@ -7,20 +7,20 @@ class HashCodeBuilder {
     private var hashCode: Integer32 = Integer32.of(29)
 
     fun add(any: Any?): HashCodeBuilder {
-        val integer32 = Integer32.of(any.hashCode())
+        val hashCode = Integer32.of(any.hashCode())
 
-        return add(integer32)
+        return add(hashCode)
     }
 
     fun add(equatable: Equatable): HashCodeBuilder {
-        val integer32 = equatable.getHashCode()
+        val hashCode = equatable.getHashCode()
 
-        return add(integer32)
+        return add(hashCode)
     }
 
-    private fun add(integer32: Integer32): HashCodeBuilder {
-        hashCode *= MULTIPLIER
-        hashCode += integer32
+    private fun add(hashCode: Integer32): HashCodeBuilder {
+        this.hashCode *= MULTIPLIER
+        this.hashCode += hashCode
 
         return this
     }
@@ -31,6 +31,6 @@ class HashCodeBuilder {
 
     companion object {
         @JvmField
-        val MULTIPLIER = Integer32.of(31)
+        val MULTIPLIER: Integer32 = Integer32.of(31)
     }
 }
