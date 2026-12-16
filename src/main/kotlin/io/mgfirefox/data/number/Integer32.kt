@@ -29,7 +29,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = of(integer32.hashCode())
+        val hashCode = this
 
         return hashCode
     }

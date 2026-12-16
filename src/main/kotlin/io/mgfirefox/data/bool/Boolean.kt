@@ -30,7 +30,7 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(boolean.hashCode())
+        val hashCode = Integer32.of(if (boolean) 1 else 0)
 
         return hashCode
     }

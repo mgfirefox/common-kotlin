@@ -28,7 +28,7 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(integer8.hashCode())
+        val hashCode = toInteger32()
 
         return hashCode
     }

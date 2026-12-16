@@ -30,7 +30,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(utf16Character.hashCode())
+        val hashCode = toInteger32()
 
         return hashCode
     }

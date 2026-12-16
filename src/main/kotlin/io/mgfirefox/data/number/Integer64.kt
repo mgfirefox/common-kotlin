@@ -29,7 +29,7 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(integer64.hashCode())
+        val hashCode = (this ushr Integer32.BIT_COUNT).toInteger32()
 
         return hashCode
     }

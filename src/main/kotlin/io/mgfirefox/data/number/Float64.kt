@@ -28,9 +28,9 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun getHashCode(): Integer32 {
-        val hashCode = Integer32.of(float64.hashCode())
+        val integer64: Integer64 = toBits()
 
-        return hashCode
+        return integer64.getHashCode()
     }
 
     override fun hashCode(): KInteger32 {
