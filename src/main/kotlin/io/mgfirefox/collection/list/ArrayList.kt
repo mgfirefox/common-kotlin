@@ -410,7 +410,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
                 return this@Iterator.hasNext().unwrapBoolean()
             }
 
-            override fun hasPrevious(): kotlin.Boolean {
+            override fun hasPrevious(): KBoolean {
                 return this@Iterator.hasNext().unwrapBoolean()
             }
 

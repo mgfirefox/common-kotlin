@@ -312,7 +312,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
                 return this@Iterator.hasNext().unwrapBoolean()
             }
 
-            override fun hasPrevious(): kotlin.Boolean {
+            override fun hasPrevious(): KBoolean {
                 return this@Iterator.hasNext().unwrapBoolean()
             }
 

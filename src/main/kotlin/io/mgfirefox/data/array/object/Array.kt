@@ -10,6 +10,7 @@ import io.mgfirefox.data.array.number.Integer32Array
 import io.mgfirefox.data.array.number.Integer64Array
 import io.mgfirefox.data.array.number.Integer8Array
 import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.character.utf.Utf32Character
 import io.mgfirefox.data.number.Float32
@@ -54,7 +55,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
         return Boolean.TRUE
     }
 
-    override fun equals(other: Any?): kotlin.Boolean {
+    override fun equals(other: Any?): KBoolean {
         return isEqualTo(other).unwrapBoolean()
     }
 
