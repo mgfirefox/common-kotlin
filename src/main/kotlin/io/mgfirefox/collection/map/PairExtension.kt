@@ -1,4 +1,4 @@
-@file:JvmName("MapPairUtility")
+@file:JvmName("PairUtility")
 
 package io.mgfirefox.collection.map
 
