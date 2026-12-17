@@ -9,4 +9,14 @@ interface List<ElementT> : Collection<ElementT>, IndexAccessor<ElementT>, ReadOn
     override fun getIterator(): ListIterator<ElementT>
 
     fun unwrapList(): KCList<ElementT>
+
+    companion object {
+        @JvmField
+        val EMPTY: ReadOnlyList<Nothing> = EmptyList
+
+        @JvmStatic
+        fun <ElementT> ofEmpty(): ReadOnlyList<ElementT> {
+            return EMPTY
+        }
+    }
 }

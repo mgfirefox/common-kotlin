@@ -15,4 +15,13 @@ interface Map<KeyT, ValueT> : Collection<Pair<KeyT, ValueT>>, KeyAccessor<KeyT, 
     fun removeBy(key: KeyT): Optional<ValueT>
 
     fun unwrapMap(): KCMap<KeyT, ValueT>
+
+    companion object {
+        private val EMPTY: ReadOnlyMap<Any?, Nothing> = EmptyMap
+
+        @JvmStatic
+        fun <KeyT, ValueT> ofEmpty(): ReadOnlyMap<KeyT, ValueT> {
+            @Suppress("UNCHECKED_CAST") return EMPTY as ReadOnlyMap<KeyT, ValueT>
+        }
+    }
 }

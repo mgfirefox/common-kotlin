@@ -1,0 +1,132 @@
+package io.mgfirefox.collection.array
+
+import io.mgfirefox.collection.KCReadOnlyCollection
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.bool.KBoolean
+import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.data.number.KInteger32
+import io.mgfirefox.data.optional.Optional
+import io.mgfirefox.data.string.utf.KUtf16String
+import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.iterator.KCReadOnlyIterator
+import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
+import io.mgfirefox.iterator.collection.array.KCReadOnlyArrayIterator
+import io.mgfirefox.iterator.collection.array.ReadOnlyArrayIterator
+import io.mgfirefox.utility.hash.HashCodeBuilder
+
+internal object EmptyArray : ReadOnlyArray<Nothing> {
+    override val count: Integer32
+        get() = Integer32.of(0)
+
+    override fun isEqualTo(other: Any?): Boolean {
+        if (this === other) {
+            return Boolean.TRUE
+        }
+
+        if (other !is ReadOnlyArray<*>) {
+            return Boolean.FALSE
+        }
+
+        if (count != other.count) {
+            return Boolean.FALSE
+        }
+
+        return Boolean.TRUE
+    }
+
+    override fun equals(other: Any?): KBoolean {
+        return isEqualTo(other).unwrapBoolean()
+    }
+
+    override fun getHashCode(): Integer32 {
+        val hashCode = HashCodeBuilder.INITIAL_VALUE
+
+        return hashCode
+    }
+
+    override fun hashCode(): KInteger32 {
+        return getHashCode().unwrapInteger32()
+    }
+
+    override fun get(index: Integer32): Nothing {
+        throw IndexNotValidException(index, count)
+    }
+
+    override fun isContaining(element: Nothing): Boolean {
+        return Boolean.FALSE
+    }
+
+    override fun getIterator(): ReadOnlyArrayIterator<Nothing> {
+        return Iterator
+    }
+
+    override fun getIndexOf(element: Nothing): Optional<Integer32> {
+        return Optional.EMPTY
+    }
+
+    override fun getLastIndexOf(element: Nothing): Optional<Integer32> {
+        return Optional.EMPTY
+    }
+
+    override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Nothing> {
+        return unwrapReadOnlyArray()
+    }
+
+    override fun unwrapReadOnlyArray(): KCReadOnlyArray<Nothing> {
+        val array = emptyList<Nothing>()
+
+        return array
+    }
+
+    override fun toUtf16String(): Utf16String {
+        val utf16String = Utf16String.of("[]")
+
+        return utf16String
+    }
+
+    override fun toString(): KUtf16String {
+        return toUtf16String().unwrapUtf16String()
+    }
+
+    private object Iterator : ReadOnlyArrayIterator<Nothing> {
+        override fun hasNext(): Boolean {
+            return Boolean.FALSE
+        }
+
+        override fun hasPrevious(): Boolean {
+            return Boolean.FALSE
+        }
+
+        override fun getNext(): Nothing {
+            throw EmptyElementIteratorException()
+        }
+
+        override fun getPrevious(): Nothing {
+            throw EmptyElementIteratorException()
+        }
+
+        override fun getNextIndex(): Integer32 {
+            return Integer32.of(0)
+        }
+
+        override fun getPreviousIndex(): Integer32 {
+            return Integer32.of(-1)
+        }
+
+        override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Nothing> {
+            return unwrapReadOnlyCollectionIterator()
+        }
+
+        override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<Nothing> {
+            return unwrapReadOnlyArrayIterator()
+        }
+
+        override fun unwrapReadOnlyArrayIterator(): KCReadOnlyArrayIterator<Nothing> {
+            val iterator = unwrapReadOnlyArray().listIterator()
+
+            return iterator
+        }
+    }
+}

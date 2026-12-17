@@ -7,4 +7,14 @@ interface Set<ElementT> : Collection<ElementT>, ReadOnlySet<ElementT>, WriteOnly
     override fun getIterator(): SetIterator<ElementT>
 
     fun unwrapSet(): KCSet<ElementT>
+
+    companion object {
+        @JvmField
+        val EMPTY: ReadOnlySet<Nothing> = EmptySet
+
+        @JvmStatic
+        fun <ElementT> ofEmpty(): ReadOnlySet<ElementT> {
+            return EMPTY
+        }
+    }
 }

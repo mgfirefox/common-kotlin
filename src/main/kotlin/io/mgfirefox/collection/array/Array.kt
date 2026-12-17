@@ -9,4 +9,14 @@ interface Array<ElementT> : Iterable<ElementT>, IndexAccessor<ElementT>, ReadOnl
     override fun getIterator(): ArrayIterator<ElementT>
 
     fun unwrapArray(): KCArray<ElementT>
+
+    companion object {
+        @JvmField
+        val EMPTY: ReadOnlyArray<Nothing> = EmptyArray
+
+        @JvmStatic
+        fun <ElementT> ofEmpty(): ReadOnlyArray<ElementT> {
+            return EMPTY
+        }
+    }
 }
