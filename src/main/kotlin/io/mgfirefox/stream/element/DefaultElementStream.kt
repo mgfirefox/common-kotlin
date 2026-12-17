@@ -1,5 +1,3 @@
-@file:JvmName("DefaultElementStreamUtility")
-
 package io.mgfirefox.stream.element
 
 import io.mgfirefox.data.array.bool.BooleanArray
@@ -133,58 +131,4 @@ class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
             return DefaultElementStream(iterable)
         }
     }
-}
-
-fun ElementStream<Integer8>.toInteger8Array(): Integer8Array {
-    val array: Array<Integer8> = toArray()
-
-    return Integer8Array.fromArray(array)
-}
-
-fun ElementStream<Integer16>.toInteger16Array(): Integer16Array {
-    val array: Array<Integer16> = toArray()
-
-    return Integer16Array.fromArray(array)
-}
-
-fun ElementStream<Integer32>.toInteger32Array(): Integer32Array {
-    val array: Array<Integer32> = toArray()
-
-    return Integer32Array.fromArray(array)
-}
-
-fun ElementStream<Integer64>.toInteger64Array(): Integer64Array {
-    val array: Array<Integer64> = toArray()
-
-    return Integer64Array.fromArray(array)
-}
-
-fun ElementStream<Float32>.toFloat32Array(): Float32Array {
-    val array: Array<Float32> = toArray()
-
-    return Float32Array.fromArray(array)
-}
-
-fun ElementStream<Float64>.toFloat64Array(): Float64Array {
-    val array: Array<Float64> = toArray()
-
-    return Float64Array.fromArray(array)
-}
-
-fun ElementStream<Boolean>.toBooleanArray(): BooleanArray {
-    val array: Array<Boolean> = toArray()
-
-    return BooleanArray.fromArray(array)
-}
-
-fun ElementStream<Utf16Character>.toUtf16CharacterArray(): Utf16CharacterArray {
-    val array: Array<Utf16Character> = toArray()
-
-    return Utf16CharacterArray.fromArray(array)
-}
-
-fun ElementStream<Utf32Character>.toUtf32CharacterArray(): Utf32CharacterArray {
-    val array: Array<Utf32Character> = toArray()
-
-    return Utf32CharacterArray.fromArray(array)
 }
