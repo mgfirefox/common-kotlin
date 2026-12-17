@@ -26,6 +26,8 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 
 class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
     Set<ElementT> {
+    constructor(capacity: Integer32) : this(KCLinkedHashSet(capacity.unwrapInteger32()))
+
     constructor(set: KCReadOnlySet<ElementT>) : this(KCLinkedHashSet(set))
 
     override val count: Integer32

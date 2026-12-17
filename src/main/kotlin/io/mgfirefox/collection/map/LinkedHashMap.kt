@@ -45,6 +45,8 @@ import java.util.function.IntFunction
 
 class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<KeyT, ValueT>) :
     Map<KeyT, ValueT> {
+    constructor(capacity: Integer32) : this(KCLinkedHashMap(capacity.unwrapInteger32()))
+
     constructor(map: KCReadOnlyMap<KeyT, ValueT>) : this(KCLinkedHashMap(map))
 
     override val count: Integer32
@@ -227,11 +229,15 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     companion object {
         @JvmStatic
         fun <KeyT, ValueT> of(vararg elements: Pair<KeyT, ValueT>): LinkedHashMap<KeyT, ValueT> {
-            val elementArray = Array(elements)
+            if (elements.isEmpty()) {
+                return LinkedHashMap(linkedMapOf())
+            }
 
-            val pairs = Array(elementArray.count) { index -> elementArray[index].unwrapPair() }
+            val wrappedElements = Array(elements)
+            val unwrappedElements =
+                Array(wrappedElements.count) { index -> wrappedElements[index].unwrapPair() }
 
-            val linkedHashMap = LinkedHashMap(linkedMapOf(*pairs.unwrapArray()))
+            val linkedHashMap = LinkedHashMap(linkedMapOf(*unwrappedElements.unwrapArray()))
 
             return linkedHashMap
         }
