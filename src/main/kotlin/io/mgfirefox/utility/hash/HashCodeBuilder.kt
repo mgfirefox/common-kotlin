@@ -4,7 +4,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.`object`.equatable.Equatable
 
 class HashCodeBuilder {
-    private var hashCode: Integer32 = Integer32.of(29)
+    private var hashCode: Integer32 = INITIAL_VALUE
 
     fun add(any: Any?): HashCodeBuilder {
         val hashCode = Integer32.of(any.hashCode())
@@ -19,7 +19,7 @@ class HashCodeBuilder {
     }
 
     private fun add(hashCode: Integer32): HashCodeBuilder {
-        this.hashCode *= MULTIPLIER
+        this.hashCode *= PRIME
         this.hashCode += hashCode
 
         return this
@@ -31,6 +31,9 @@ class HashCodeBuilder {
 
     companion object {
         @JvmField
-        val MULTIPLIER: Integer32 = Integer32.of(31)
+        val INITIAL_VALUE = Integer32.of(29)
+
+        @JvmField
+        val PRIME: Integer32 = Integer32.of(31)
     }
 }
