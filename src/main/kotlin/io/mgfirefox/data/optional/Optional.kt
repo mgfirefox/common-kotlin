@@ -44,5 +44,10 @@ class Optional<out ValueT> private constructor(val hasValue: Boolean, private va
         fun <ValueT> of(value: ValueT): Optional<ValueT> {
             return Optional(value)
         }
+
+        @JvmStatic
+        fun <ValueT> ofEmpty(): Optional<ValueT> {
+            return EMPTY
+        }
     }
 }
