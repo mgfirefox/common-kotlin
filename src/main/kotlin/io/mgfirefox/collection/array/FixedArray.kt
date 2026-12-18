@@ -135,7 +135,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(data.unwrapArray().indexOf(element))
-        if (index == Integer32.of(-1)) {
+        if (index == Integer32.M1) {
             return Optional.EMPTY
         }
 
@@ -144,7 +144,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(data.unwrapArray().lastIndexOf(element))
-        if (index == Integer32.of(-1)) {
+        if (index == Integer32.M1) {
             return Optional.EMPTY
         }
 
@@ -203,9 +203,9 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     private inner class Iterator : ArrayIterator<ElementT> {
-        private var cursor: Integer32 = Integer32.of(0)
+        private var cursor: Integer32 = Integer32.P0
         private val isCursorValid: Boolean
-            get() = Boolean.of(cursor > Integer32.of(0))
+            get() = Boolean.of(cursor > Integer32.P0)
 
         override fun set(element: ElementT) {
             if (!isCursorValid.unwrapBoolean()) {
@@ -213,7 +213,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 
-            this@FixedArray[cursor - Integer32.of(1)] = element
+            this@FixedArray[cursor - Integer32.P1] = element
         }
 
         override fun hasNext(): Boolean {
@@ -225,7 +225,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun hasPrevious(): Boolean {
-            if (cursor <= Integer32.of(0)) {
+            if (cursor <= Integer32.P0) {
                 return Boolean.FALSE
             }
 
@@ -259,7 +259,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun getPreviousIndex(): Integer32 {
-            return cursor - Integer32.of(1)
+            return cursor - Integer32.P1
         }
 
         override fun moveToNext() {
@@ -388,7 +388,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         @Suppress("OVERRIDE_DEPRECATION")
         override fun getFirst(): ElementT {
             try {
-                val firstElement = this@FixedArray[Integer32.of(0)]
+                val firstElement = this@FixedArray[Integer32.P0]
 
                 return firstElement
             } catch (_: IndexNotValidException) {
@@ -399,7 +399,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         @Suppress("OVERRIDE_DEPRECATION")
         override fun getLast(): ElementT {
             try {
-                val lastElement = this@FixedArray[count - Integer32.of(1)]
+                val lastElement = this@FixedArray[count - Integer32.P1]
 
                 return lastElement
             } catch (_: IndexNotValidException) {
@@ -436,7 +436,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun isEmpty(): KBoolean {
-            return count == Integer32.of(0)
+            return count == Integer32.P0
         }
 
         override fun iterator(): KCCollectionIterator<ElementT> {

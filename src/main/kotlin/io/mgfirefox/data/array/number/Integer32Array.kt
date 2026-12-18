@@ -94,7 +94,7 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
 
     companion object {
         @JvmField
-        val EMPTY: Integer32Array = Integer32Array(Integer32.of(0)) { Integer32.of(0) }
+        val EMPTY: Integer32Array = Integer32Array(Integer32.P0) { Integer32.P0 }
 
         @JvmStatic
         fun of(vararg elements: Integer32): Integer32Array {

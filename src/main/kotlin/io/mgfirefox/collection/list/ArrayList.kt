@@ -163,7 +163,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(arrayList.indexOf(element))
-        if (index == Integer32.of(-1)) {
+        if (index == Integer32.M1) {
             return Optional.EMPTY
         }
 
@@ -172,7 +172,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
     override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
         val index = Integer32.of(arrayList.lastIndexOf(element))
-        if (index == Integer32.of(-1)) {
+        if (index == Integer32.M1) {
             return Optional.EMPTY
         }
 
@@ -262,7 +262,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     private inner class Iterator : ListIterator<ElementT> {
-        private var cursor: Integer32 = Integer32.of(0)
+        private var cursor: Integer32 = Integer32.P0
         private val isCursorValid: Boolean
             get() = Boolean.of(
                 hasPrevious().unwrapBoolean() && !isElementInserted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
@@ -276,7 +276,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 
-            this@ArrayList[cursor - Integer32.of(1)] = element
+            this@ArrayList[cursor - Integer32.P1] = element
         }
 
         override fun hasNext(): Boolean {
@@ -288,7 +288,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         }
 
         override fun hasPrevious(): Boolean {
-            if (cursor <= Integer32.of(0)) {
+            if (cursor <= Integer32.P0) {
                 return Boolean.FALSE
             }
 
@@ -326,7 +326,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         }
 
         override fun getPreviousIndex(): Integer32 {
-            return cursor - Integer32.of(1)
+            return cursor - Integer32.P1
         }
 
         override fun moveToNext() {

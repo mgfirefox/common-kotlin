@@ -109,7 +109,7 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     companion object {
-        private val EMPTY: Array<Any?> = Array(Integer32.of(0)) { null }
+        private val EMPTY: Array<Any?> = Array(Integer32.P0) { null }
 
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): Array<ElementT> {

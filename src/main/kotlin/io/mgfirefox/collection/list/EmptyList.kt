@@ -18,7 +18,7 @@ import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
-    override val count: Integer32 = Integer32.of(0)
+    override val count: Integer32 = Integer32.P0
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -108,11 +108,11 @@ internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
         }
 
         override fun getNextIndex(): Integer32 {
-            return Integer32.of(0)
+            return Integer32.P0
         }
 
         override fun getPreviousIndex(): Integer32 {
-            return Integer32.of(-1)
+            return Integer32.M1
         }
 
         override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Nothing> {

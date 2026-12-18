@@ -95,7 +95,7 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
 
     companion object {
         @JvmField
-        val EMPTY: Integer64Array = Integer64Array(Integer32.of(0)) { Integer64.of(0L) }
+        val EMPTY: Integer64Array = Integer64Array(Integer32.P0) { Integer64.P0 }
 
         @JvmStatic
         fun of(vararg elements: Integer64): Integer64Array {

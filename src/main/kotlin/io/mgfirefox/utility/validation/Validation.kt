@@ -22,7 +22,7 @@ fun Integer32.validateIndex(minIndex: Integer32, maxIndexExclusive: Integer32) {
 }
 
 fun Integer32.validateIndex(maxIndexExclusive: Integer32) {
-    return this.validateIndex(Integer32.of(0), maxIndexExclusive)
+    return this.validateIndex(Integer32.P0, maxIndexExclusive)
 }
 
 fun Integer32.validateIndexForInsert(minIndex: Integer32, maxIndex: Integer32) {
@@ -37,11 +37,11 @@ fun Integer32.validateIndexForInsert(minIndex: Integer32, maxIndex: Integer32) {
 }
 
 fun Integer32.validateIndexForInsert(maxIndex: Integer32) {
-    return this.validateIndexForInsert(Integer32.of(0), maxIndex)
+    return this.validateIndexForInsert(Integer32.P0, maxIndex)
 }
 
 fun Integer32.validateNonNegative(argumentName: Utf16String) {
-    if (this >= Integer32.of(0)) {
+    if (this >= Integer32.P0) {
         throw ArgumentNotValidException(argumentName, this,
             Utf16String.of("$argumentName must be non-negative"))
     }
