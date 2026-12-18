@@ -3,7 +3,7 @@ package io.mgfirefox.`object`.arithmetic
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.exception.arithmetic.DivisionByZeroException
 
-interface Dividend<DivisorT, QuotientT, RemainderT>
+interface Dividend<in DivisorT, out QuotientT, out RemainderT>
 // @formatter:off
     where QuotientT : Dividend<DivisorT, QuotientT, RemainderT>,
           RemainderT : Dividend<DivisorT, QuotientT, RemainderT> { // @formatter:on

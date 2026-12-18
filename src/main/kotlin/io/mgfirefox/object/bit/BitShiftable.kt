@@ -2,7 +2,7 @@ package io.mgfirefox.`object`.bit
 
 import io.mgfirefox.data.number.Integer32
 
-interface BitShiftable<ResultT> {
+interface BitShiftable<out ResultT> {
     infix fun leftShift(count: Integer32): ResultT
     infix fun rightShift(count: Integer32): ResultT
     infix fun rightUnsignedShift(count: Integer32): ResultT

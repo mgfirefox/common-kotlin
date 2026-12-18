@@ -1,6 +1,6 @@
 package io.mgfirefox.`object`.arithmetic
 
-interface Multiplicand<MultiplierT, ProductT>
+interface Multiplicand<in MultiplierT, out ProductT>
 // @formatter:off
     where ProductT : Multiplicand<MultiplierT, ProductT> { // @formatter:on
     operator fun times(multiplier: MultiplierT): ProductT

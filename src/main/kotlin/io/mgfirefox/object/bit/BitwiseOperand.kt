@@ -1,6 +1,6 @@
 package io.mgfirefox.`object`.bit
 
-interface BitwiseOperand<OtherT, ResultT>
+interface BitwiseOperand<in OtherT, out ResultT>
 // @formatter:off
     where ResultT : BitwiseOperand<OtherT, ResultT> { // @formatter:on
     fun not(): ResultT

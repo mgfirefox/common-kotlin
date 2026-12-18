@@ -1,6 +1,6 @@
 package io.mgfirefox.`object`.arithmetic
 
-interface Minuend<SubtrahendT, DifferenceT>
+interface Minuend<in SubtrahendT, out DifferenceT>
 // @formatter:off
     where DifferenceT : Minuend<SubtrahendT, DifferenceT> { // @formatter:on
     operator fun minus(subtrahend: SubtrahendT): DifferenceT
