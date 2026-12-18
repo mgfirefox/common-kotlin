@@ -95,6 +95,9 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     }
 
     companion object {
+        @JvmField
+        val EMPTY: Integer8Array = Integer8Array(Integer32.of(0)) { Integer8.of(0) }
+
         @JvmStatic
         fun of(vararg elements: Integer8): Integer8Array {
             return Integer8Array(

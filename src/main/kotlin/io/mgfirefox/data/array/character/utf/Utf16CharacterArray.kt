@@ -95,6 +95,10 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
     }
 
     companion object {
+        @JvmField
+        val EMPTY: Utf16CharacterArray =
+            Utf16CharacterArray(Integer32.of(0)) { Utf16Character.of('\u0000') }
+
         @JvmStatic
         fun of(vararg elements: Utf16Character): Utf16CharacterArray {
             return Utf16CharacterArray(

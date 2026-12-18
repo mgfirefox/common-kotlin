@@ -94,6 +94,9 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     }
 
     companion object {
+        @JvmField
+        val EMPTY: Float64Array = Float64Array(Integer32.of(0)) { Float64.of(0.0) }
+
         @JvmStatic
         fun of(vararg elements: Float64): Float64Array {
             return Float64Array(

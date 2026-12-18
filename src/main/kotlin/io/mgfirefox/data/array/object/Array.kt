@@ -109,9 +109,16 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     companion object {
+        private val EMPTY: Array<Any?> = Array(Integer32.of(0)) { null }
+
         @JvmStatic
         fun <ElementT> of(vararg elements: ElementT): Array<ElementT> {
             return Array(Integer32.of(elements.size)) { index -> elements[index.unwrapInteger32()] }
+        }
+
+        @JvmStatic
+        fun <ElementT> ofEmpty(): Array<ElementT> {
+            @Suppress("UNCHECKED_CAST") return EMPTY as Array<ElementT>
         }
 
         @JvmStatic
