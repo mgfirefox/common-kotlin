@@ -6,10 +6,13 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.arithmetic.Addend
+import io.mgfirefox.`object`.arithmetic.Minuend
 import io.mgfirefox.`object`.comparable.Comparable
 
 class Utf32Character private constructor(private val utf32Character: KUtf32Character) :
-    UtfCharacter, Comparable<Utf32Character> {
+    UtfCharacter, Comparable<Utf32Character>, Addend<Utf32Character, Utf32Character>,
+    Minuend<Utf32Character, Utf32Character> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
@@ -44,6 +47,22 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
         return Integer32.of(utf32Character.compareTo(other.utf32Character))
     }
 
+    override fun plus(other: Utf32Character): Utf32Character {
+        return of(utf32Character.plus(other.utf32Character))
+    }
+
+    override fun plus1(): Utf32Character {
+        return this + P1
+    }
+
+    override fun minus(subtrahend: Utf32Character): Utf32Character {
+        return of(utf32Character.minus(subtrahend.utf32Character))
+    }
+
+    override fun minus1(): Utf32Character {
+        return this - P1
+    }
+
     fun unwrapUtf32Character(): KUtf32Character {
         return utf32Character
     }
@@ -73,6 +92,12 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     companion object {
+        @JvmField
+        val P0: Utf32Character = of(0)
+
+        @JvmField
+        val P1: Utf32Character = of(1)
+
         @JvmField
         val MIN_VALUE: Utf32Character = of(KUtf32Character.MIN_VALUE)
         @JvmField
