@@ -2,10 +2,12 @@
 
 package io.mgfirefox.utility.validation
 
+import io.mgfirefox.collection.set.ReadOnlySet
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 
 fun Integer32.validateIndex(minIndex: Integer32, maxIndexExclusive: Integer32) {
     if (maxIndexExclusive < minIndex) {
@@ -41,5 +43,11 @@ fun Integer32.validateNonNegative(argumentName: Utf16String) {
     if (this >= Integer32.of(0)) {
         throw ArgumentNotValidException(argumentName, this,
             Utf16String.of("$argumentName must be non-negative"))
+    }
+}
+
+fun <KeyT> KeyT.validateKey(keys: ReadOnlySet<KeyT>) {
+    if (this !in keys) {
+        throw KeyNotValidException(this, keys)
     }
 }

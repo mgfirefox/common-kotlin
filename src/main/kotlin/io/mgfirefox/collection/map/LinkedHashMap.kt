@@ -21,7 +21,6 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.iterator.CursorNotValidIteratorException
 import io.mgfirefox.exception.iterator.EmptyElementIteratorException
-import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.wrapPredicate
@@ -40,6 +39,7 @@ import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
+import io.mgfirefox.utility.validation.validateKey
 import java.util.Spliterator
 import java.util.function.Consumer
 import java.util.function.IntFunction
@@ -110,7 +110,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     override fun get(key: KeyT): ValueT {
-        validateKey(key)
+        key.validateKey(keys)
 
         return linkedHashMap[key]!!
     }
@@ -217,12 +217,6 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
     override fun toString(): KUtf16String {
         return toUtf16String().unwrapUtf16String()
-    }
-
-    private fun validateKey(key: KeyT) {
-        if (!containsKey(key).unwrapBoolean()) {
-            throw KeyNotValidException(key, keys)
-        }
     }
 
     companion object {
