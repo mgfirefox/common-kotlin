@@ -16,8 +16,7 @@ import io.mgfirefox.utility.validation.validateIndex
 
 class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
     IndexAccessor<Integer16> {
-    override val count: Integer32
-        get() = Integer32.of(integer16Array.size)
+    override val count: Integer32 = Integer32.of(integer16Array.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Integer16>) : this(
         KInteger16Array(count.unwrapInteger32()) { index ->

@@ -33,8 +33,7 @@ import io.mgfirefox.utility.validation.validateIndex
 
 class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatable,
     IndexAccessor<ElementT>, Utf16StringConvertible {
-    override val count: Integer32
-        get() = Integer32.of(array.size)
+    override val count: Integer32 = Integer32.of(array.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         KArray(count.unwrapInteger32(), initializer.unwrapArrayInitializer()))

@@ -16,8 +16,7 @@ import io.mgfirefox.utility.validation.validateIndex
 
 class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     IndexAccessor<Integer8> {
-    override val count: Integer32
-        get() = Integer32.of(integer8Array.size)
+    override val count: Integer32 = Integer32.of(integer8Array.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Integer8>) : this(
         KInteger8Array(count.unwrapInteger32()) { index ->

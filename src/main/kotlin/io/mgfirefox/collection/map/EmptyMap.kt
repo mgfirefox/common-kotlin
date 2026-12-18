@@ -20,8 +20,7 @@ import io.mgfirefox.iterator.collection.map.ReadOnlyMapIterator
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
-    override val count: Integer32
-        get() = Integer32.of(0)
+    override val count: Integer32 = Integer32.of(0)
 
     override val keys: ReadOnlySet<Any?> = Set.EMPTY
     override val values: ReadOnlyCollection<Nothing> = Array.EMPTY

@@ -16,8 +16,7 @@ import io.mgfirefox.utility.validation.validateIndex
 
 class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray) :
     UtfCharacterArray, IndexAccessor<Utf32Character> {
-    override val count: Integer32
-        get() = Integer32.of(utf32CharacterArray.size)
+    override val count: Integer32 = Integer32.of(utf32CharacterArray.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Utf32Character>) : this(
         KUtf32CharacterArray(count.unwrapInteger32()) { index ->

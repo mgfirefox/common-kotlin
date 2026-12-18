@@ -38,8 +38,7 @@ import io.mgfirefox.data.array.`object`.Array as ObjectArray
 
 class FixedArray<ElementT> private constructor(private val data: ObjectArray<ElementT>) :
     Array<ElementT> {
-    override val count: Integer32
-        get() = data.count
+    override val count: Integer32 = data.count
 
     constructor(count: Integer32, initializer: ArrayInitializer<ElementT>) : this(
         ObjectArray(count, initializer))
@@ -359,8 +358,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     private inner class Wrapper : KCArray<ElementT>, KCRandomAccess {
-        override val size: KInteger32
-            get() = count.unwrapInteger32()
+        override val size: KInteger32 = count.unwrapInteger32()
 
         override fun equals(other: Any?): KBoolean {
             if (this === other) {

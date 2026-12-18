@@ -18,8 +18,7 @@ import io.mgfirefox.utility.validation.validateIndex
 
 class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatable,
     IndexAccessor<Boolean>, Utf16StringConvertible {
-    override val count: Integer32
-        get() = Integer32.of(booleanArray.size)
+    override val count: Integer32 = Integer32.of(booleanArray.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Boolean>) : this(
         KBooleanArray(count.unwrapInteger32()) { index ->

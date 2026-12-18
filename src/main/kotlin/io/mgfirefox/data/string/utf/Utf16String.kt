@@ -11,8 +11,7 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 
 class Utf16String private constructor(private val utf16String: KUtf16String) :
     UtfString<Utf16Character, Utf16CharacterArray>, Comparable<Utf16String> {
-    override val count: Integer32
-        get() = Integer32.of(utf16String.length)
+    override val count: Integer32 = Integer32.of(utf16String.length)
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {

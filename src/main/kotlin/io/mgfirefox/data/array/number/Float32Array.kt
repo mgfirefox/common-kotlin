@@ -15,8 +15,7 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
 class Float32Array(private val float32Array: KFloat32Array) : NumberArray, IndexAccessor<Float32> {
-    override val count: Integer32
-        get() = Integer32.of(float32Array.size)
+    override val count: Integer32 = Integer32.of(float32Array.size)
 
     constructor(count: Integer32, initializer: ArrayInitializer<Float32>) : this(
         KFloat32Array(count.unwrapInteger32()) { index ->

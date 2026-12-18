@@ -13,8 +13,7 @@ import io.mgfirefox.iterator.collection.set.ReadOnlySetIterator
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptySet : ReadOnlySet<Nothing> {
-    override val count: Integer32
-        get() = Integer32.of(0)
+    override val count: Integer32 = Integer32.of(0)
 
     override fun isEqualTo(other: Any?): io.mgfirefox.data.bool.Boolean {
         if (this === other) {
