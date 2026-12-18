@@ -5,6 +5,7 @@ package io.mgfirefox.utility.validation
 import io.mgfirefox.collection.set.ReadOnlySet
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.exception.arithmetic.DivisionByZeroException
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
@@ -49,5 +50,14 @@ fun Integer32.validateNonNegative(argumentName: Utf16String) {
 fun <KeyT> KeyT.validateKey(keys: ReadOnlySet<KeyT>) {
     if (this !in keys) {
         throw KeyNotValidException(this, keys)
+    }
+}
+
+fun <DivisorT> DivisorT.validateDivisor(p0Divisor: DivisorT, m0Divisor: DivisorT) {
+    if (this == p0Divisor) {
+        throw DivisionByZeroException(p0Divisor)
+    }
+    if (this == m0Divisor) {
+        throw DivisionByZeroException(m0Divisor)
     }
 }

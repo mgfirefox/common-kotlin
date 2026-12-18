@@ -7,9 +7,10 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
+import io.mgfirefox.`object`.invertible.Invertible
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
-    Utf16StringConvertible {
+    Invertible<Boolean>, Utf16StringConvertible {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return TRUE
@@ -44,7 +45,7 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
         return Integer32.of(boolean.compareTo(other.boolean))
     }
 
-    operator fun not(): Boolean {
+    override fun invert(): Boolean {
         return of(boolean.not())
     }
 

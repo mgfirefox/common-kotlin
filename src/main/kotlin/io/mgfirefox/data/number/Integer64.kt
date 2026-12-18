@@ -4,10 +4,19 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.arithmetic.Addend
+import io.mgfirefox.`object`.arithmetic.Dividend
+import io.mgfirefox.`object`.arithmetic.Minuend
+import io.mgfirefox.`object`.arithmetic.Multiplicand
+import io.mgfirefox.`object`.bit.BitShiftable
+import io.mgfirefox.`object`.bit.BitwiseOperand
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.utility.validation.validateDivisor
 
 class Integer64 private constructor(private val integer64: KInteger64) : Number,
-    Comparable<Integer64> {
+    Comparable<Integer64>, Addend<Integer64, Integer64>, Minuend<Integer64, Integer64>,
+    Multiplicand<Integer64, Integer64>, Dividend<Integer64, Integer64, Integer64>,
+    BitShiftable<Integer64>, BitwiseOperand<Integer64, Integer64> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
@@ -42,63 +51,71 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return Integer32.of(integer64.compareTo(other.integer64))
     }
 
-    operator fun unaryPlus(): Integer64 {
-        return this
-    }
-
-    operator fun unaryMinus(): Integer64 {
-        return of(integer64.unaryMinus())
-    }
-
-    operator fun plus(other: Integer64): Integer64 {
+    override fun plus(other: Integer64): Integer64 {
         return of(integer64.plus(other.integer64))
     }
 
-    operator fun inc(): Integer64 {
-        return of(integer64.inc())
+    override fun plus1(): Integer64 {
+        return this + P1
     }
 
-    operator fun dec(): Integer64 {
-        return of(integer64.dec())
+    override fun minus(subtrahend: Integer64): Integer64 {
+        return of(integer64.minus(subtrahend.integer64))
     }
 
-    operator fun minus(other: Integer64): Integer64 {
-        return of(integer64.minus(other.integer64))
+    override fun minus1(): Integer64 {
+        return this - P1
     }
 
-    operator fun times(other: Integer64): Integer64 {
-        return of(integer64.times(other.integer64))
+    override fun times(multiplier: Integer64): Integer64 {
+        return of(integer64.times(multiplier.integer64))
     }
 
-    operator fun div(other: Integer64): Integer64 {
-        return of(integer64.div(other.integer64))
+    override fun timesP1(): Integer64 {
+        return this
     }
 
-    operator fun rem(other: Integer64): Integer64 {
-        return of(integer64.rem(other.integer64))
+    override fun timesM1(): Integer64 {
+        return this * M1
     }
 
-    infix fun shr(bitCount: Integer32): Integer64 {
-        return of(integer64 shr bitCount.unwrapInteger32())
+    override fun over(divisor: Integer64): Integer64 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(integer64.div(divisor.integer64))
     }
 
-    infix fun ushr(bitCount: Integer32): Integer64 {
-        return of(integer64 ushr bitCount.unwrapInteger32())
+    override fun getDivisionRemainder(divisor: Integer64): Integer64 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(integer64.rem(divisor.integer64))
     }
 
-    fun inv(): Integer64 {
+    override fun leftShift(count: Integer32): Integer64 {
+        return of(integer64 shl count.unwrapInteger32())
+    }
+
+    override fun rightShift(count: Integer32): Integer64 {
+        return of(integer64 shr count.unwrapInteger32())
+    }
+
+    override fun rightUnsignedShift(count: Integer32): Integer64 {
+        return of(integer64 ushr count.unwrapInteger32())
+    }
+
+    override fun not(): Integer64 {
         return of(integer64.inv())
     }
 
-    infix fun and(other: Integer64): Integer64 {
+    override fun and(other: Integer64): Integer64 {
         return of(integer64 and other.integer64)
     }
 
-    infix fun or(other: Integer64): Integer64 {
+    override fun or(other: Integer64): Integer64 {
         return of(integer64 or other.integer64)
     }
 
-    infix fun xor(other: Integer64): Integer64 {
+    override fun xor(other: Integer64): Integer64 {
         return of(integer64 xor other.integer64)
     }
 
@@ -155,6 +172,17 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     companion object {
+        @JvmField
+        val M1: Integer64 = of(-1L)
+
+        @JvmField
+        val M0: Integer64 = of(-0L)
+        @JvmField
+        val P0: Integer64 = of(0L)
+
+        @JvmField
+        val P1: Integer64 = of(1L)
+
         @JvmField
         val MIN_VALUE: Integer64 = of(KInteger64.MIN_VALUE)
         @JvmField

@@ -4,10 +4,19 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.arithmetic.Addend
+import io.mgfirefox.`object`.arithmetic.Dividend
+import io.mgfirefox.`object`.arithmetic.Minuend
+import io.mgfirefox.`object`.arithmetic.Multiplicand
+import io.mgfirefox.`object`.bit.BitShiftable
+import io.mgfirefox.`object`.bit.BitwiseOperand
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.utility.validation.validateDivisor
 
 class Integer32 private constructor(private val integer32: KInteger32) : Number,
-    Comparable<Integer32> {
+    Comparable<Integer32>, Addend<Integer32, Integer32>, Minuend<Integer32, Integer32>,
+    Multiplicand<Integer32, Integer32>, Dividend<Integer32, Integer32, Integer32>,
+    BitShiftable<Integer32>, BitwiseOperand<Integer32, Integer32> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
@@ -42,67 +51,71 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32.compareTo(other.integer32))
     }
 
-    operator fun unaryPlus(): Integer32 {
-        return this
-    }
-
-    operator fun unaryMinus(): Integer32 {
-        return of(integer32.unaryMinus())
-    }
-
-    operator fun plus(other: Integer32): Integer32 {
+    override fun plus(other: Integer32): Integer32 {
         return of(integer32.plus(other.integer32))
     }
 
-    operator fun inc(): Integer32 {
-        return of(integer32.inc())
+    override fun plus1(): Integer32 {
+        return this + P1
     }
 
-    operator fun dec(): Integer32 {
-        return of(integer32.dec())
+    override fun minus(subtrahend: Integer32): Integer32 {
+        return of(integer32.minus(subtrahend.integer32))
     }
 
-    operator fun minus(other: Integer32): Integer32 {
-        return of(integer32.minus(other.integer32))
+    override fun minus1(): Integer32 {
+        return this - P1
     }
 
-    operator fun times(other: Integer32): Integer32 {
-        return of(integer32.times(other.integer32))
+    override fun times(multiplier: Integer32): Integer32 {
+        return of(integer32.times(multiplier.integer32))
     }
 
-    operator fun div(other: Integer32): Integer32 {
-        return of(integer32.div(other.integer32))
+    override fun timesP1(): Integer32 {
+        return this
     }
 
-    operator fun rem(other: Integer32): Integer32 {
-        return of(integer32.rem(other.integer32))
+    override fun timesM1(): Integer32 {
+        return this * M1
     }
 
-    infix fun shl(bitCount: Integer32): Integer32 {
-        return of(integer32 shl bitCount.unwrapInteger32())
+    override fun over(divisor: Integer32): Integer32 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(integer32.div(divisor.integer32))
     }
 
-    infix fun shr(bitCount: Integer32): Integer32 {
-        return of(integer32 shr bitCount.unwrapInteger32())
+    override fun getDivisionRemainder(divisor: Integer32): Integer32 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(integer32.rem(divisor.integer32))
     }
 
-    infix fun ushr(bitCount: Integer32): Integer32 {
-        return of(integer32 ushr bitCount.unwrapInteger32())
+    override fun leftShift(count: Integer32): Integer32 {
+        return of(integer32 shl count.unwrapInteger32())
     }
 
-    fun inv(): Integer32 {
+    override fun rightShift(count: Integer32): Integer32 {
+        return of(integer32 shr count.unwrapInteger32())
+    }
+
+    override fun rightUnsignedShift(count: Integer32): Integer32 {
+        return of(integer32 ushr count.unwrapInteger32())
+    }
+
+    override fun not(): Integer32 {
         return of(integer32.inv())
     }
 
-    infix fun and(other: Integer32): Integer32 {
+    override fun and(other: Integer32): Integer32 {
         return of(integer32 and other.integer32)
     }
 
-    infix fun or(other: Integer32): Integer32 {
+    override fun or(other: Integer32): Integer32 {
         return of(integer32 or other.integer32)
     }
 
-    infix fun xor(other: Integer32): Integer32 {
+    override fun xor(other: Integer32): Integer32 {
         return of(integer32 xor other.integer32)
     }
 
@@ -159,6 +172,17 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     companion object {
+        @JvmField
+        val M1: Integer32 = of(-1)
+
+        @JvmField
+        val M0: Integer32 = of(-0)
+        @JvmField
+        val P0: Integer32 = of(0)
+
+        @JvmField
+        val P1: Integer32 = of(1)
+
         @JvmField
         val MIN_VALUE: Integer32 = of(KInteger32.MIN_VALUE)
         @JvmField

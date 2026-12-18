@@ -4,9 +4,16 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.arithmetic.Addend
+import io.mgfirefox.`object`.arithmetic.Dividend
+import io.mgfirefox.`object`.arithmetic.Minuend
+import io.mgfirefox.`object`.arithmetic.Multiplicand
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.utility.validation.validateDivisor
 
-class Float64 private constructor(private val float64: KFloat64) : Number, Comparable<Float64> {
+class Float64 private constructor(private val float64: KFloat64) : Number, Comparable<Float64>,
+    Addend<Float64, Float64>, Minuend<Float64, Float64>, Multiplicand<Float64, Float64>,
+    Dividend<Float64, Float64, Float64> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
@@ -41,40 +48,44 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
         return Integer32.of(float64.compareTo(other.float64))
     }
 
-    operator fun unaryPlus(): Float64 {
-        return this
-    }
-
-    operator fun unaryMinus(): Float64 {
-        return of(float64.unaryMinus())
-    }
-
-    operator fun plus(other: Float64): Float64 {
+    override fun plus(other: Float64): Float64 {
         return of(float64.plus(other.float64))
     }
 
-    operator fun inc(): Float64 {
-        return of(float64.inc())
+    override fun plus1(): Float64 {
+        return this + P1
     }
 
-    operator fun dec(): Float64 {
-        return of(float64.dec())
+    override fun minus(subtrahend: Float64): Float64 {
+        return of(float64.minus(subtrahend.float64))
     }
 
-    operator fun minus(other: Float64): Float64 {
-        return of(float64.minus(other.float64))
+    override fun minus1(): Float64 {
+        return this - P1
     }
 
-    operator fun times(other: Float64): Float64 {
-        return of(float64.times(other.float64))
+    override fun times(multiplier: Float64): Float64 {
+        return of(float64.times(multiplier.float64))
     }
 
-    operator fun div(other: Float64): Float64 {
-        return of(float64.div(other.float64))
+    override fun timesP1(): Float64 {
+        return this
     }
 
-    operator fun rem(other: Float64): Float64 {
-        return of(float64.rem(other.float64))
+    override fun timesM1(): Float64 {
+        return this * M1
+    }
+
+    override fun over(divisor: Float64): Float64 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(float64.div(divisor.float64))
+    }
+
+    override fun getDivisionRemainder(divisor: Float64): Float64 {
+        divisor.validateDivisor(P0, M0)
+
+        return of(float64.rem(divisor.float64))
     }
 
     override fun unwrapNumber(): KNumber {
@@ -134,6 +145,17 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     companion object {
+        @JvmField
+        val M1: Float64 = of(-1.0)
+
+        @JvmField
+        val M0: Float64 = of(-0.0)
+        @JvmField
+        val P0: Float64 = of(0.0)
+
+        @JvmField
+        val P1: Float64 = of(1.0)
+
         @JvmField
         val MIN_VALUE: Float64 = of(KFloat64.MIN_VALUE)
         @JvmField
