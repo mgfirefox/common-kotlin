@@ -70,11 +70,9 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
 
         @JvmStatic
         fun of(boolean: KBoolean): Boolean {
-            if (boolean) {
-                return TRUE
-            }
+            val boolean = if (boolean) TRUE else FALSE
 
-            return FALSE
+            return boolean
         }
     }
 }
