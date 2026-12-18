@@ -6,8 +6,8 @@ import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.ReadOnlyCollection
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.array.KCFixedArray
+import io.mgfirefox.collection.set.KCReadOnlySet
 import io.mgfirefox.collection.set.KCSet
-import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.collection.set.ReadOnlySet
 import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.array.`object`.KArray
@@ -31,11 +31,12 @@ import io.mgfirefox.iterator.KCWriteOnlyIterator
 import io.mgfirefox.iterator.collection.KCCollectionIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.KCWriteOnlyCollectionIterator
+import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.map.MapIterator
+import io.mgfirefox.iterator.collection.set.ReadOnlySetIterator
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
@@ -52,10 +53,8 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     override val count: Integer32
         get() = Integer32.of(linkedHashMap.size)
 
-    override val keys: ReadOnlySet<KeyT>
-        get() = LinkedHashSet(linkedHashMap.keys)
-    override val values: ReadOnlyCollection<ValueT>
-        get() = DefaultElementStream(linkedHashMap.values).toFixedArray()
+    override val keys: ReadOnlySet<KeyT> = KeySet()
+    override val values: ReadOnlyCollection<ValueT> = ValueCollection()
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -344,6 +343,204 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
                     action.accept(element)
                 }
+            }
+        }
+    }
+
+    private inner class KeySet : ReadOnlySet<KeyT> {
+        override val count: Integer32
+            get() = Integer32.of(linkedHashMap.keys.size)
+
+        override fun isEqualTo(other: Any?): Boolean {
+            if (this === other) {
+                return Boolean.TRUE
+            }
+
+            if (other !is ReadOnlySet<*>) {
+                return Boolean.FALSE
+            }
+
+            if (linkedHashMap.keys != other.unwrapReadOnlySet()) {
+                return Boolean.FALSE
+            }
+
+            return Boolean.TRUE
+        }
+
+        override fun equals(other: Any?): KBoolean {
+            return isEqualTo(other).unwrapBoolean()
+        }
+
+        override fun getHashCode(): Integer32 {
+            val builder = HashCodeBuilder()
+
+            buildHashCode(builder)
+
+            val hashCode = builder.build()
+
+            return hashCode
+        }
+
+        private fun buildHashCode(builder: HashCodeBuilder) {
+            val iterator: ReadOnlySetIterator<KeyT> = getIterator()
+            while (iterator.hasNext().unwrapBoolean()) {
+                val element: KeyT = iterator.getNext()
+
+                builder.add(element)
+            }
+        }
+
+        override fun hashCode(): KInteger32 {
+            return getHashCode().unwrapInteger32()
+        }
+
+        override fun isContaining(element: KeyT): Boolean {
+            return Boolean.of(element in linkedHashMap.keys)
+        }
+
+        override fun getIterator(): ReadOnlySetIterator<KeyT> {
+            val iterator = Iterator(linkedHashMap.keys.iterator())
+
+            return iterator
+        }
+
+        override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<KeyT> {
+            return unwrapReadOnlySet()
+        }
+
+        override fun unwrapReadOnlySet(): KCReadOnlySet<KeyT> {
+            return linkedHashMap.keys
+        }
+
+        override fun toUtf16String(): Utf16String {
+            val utf16String = Utf16String.of(linkedHashMap.keys.toString())
+
+            return utf16String
+        }
+
+        override fun toString(): KUtf16String {
+            return toUtf16String().unwrapUtf16String()
+        }
+
+        private inner class Iterator(private val iterator: KCCollectionIterator<KeyT>) :
+            ReadOnlySetIterator<KeyT> {
+            override fun hasNext(): Boolean {
+                return Boolean.of(iterator.hasNext())
+            }
+
+            override fun getNext(): KeyT {
+                if (!hasNext().unwrapBoolean()) {
+                    throw EmptyElementIteratorException()
+                }
+
+                val nextElement = iterator.next()
+
+                return nextElement
+            }
+
+            override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<KeyT> {
+                return unwrapReadOnlyCollectionIterator()
+            }
+
+            override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<KeyT> {
+                return iterator
+            }
+        }
+    }
+
+    private inner class ValueCollection : ReadOnlyCollection<ValueT> {
+        override val count: Integer32
+            get() = Integer32.of(linkedHashMap.values.size)
+
+        override fun isEqualTo(other: Any?): Boolean {
+            if (this === other) {
+                return Boolean.TRUE
+            }
+
+            if (other !is ReadOnlyCollection<*>) {
+                return Boolean.FALSE
+            }
+
+            if (linkedHashMap.values != other.unwrapReadOnlyCollection()) {
+                return Boolean.FALSE
+            }
+
+            return Boolean.TRUE
+        }
+
+        override fun equals(other: Any?): KBoolean {
+            return isEqualTo(other).unwrapBoolean()
+        }
+
+        override fun getHashCode(): Integer32 {
+            val builder = HashCodeBuilder()
+
+            buildHashCode(builder)
+
+            val hashCode = builder.build()
+
+            return hashCode
+        }
+
+        private fun buildHashCode(builder: HashCodeBuilder) {
+            val iterator: ReadOnlyCollectionIterator<ValueT> = getIterator()
+            while (iterator.hasNext().unwrapBoolean()) {
+                val element: ValueT = iterator.getNext()
+
+                builder.add(element)
+            }
+        }
+
+        override fun hashCode(): KInteger32 {
+            return getHashCode().unwrapInteger32()
+        }
+
+        override fun isContaining(element: ValueT): Boolean {
+            return Boolean.of(element in linkedHashMap.values)
+        }
+
+        override fun getIterator(): ReadOnlyCollectionIterator<ValueT> {
+            val iterator = Iterator(linkedHashMap.values.iterator())
+
+            return iterator
+        }
+
+        override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ValueT> {
+            return linkedHashMap.values
+        }
+
+        override fun toUtf16String(): Utf16String {
+            val utf16String = Utf16String.of(linkedHashMap.values.toString())
+
+            return utf16String
+        }
+
+        override fun toString(): KUtf16String {
+            return toUtf16String().unwrapUtf16String()
+        }
+
+        private inner class Iterator(private val iterator: KCCollectionIterator<ValueT>) :
+            ReadOnlyCollectionIterator<ValueT> {
+            override fun hasNext(): Boolean {
+                return Boolean.of(iterator.hasNext())
+            }
+
+            override fun getNext(): ValueT {
+                if (!hasNext().unwrapBoolean()) {
+                    throw EmptyElementIteratorException()
+                }
+
+                val nextElement = iterator.next()
+
+                return nextElement
+            }
+
+            override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ValueT> {
+                return unwrapReadOnlyCollectionIterator()
+            }
+
+            override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ValueT> {
+                return iterator
             }
         }
     }
