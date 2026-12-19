@@ -10,6 +10,7 @@ import io.mgfirefox.exception.iterator.EmptyElementIteratorException
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.set.ReadOnlySetIterator
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptySet : ReadOnlySet<Nothing> {
@@ -51,6 +52,10 @@ internal object EmptySet : ReadOnlySet<Nothing> {
 
     override fun getIterator(): ReadOnlySetIterator<Nothing> {
         return Iterator
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Nothing> {
+        return unwrapReadOnlyCollection()
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Nothing> {

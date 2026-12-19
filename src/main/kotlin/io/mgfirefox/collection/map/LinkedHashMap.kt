@@ -34,6 +34,7 @@ import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.map.MapIterator
 import io.mgfirefox.iterator.collection.set.ReadOnlySetIterator
 import io.mgfirefox.`object`.iterable.KCIterable
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.JUSElementStream
@@ -175,6 +176,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
     override fun clear() {
         linkedHashMap.clear()
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Pair<KeyT, ValueT>> {
+        return unwrapIterable()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<Pair<KeyT, ValueT>> {
@@ -398,6 +403,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             return iterator
         }
 
+        override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<KeyT> {
+            return unwrapReadOnlyCollection()
+        }
+
         override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<KeyT> {
             return unwrapReadOnlySet()
         }
@@ -497,6 +506,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             val iterator = Iterator(linkedHashMap.values.iterator())
 
             return iterator
+        }
+
+        override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ValueT> {
+            return unwrapReadOnlyCollection()
         }
 
         override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ValueT> {

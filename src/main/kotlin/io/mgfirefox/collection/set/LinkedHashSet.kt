@@ -19,6 +19,7 @@ import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.KCWriteOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.set.SetIterator
 import io.mgfirefox.`object`.iterable.KCIterable
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -112,6 +113,10 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
     override fun clear() {
         linkedHashSet.clear()
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ElementT> {
+        return unwrapIterable()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {

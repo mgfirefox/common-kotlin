@@ -5,6 +5,7 @@ import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 
 class Integer8 private constructor(private val integer8: KInteger8) : Number, Comparable<Integer8> {
     override fun isEqualTo(other: Any?): Boolean {
@@ -39,6 +40,10 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
 
     override fun compareWith(other: Integer8): Integer32 {
         return Integer32.of(integer8.compareTo(other.integer8))
+    }
+
+    override fun unwrapComparable(): KComparable<Integer8> {
+        return this
     }
 
     override fun unwrapNumber(): KNumber {

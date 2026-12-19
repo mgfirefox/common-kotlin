@@ -17,6 +17,7 @@ import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.map.ReadOnlyMapIterator
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
@@ -73,6 +74,10 @@ internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
 
     override fun getIterator(): ReadOnlyMapIterator<Any?, Nothing> {
         return Iterator
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Pair<Any?, Nothing>> {
+        return unwrapReadOnlyCollection()
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Pair<Any?, Nothing>> {

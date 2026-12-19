@@ -14,6 +14,7 @@ import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.array.KCReadOnlyArrayIterator
 import io.mgfirefox.iterator.collection.array.ReadOnlyArrayIterator
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyArray : ReadOnlyArray<Nothing> {
@@ -67,6 +68,10 @@ internal object EmptyArray : ReadOnlyArray<Nothing> {
 
     override fun getLastIndexOf(element: Nothing): Optional<Integer32> {
         return Optional.EMPTY
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Nothing> {
+        return unwrapReadOnlyCollection()
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Nothing> {

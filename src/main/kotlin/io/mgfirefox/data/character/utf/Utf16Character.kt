@@ -9,6 +9,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.arithmetic.Addend
 import io.mgfirefox.`object`.arithmetic.Minuend
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character>, Addend<Utf16Character, Utf16Character>,
@@ -63,6 +64,10 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
 
     override fun minus1(): Utf16Character {
         return this - P1
+    }
+
+    override fun unwrapComparable(): KComparable<Utf16Character> {
+        return this
     }
 
     fun unwrapUtf16Character(): KUtf16Character {

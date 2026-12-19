@@ -15,6 +15,7 @@ import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.list.KCReadOnlyListIterator
 import io.mgfirefox.iterator.collection.list.ReadOnlyListIterator
 import io.mgfirefox.marker.collection.RandomAccess
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
@@ -68,6 +69,10 @@ internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
 
     override fun getLastIndexOf(element: Nothing): Optional<Integer32> {
         return Optional.EMPTY
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Nothing> {
+        return unwrapReadOnlyCollection()
     }
 
     override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Nothing> {

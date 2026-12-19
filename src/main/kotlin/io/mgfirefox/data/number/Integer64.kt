@@ -11,6 +11,7 @@ import io.mgfirefox.`object`.arithmetic.Multiplicand
 import io.mgfirefox.`object`.bit.BitShiftable
 import io.mgfirefox.`object`.bit.BitwiseOperand
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.utility.validation.validateDivisor
 
 class Integer64 private constructor(private val integer64: KInteger64) : Number,
@@ -117,6 +118,10 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
 
     override fun xor(other: Integer64): Integer64 {
         return of(integer64 xor other.integer64)
+    }
+
+    override fun unwrapComparable(): KComparable<Integer64> {
+        return this
     }
 
     override fun unwrapNumber(): KNumber {

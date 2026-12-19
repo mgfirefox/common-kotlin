@@ -24,6 +24,7 @@ import io.mgfirefox.iterator.collection.array.KCArrayIterator
 import io.mgfirefox.iterator.collection.array.KCReadOnlyArrayIterator
 import io.mgfirefox.iterator.collection.array.KCWriteOnlyArrayIterator
 import io.mgfirefox.marker.collection.KCRandomAccess
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -149,6 +150,10 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         return Optional.of(index)
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ElementT> {
+        return unwrapReadOnlyCollection()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {

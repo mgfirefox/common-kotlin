@@ -5,6 +5,7 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
 import io.mgfirefox.`object`.invertible.Invertible
@@ -47,6 +48,10 @@ class Boolean private constructor(private val boolean: KBoolean) : Equatable, Co
 
     override fun invert(): Boolean {
         return of(boolean.not())
+    }
+
+    override fun unwrapComparable(): KComparable<Boolean> {
+        return this
     }
 
     fun unwrapBoolean(): KBoolean {

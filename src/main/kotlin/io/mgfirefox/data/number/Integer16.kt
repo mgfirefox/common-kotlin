@@ -5,6 +5,7 @@ import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 
 class Integer16 private constructor(private val integer16: KInteger16) : Number,
     Comparable<Integer16> {
@@ -40,6 +41,10 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
 
     override fun compareWith(other: Integer16): Integer32 {
         return Integer32.of(integer16.compareTo(other.integer16))
+    }
+
+    override fun unwrapComparable(): KComparable<Integer16> {
+        return this
     }
 
     override fun unwrapNumber(): KNumber {

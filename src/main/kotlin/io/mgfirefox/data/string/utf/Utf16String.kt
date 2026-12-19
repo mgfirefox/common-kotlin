@@ -7,6 +7,7 @@ import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 class Utf16String private constructor(private val utf16String: KUtf16String) :
@@ -57,6 +58,10 @@ class Utf16String private constructor(private val utf16String: KUtf16String) :
 
     override fun get(index: Integer32): Utf16Character {
         return Utf16Character.of(utf16String[index.unwrapInteger32()])
+    }
+
+    override fun unwrapComparable(): KComparable<Utf16String> {
+        return this
     }
 
     fun unwrapUtf16String(): KUtf16String {

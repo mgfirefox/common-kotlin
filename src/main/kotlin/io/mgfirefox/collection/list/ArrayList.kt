@@ -25,6 +25,7 @@ import io.mgfirefox.iterator.collection.list.ListIterator
 import io.mgfirefox.iterator.collection.list.ReadOnlyListIterator
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.iterable.KCIterable
+import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
@@ -201,6 +202,10 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
     override fun clear() {
         arrayList.clear()
+    }
+
+    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ElementT> {
+        return unwrapIterable()
     }
 
     override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
