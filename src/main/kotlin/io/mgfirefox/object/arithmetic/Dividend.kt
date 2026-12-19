@@ -36,7 +36,7 @@ fun <DividendT, DivisorT, QuotientT, RemainderT> DividendT.divideWithRemainderBy
           QuotientT : Dividend<DivisorT, QuotientT, RemainderT>,
           RemainderT : Dividend<DivisorT, QuotientT, RemainderT> { // @formatter:on
     val quotient: QuotientT = this / divisor
-    val remainder: RemainderT = this.getDivisionRemainder(divisor)
+    val remainder: RemainderT = this % divisor
 
     return quotient with remainder
 }

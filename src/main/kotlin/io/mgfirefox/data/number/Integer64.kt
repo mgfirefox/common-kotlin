@@ -53,7 +53,7 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     override fun add(other: Integer64): Integer64 {
-        return of(integer64.plus(other.integer64))
+        return of(integer64 + other.integer64)
     }
 
     override fun addP1(): Integer64 {
@@ -61,7 +61,7 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     override fun subtract(subtrahend: Integer64): Integer64 {
-        return of(integer64.minus(subtrahend.integer64))
+        return of(integer64 - subtrahend.integer64)
     }
 
     override fun subtractP1(): Integer64 {
@@ -69,7 +69,7 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     override fun multiplyBy(multiplier: Integer64): Integer64 {
-        return of(integer64.times(multiplier.integer64))
+        return of(integer64 * multiplier.integer64)
     }
 
     override fun multiplyByP1(): Integer64 {
@@ -83,13 +83,13 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     override fun divideBy(divisor: Integer64): Integer64 {
         validateDivisor(divisor, U0)
 
-        return of(integer64.div(divisor.integer64))
+        return of(integer64 / divisor.integer64)
     }
 
     override fun getDivisionRemainder(divisor: Integer64): Integer64 {
         validateDivisor(divisor, U0)
 
-        return of(integer64.rem(divisor.integer64))
+        return of(integer64 % divisor.integer64)
     }
 
     override fun shiftLeftward(count: Integer32): Integer64 {

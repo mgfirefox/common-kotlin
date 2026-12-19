@@ -50,7 +50,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun add(other: Float64): Float64 {
-        return of(float64.plus(other.float64))
+        return of(float64 + other.float64)
     }
 
     override fun addP1(): Float64 {
@@ -58,7 +58,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun subtract(subtrahend: Float64): Float64 {
-        return of(float64.minus(subtrahend.float64))
+        return of(float64 - subtrahend.float64)
     }
 
     override fun subtractP1(): Float64 {
@@ -66,7 +66,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun multiplyBy(multiplier: Float64): Float64 {
-        return of(float64.times(multiplier.float64))
+        return of(float64 * multiplier.float64)
     }
 
     override fun multiplyByP1(): Float64 {
@@ -80,13 +80,13 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     override fun divideBy(divisor: Float64): Float64 {
         validateDivisor(divisor, U0)
 
-        return of(float64.div(divisor.float64))
+        return of(float64 / divisor.float64)
     }
 
     override fun getDivisionRemainder(divisor: Float64): Float64 {
         validateDivisor(divisor, U0)
 
-        return of(float64.rem(divisor.float64))
+        return of(float64 % divisor.float64)
     }
 
     override fun unwrapComparable(): KComparable<Float64> {

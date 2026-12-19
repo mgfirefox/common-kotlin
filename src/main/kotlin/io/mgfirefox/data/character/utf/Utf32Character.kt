@@ -49,7 +49,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     override fun add(other: Utf32Character): Utf32Character {
-        return of(utf32Character.plus(other.utf32Character))
+        return of(utf32Character + other.utf32Character)
     }
 
     override fun addP1(): Utf32Character {
@@ -57,7 +57,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     override fun subtract(subtrahend: Utf32Character): Utf32Character {
-        return of(utf32Character.minus(subtrahend.utf32Character))
+        return of(utf32Character - subtrahend.utf32Character)
     }
 
     override fun subtractP1(): Utf32Character {

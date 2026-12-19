@@ -53,7 +53,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun add(other: Integer32): Integer32 {
-        return of(integer32.plus(other.integer32))
+        return of(integer32 + other.integer32)
     }
 
     override fun addP1(): Integer32 {
@@ -61,7 +61,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun subtract(subtrahend: Integer32): Integer32 {
-        return of(integer32.minus(subtrahend.integer32))
+        return of(integer32 - subtrahend.integer32)
     }
 
     override fun subtractP1(): Integer32 {
@@ -69,7 +69,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun multiplyBy(multiplier: Integer32): Integer32 {
-        return of(integer32.times(multiplier.integer32))
+        return of(integer32 * multiplier.integer32)
     }
 
     override fun multiplyByP1(): Integer32 {
@@ -83,13 +83,13 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     override fun divideBy(divisor: Integer32): Integer32 {
         validateDivisor(divisor, U0)
 
-        return of(integer32.div(divisor.integer32))
+        return of(integer32 / divisor.integer32)
     }
 
     override fun getDivisionRemainder(divisor: Integer32): Integer32 {
         validateDivisor(divisor, U0)
 
-        return of(integer32.rem(divisor.integer32))
+        return of(integer32 % divisor.integer32)
     }
 
     override fun shiftLeftward(count: Integer32): Integer32 {

@@ -49,7 +49,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun add(other: Utf16Character): Utf16Character {
-        val utf16Character = of(utf16Character.plus(other.toInteger32().unwrapInteger32()))
+        val utf16Character = of(utf16Character + other.toInteger32().unwrapInteger32())
 
         return utf16Character
     }
@@ -59,7 +59,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun subtract(subtrahend: Utf16Character): Utf16Character {
-        return of(utf16Character.minus(subtrahend.utf16Character))
+        return of(utf16Character - subtrahend.utf16Character)
     }
 
     override fun subtractP1(): Utf16Character {
