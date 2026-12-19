@@ -69,7 +69,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun take(count: Integer32): ElementStream<ElementT> {
-        validateNonNegative(Utf16String.of("count"), count)
+        count.validateNonNegative(Utf16String.of("count"))
 
         return create(elementStream.take(count.unwrapInteger32()))
     }
@@ -85,7 +85,7 @@ abstract class AbstractElementStream<ElementT> protected constructor(
     }
 
     override fun drop(count: Integer32): ElementStream<ElementT> {
-        validateNonNegative(Utf16String.of("count"), count)
+        count.validateNonNegative(Utf16String.of("count"))
 
         return create(elementStream.drop(count.unwrapInteger32()))
     }
