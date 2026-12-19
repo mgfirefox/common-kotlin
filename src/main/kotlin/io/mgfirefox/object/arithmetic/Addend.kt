@@ -3,10 +3,14 @@ package io.mgfirefox.`object`.arithmetic
 interface Addend<in OtherT, out SumT>
 // @formatter:off
     where SumT : Addend<OtherT, SumT> { // @formatter:on
-    operator fun plus(other: OtherT): SumT
-    fun plus1(): SumT
+    fun add(other: OtherT): SumT
+    fun addP1(): SumT
+
+    operator fun plus(other: OtherT): SumT {
+        return add(other)
+    }
 
     operator fun inc(): SumT {
-        return plus1()
+        return addP1()
     }
 }

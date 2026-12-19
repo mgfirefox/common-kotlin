@@ -49,35 +49,35 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
         return Integer32.of(float64.compareTo(other.float64))
     }
 
-    override fun plus(other: Float64): Float64 {
+    override fun add(other: Float64): Float64 {
         return of(float64.plus(other.float64))
     }
 
-    override fun plus1(): Float64 {
+    override fun addP1(): Float64 {
         return this + P1
     }
 
-    override fun minus(subtrahend: Float64): Float64 {
+    override fun subtract(subtrahend: Float64): Float64 {
         return of(float64.minus(subtrahend.float64))
     }
 
-    override fun minus1(): Float64 {
+    override fun subtractP1(): Float64 {
         return this - P1
     }
 
-    override fun times(multiplier: Float64): Float64 {
+    override fun multiplyBy(multiplier: Float64): Float64 {
         return of(float64.times(multiplier.float64))
     }
 
-    override fun timesP1(): Float64 {
+    override fun multiplyByP1(): Float64 {
         return this
     }
 
-    override fun timesM1(): Float64 {
+    override fun multiplyByM1(): Float64 {
         return this * M1
     }
 
-    override fun over(divisor: Float64): Float64 {
+    override fun divideBy(divisor: Float64): Float64 {
         validateDivisor(divisor, U0)
 
         return of(float64.div(divisor.float64))

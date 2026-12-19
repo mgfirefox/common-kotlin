@@ -52,35 +52,35 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return Integer32.of(integer64.compareTo(other.integer64))
     }
 
-    override fun plus(other: Integer64): Integer64 {
+    override fun add(other: Integer64): Integer64 {
         return of(integer64.plus(other.integer64))
     }
 
-    override fun plus1(): Integer64 {
+    override fun addP1(): Integer64 {
         return this + P1
     }
 
-    override fun minus(subtrahend: Integer64): Integer64 {
+    override fun subtract(subtrahend: Integer64): Integer64 {
         return of(integer64.minus(subtrahend.integer64))
     }
 
-    override fun minus1(): Integer64 {
+    override fun subtractP1(): Integer64 {
         return this - P1
     }
 
-    override fun times(multiplier: Integer64): Integer64 {
+    override fun multiplyBy(multiplier: Integer64): Integer64 {
         return of(integer64.times(multiplier.integer64))
     }
 
-    override fun timesP1(): Integer64 {
+    override fun multiplyByP1(): Integer64 {
         return this
     }
 
-    override fun timesM1(): Integer64 {
+    override fun multiplyByM1(): Integer64 {
         return this * M1
     }
 
-    override fun over(divisor: Integer64): Integer64 {
+    override fun divideBy(divisor: Integer64): Integer64 {
         validateDivisor(divisor, U0)
 
         return of(integer64.div(divisor.integer64))
@@ -92,31 +92,31 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return of(integer64.rem(divisor.integer64))
     }
 
-    override fun leftShift(count: Integer32): Integer64 {
+    override fun shiftLeftward(count: Integer32): Integer64 {
         return of(integer64 shl count.unwrapInteger32())
     }
 
-    override fun rightShift(count: Integer32): Integer64 {
+    override fun shiftRightward(count: Integer32): Integer64 {
         return of(integer64 shr count.unwrapInteger32())
     }
 
-    override fun rightUnsignedShift(count: Integer32): Integer64 {
+    override fun shiftRightwardUnsigned(count: Integer32): Integer64 {
         return of(integer64 ushr count.unwrapInteger32())
     }
 
-    override fun not(): Integer64 {
+    override fun negate(): Integer64 {
         return of(integer64.inv())
     }
 
-    override fun and(other: Integer64): Integer64 {
+    override fun performAnd(other: Integer64): Integer64 {
         return of(integer64 and other.integer64)
     }
 
-    override fun or(other: Integer64): Integer64 {
+    override fun performOr(other: Integer64): Integer64 {
         return of(integer64 or other.integer64)
     }
 
-    override fun xor(other: Integer64): Integer64 {
+    override fun performExclusiveOr(other: Integer64): Integer64 {
         return of(integer64 xor other.integer64)
     }
 

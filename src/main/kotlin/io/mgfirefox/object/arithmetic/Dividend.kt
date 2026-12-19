@@ -8,12 +8,12 @@ interface Dividend<in DivisorT, out QuotientT, out RemainderT>
 // @formatter:off
     where QuotientT : Dividend<DivisorT, QuotientT, RemainderT>,
           RemainderT : Dividend<DivisorT, QuotientT, RemainderT> { // @formatter:on
-    fun over(divisor: DivisorT): QuotientT
+    fun divideBy(divisor: DivisorT): QuotientT
     fun getDivisionRemainder(divisor: DivisorT): RemainderT
 
     operator fun div(divisor: DivisorT): QuotientT {
         try {
-            return over(divisor)
+            return divideBy(divisor)
         } catch (e: DivisionByZeroException) {
             throw e.unwrapDivisionByZeroException()
         }

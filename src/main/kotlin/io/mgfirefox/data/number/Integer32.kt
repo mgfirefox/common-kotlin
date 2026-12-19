@@ -52,35 +52,35 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32.compareTo(other.integer32))
     }
 
-    override fun plus(other: Integer32): Integer32 {
+    override fun add(other: Integer32): Integer32 {
         return of(integer32.plus(other.integer32))
     }
 
-    override fun plus1(): Integer32 {
+    override fun addP1(): Integer32 {
         return this + P1
     }
 
-    override fun minus(subtrahend: Integer32): Integer32 {
+    override fun subtract(subtrahend: Integer32): Integer32 {
         return of(integer32.minus(subtrahend.integer32))
     }
 
-    override fun minus1(): Integer32 {
+    override fun subtractP1(): Integer32 {
         return this - P1
     }
 
-    override fun times(multiplier: Integer32): Integer32 {
+    override fun multiplyBy(multiplier: Integer32): Integer32 {
         return of(integer32.times(multiplier.integer32))
     }
 
-    override fun timesP1(): Integer32 {
+    override fun multiplyByP1(): Integer32 {
         return this
     }
 
-    override fun timesM1(): Integer32 {
+    override fun multiplyByM1(): Integer32 {
         return this * M1
     }
 
-    override fun over(divisor: Integer32): Integer32 {
+    override fun divideBy(divisor: Integer32): Integer32 {
         validateDivisor(divisor, U0)
 
         return of(integer32.div(divisor.integer32))
@@ -92,31 +92,31 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32.rem(divisor.integer32))
     }
 
-    override fun leftShift(count: Integer32): Integer32 {
+    override fun shiftLeftward(count: Integer32): Integer32 {
         return of(integer32 shl count.unwrapInteger32())
     }
 
-    override fun rightShift(count: Integer32): Integer32 {
+    override fun shiftRightward(count: Integer32): Integer32 {
         return of(integer32 shr count.unwrapInteger32())
     }
 
-    override fun rightUnsignedShift(count: Integer32): Integer32 {
+    override fun shiftRightwardUnsigned(count: Integer32): Integer32 {
         return of(integer32 ushr count.unwrapInteger32())
     }
 
-    override fun not(): Integer32 {
+    override fun negate(): Integer32 {
         return of(integer32.inv())
     }
 
-    override fun and(other: Integer32): Integer32 {
+    override fun performAnd(other: Integer32): Integer32 {
         return of(integer32 and other.integer32)
     }
 
-    override fun or(other: Integer32): Integer32 {
+    override fun performOr(other: Integer32): Integer32 {
         return of(integer32 or other.integer32)
     }
 
-    override fun xor(other: Integer32): Integer32 {
+    override fun performExclusiveOr(other: Integer32): Integer32 {
         return of(integer32 xor other.integer32)
     }
 

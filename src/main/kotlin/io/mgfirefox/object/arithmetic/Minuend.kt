@@ -3,10 +3,14 @@ package io.mgfirefox.`object`.arithmetic
 interface Minuend<in SubtrahendT, out DifferenceT>
 // @formatter:off
     where DifferenceT : Minuend<SubtrahendT, DifferenceT> { // @formatter:on
-    operator fun minus(subtrahend: SubtrahendT): DifferenceT
-    fun minus1(): DifferenceT
+    fun subtract(subtrahend: SubtrahendT): DifferenceT
+    fun subtractP1(): DifferenceT
+
+    operator fun minus(subtrahend: SubtrahendT): DifferenceT {
+        return subtract(subtrahend)
+    }
 
     operator fun dec(): DifferenceT {
-        return minus1()
+        return subtractP1()
     }
 }

@@ -48,19 +48,19 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
         return Integer32.of(utf32Character.compareTo(other.utf32Character))
     }
 
-    override fun plus(other: Utf32Character): Utf32Character {
+    override fun add(other: Utf32Character): Utf32Character {
         return of(utf32Character.plus(other.utf32Character))
     }
 
-    override fun plus1(): Utf32Character {
+    override fun addP1(): Utf32Character {
         return this + P1
     }
 
-    override fun minus(subtrahend: Utf32Character): Utf32Character {
+    override fun subtract(subtrahend: Utf32Character): Utf32Character {
         return of(utf32Character.minus(subtrahend.utf32Character))
     }
 
-    override fun minus1(): Utf32Character {
+    override fun subtractP1(): Utf32Character {
         return this - P1
     }
 

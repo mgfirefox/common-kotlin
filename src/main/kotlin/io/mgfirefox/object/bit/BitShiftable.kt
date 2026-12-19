@@ -5,19 +5,19 @@ import io.mgfirefox.data.number.Integer32
 interface BitShiftable<out ResultT>
 // @formatter:off
     where ResultT : BitShiftable<ResultT> { // @formatter:on
-    fun leftShift(count: Integer32): ResultT
-    fun rightShift(count: Integer32): ResultT
-    fun rightUnsignedShift(count: Integer32): ResultT
+    fun shiftLeftward(count: Integer32): ResultT
+    fun shiftRightward(count: Integer32): ResultT
+    fun shiftRightwardUnsigned(count: Integer32): ResultT
 
     infix fun shl(count: Integer32): ResultT {
-        return leftShift(count)
+        return shiftLeftward(count)
     }
 
     infix fun shr(count: Integer32): ResultT {
-        return rightShift(count)
+        return shiftRightward(count)
     }
 
     infix fun ushr(count: Integer32): ResultT {
-        return rightUnsignedShift(count)
+        return shiftRightwardUnsigned(count)
     }
 }

@@ -3,15 +3,19 @@ package io.mgfirefox.`object`.arithmetic
 interface Multiplicand<in MultiplierT, out ProductT>
 // @formatter:off
     where ProductT : Multiplicand<MultiplierT, ProductT> { // @formatter:on
-    operator fun times(multiplier: MultiplierT): ProductT
-    fun timesP1(): ProductT
-    fun timesM1(): ProductT
+    fun multiplyBy(multiplier: MultiplierT): ProductT
+    fun multiplyByP1(): ProductT
+    fun multiplyByM1(): ProductT
+
+    operator fun times(multiplier: MultiplierT): ProductT {
+        return multiplyBy(multiplier)
+    }
 
     operator fun unaryPlus(): ProductT {
-        return timesP1()
+        return multiplyByP1()
     }
 
     operator fun unaryMinus(): ProductT {
-        return timesM1()
+        return multiplyByM1()
     }
 }
