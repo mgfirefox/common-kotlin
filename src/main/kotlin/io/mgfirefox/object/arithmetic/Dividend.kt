@@ -10,12 +10,6 @@ interface Dividend<in DivisorT, out QuotientT, out RemainderT>
     fun over(divisor: DivisorT): QuotientT
     fun getDivisionRemainder(divisor: DivisorT): RemainderT
 
-    fun divideWithRemainderBy(divisor: DivisorT): Pair<QuotientT, RemainderT> {
-        val pair = Pair(over(divisor), getDivisionRemainder(divisor))
-
-        return pair
-    }
-
     operator fun div(divisor: DivisorT): QuotientT {
         try {
             return over(divisor)
@@ -31,4 +25,16 @@ interface Dividend<in DivisorT, out QuotientT, out RemainderT>
             throw e.unwrapDivisionByZeroException()
         }
     }
+}
+
+fun <DividendT, DivisorT, QuotientT, RemainderT> DividendT.divideWithRemainderBy(
+    divisor: DivisorT
+): Pair<QuotientT, RemainderT>
+// @formatter:off
+    where DividendT : Dividend<DivisorT, QuotientT, RemainderT>,
+          QuotientT : Dividend<DivisorT, QuotientT, RemainderT>,
+          RemainderT : Dividend<DivisorT, QuotientT, RemainderT> { // @formatter:on
+    val pair = Pair(this.over(divisor), this.getDivisionRemainder(divisor))
+
+    return pair
 }
