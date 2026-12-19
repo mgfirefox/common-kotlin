@@ -2,6 +2,8 @@ package io.mgfirefox.exception.valid.argument.index
 
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.exception.KRuntimeException
+import io.mgfirefox.exception.KThrowable
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 
 class IndexNotValidException(
@@ -10,6 +12,14 @@ class IndexNotValidException(
     Utf16String.of("Valid index range is [$minValidIndex, $maxValidIndexExclusive)")) {
     constructor(index: Integer32, maxValidIndexExclusive: Integer32) : this(index, Integer32.P0,
         maxValidIndexExclusive)
+
+    override fun unwrapThrowable(): KThrowable {
+        return unwrapRuntimeException()
+    }
+
+    override fun unwrapRuntimeException(): KRuntimeException {
+        return unwrapArgumentNotValidException()
+    }
 
     fun unwrapIndexNotValidException(): KIndexNotValidException {
         return KIndexNotValidException(message)

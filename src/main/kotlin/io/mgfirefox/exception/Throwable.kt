@@ -14,9 +14,9 @@ sealed interface Throwable {
             return when (throwable) {
                 is Throwable -> throwable
 
-                is KRuntimeException -> RuntimeException(throwable)
-                is KException -> Exception(throwable)
-                is KError -> Error(throwable)
+                is KRuntimeException -> UnknownRuntimeException(throwable)
+                is KException -> UnknownException(throwable)
+                is KError -> UnknownError(throwable)
 
                 else -> UnknownThrowable(throwable)
             }

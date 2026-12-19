@@ -3,7 +3,7 @@ package io.mgfirefox.exception
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 
-open class Exception(
+abstract class Exception(
     final override val utf16Message: Utf16String, final override val innerCause: Throwable?
 ) : KException(), Throwable {
     final override val message: KUtf16String = utf16Message.unwrapUtf16String()
@@ -14,7 +14,5 @@ open class Exception(
     constructor(exception: KException) : this(Utf16String.of(exception.message ?: ""),
         exception.cause?.let { Throwable.of(it) })
 
-    override fun unwrapThrowable(): KThrowable {
-        return this
-    }
+    abstract fun unwrapException(): KException
 }
