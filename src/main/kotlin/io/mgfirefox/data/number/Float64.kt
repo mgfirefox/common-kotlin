@@ -77,13 +77,13 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun over(divisor: Float64): Float64 {
-        divisor.validateDivisor(P0, M0)
+        validateDivisor(divisor, P0, M0)
 
         return of(float64.div(divisor.float64))
     }
 
     override fun getDivisionRemainder(divisor: Float64): Float64 {
-        divisor.validateDivisor(P0, M0)
+        validateDivisor(divisor, P0, M0)
 
         return of(float64.rem(divisor.float64))
     }

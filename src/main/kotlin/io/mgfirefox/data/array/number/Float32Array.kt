@@ -67,13 +67,13 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
     }
 
     override fun get(index: Integer32): Float32 {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Float32.of(float32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Float32) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         float32Array[index.unwrapInteger32()] = element.unwrapFloat32()
     }

@@ -83,13 +83,13 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     override fun get(index: Integer32): ElementT {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return array[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         array[index.unwrapInteger32()] = element
     }

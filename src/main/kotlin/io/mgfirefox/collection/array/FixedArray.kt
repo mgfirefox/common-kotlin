@@ -114,13 +114,13 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
     }
 
     override fun get(index: Integer32): ElementT {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return data[index]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         data[index] = element
     }
@@ -453,7 +453,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun listIterator(index: KInteger32): KCArrayIterator<ElementT> {
             try {
-                Integer32.of(index).validateIndex(count)
+                validateIndex(Integer32.of(index), count)
             } catch (e: IndexNotValidException) {
                 throw e.unwrapIndexNotValidException()
             }

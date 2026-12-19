@@ -68,13 +68,13 @@ class Integer64Array(private val integer64Array: KInteger64Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer64 {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Integer64.of(integer64Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer64) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         integer64Array[index.unwrapInteger32()] = element.unwrapInteger64()
     }

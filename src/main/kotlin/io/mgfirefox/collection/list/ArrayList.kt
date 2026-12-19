@@ -142,13 +142,13 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun get(index: Integer32): ElementT {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return arrayList[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         arrayList[index.unwrapInteger32()] = element
     }
@@ -184,7 +184,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
-        index.validateIndexForInsert(count)
+        validateIndexForInsert(index, count)
 
         arrayList.add(index.unwrapInteger32(), element)
     }
@@ -194,7 +194,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return arrayList.removeAt(index.unwrapInteger32())
     }

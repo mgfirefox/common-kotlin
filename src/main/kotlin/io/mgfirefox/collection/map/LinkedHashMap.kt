@@ -110,7 +110,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
     }
 
     override fun get(key: KeyT): ValueT {
-        key.validateKey(keys)
+        validateKey(key, keys)
 
         return linkedHashMap[key]!!
     }

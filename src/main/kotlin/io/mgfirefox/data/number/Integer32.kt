@@ -80,13 +80,13 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun over(divisor: Integer32): Integer32 {
-        divisor.validateDivisor(P0, M0)
+        validateDivisor(divisor, P0, M0)
 
         return of(integer32.div(divisor.integer32))
     }
 
     override fun getDivisionRemainder(divisor: Integer32): Integer32 {
-        divisor.validateDivisor(P0, M0)
+        validateDivisor(divisor, P0, M0)
 
         return of(integer32.rem(divisor.integer32))
     }

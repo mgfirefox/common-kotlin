@@ -68,13 +68,13 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer8 {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Integer8.of(integer8Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer8) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         integer8Array[index.unwrapInteger32()] = element.unwrapInteger8()
     }

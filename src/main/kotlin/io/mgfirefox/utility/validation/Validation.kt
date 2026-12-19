@@ -10,54 +10,54 @@ import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 
-fun Integer32.validateIndex(minIndex: Integer32, maxIndexExclusive: Integer32) {
+fun validateIndex(index: Integer32, minIndex: Integer32, maxIndexExclusive: Integer32) {
     if (maxIndexExclusive < minIndex) {
         throw ArgumentNotValidException(Utf16String.of("maxIndexExclusive"), maxIndexExclusive,
             Utf16String.of("maxIndexExclusive must be more than minIndex ($minIndex)"))
     }
 
-    if (this !in minIndex..<maxIndexExclusive) {
-        throw IndexNotValidException(this, minIndex, maxIndexExclusive)
+    if (index !in minIndex..<maxIndexExclusive) {
+        throw IndexNotValidException(index, minIndex, maxIndexExclusive)
     }
 }
 
-fun Integer32.validateIndex(maxIndexExclusive: Integer32) {
-    return this.validateIndex(Integer32.P0, maxIndexExclusive)
+fun validateIndex(index: Integer32, maxIndexExclusive: Integer32) {
+    return validateIndex(index, Integer32.P0, maxIndexExclusive)
 }
 
-fun Integer32.validateIndexForInsert(minIndex: Integer32, maxIndex: Integer32) {
+fun validateIndexForInsert(index: Integer32, minIndex: Integer32, maxIndex: Integer32) {
     if (maxIndex < minIndex) {
         throw ArgumentNotValidException(Utf16String.of("maxIndex"), maxIndex,
             Utf16String.of("maxIndex must be more than minIndex ($minIndex)"))
     }
 
-    if (this !in minIndex..<maxIndex) {
-        throw IndexNotValidException(this, minIndex, maxIndex)
+    if (index !in minIndex..<maxIndex) {
+        throw IndexNotValidException(index, minIndex, maxIndex)
     }
 }
 
-fun Integer32.validateIndexForInsert(maxIndex: Integer32) {
-    return this.validateIndexForInsert(Integer32.P0, maxIndex)
+fun validateIndexForInsert(index: Integer32, maxIndex: Integer32) {
+    return validateIndexForInsert(index, Integer32.P0, maxIndex)
 }
 
-fun Integer32.validateNonNegative(argumentName: Utf16String) {
-    if (this >= Integer32.P0) {
-        throw ArgumentNotValidException(argumentName, this,
+fun validateNonNegative(argumentName: Utf16String, argumentValue: Integer32) {
+    if (argumentValue >= Integer32.P0) {
+        throw ArgumentNotValidException(argumentName, argumentValue,
             Utf16String.of("$argumentName must be non-negative"))
     }
 }
 
-fun <KeyT> KeyT.validateKey(keys: ReadOnlySet<KeyT>) {
-    if (this !in keys) {
-        throw KeyNotValidException(this, keys)
+fun <KeyT> validateKey(key: KeyT, keys: ReadOnlySet<KeyT>) {
+    if (key !in keys) {
+        throw KeyNotValidException(key, keys)
     }
 }
 
-fun <DivisorT> DivisorT.validateDivisor(p0Divisor: DivisorT, m0Divisor: DivisorT) {
-    if (this == p0Divisor) {
+fun <DivisorT> validateDivisor(divisor: DivisorT, p0Divisor: DivisorT, m0Divisor: DivisorT) {
+    if (divisor == p0Divisor) {
         throw DivisionByZeroException(p0Divisor)
     }
-    if (this == m0Divisor) {
+    if (divisor == m0Divisor) {
         throw DivisionByZeroException(m0Divisor)
     }
 }

@@ -70,13 +70,13 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun get(index: Integer32): Boolean {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Boolean.of(booleanArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Boolean) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
     }

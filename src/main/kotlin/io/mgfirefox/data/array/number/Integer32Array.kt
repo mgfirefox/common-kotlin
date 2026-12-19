@@ -67,13 +67,13 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer32 {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Integer32.of(integer32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer32) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         integer32Array[index.unwrapInteger32()] = element.unwrapInteger32()
     }

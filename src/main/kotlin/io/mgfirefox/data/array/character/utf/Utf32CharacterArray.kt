@@ -68,13 +68,13 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun get(index: Integer32): Utf32Character {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         return Utf32Character.of(utf32CharacterArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Utf32Character) {
-        index.validateIndex(count)
+        validateIndex(index, count)
 
         utf32CharacterArray[index.unwrapInteger32()] = element.unwrapUtf32Character()
     }
