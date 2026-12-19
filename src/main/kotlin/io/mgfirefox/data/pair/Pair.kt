@@ -1,3 +1,5 @@
+@file:JvmName("PairUtility")
+
 package io.mgfirefox.data.pair
 
 import io.mgfirefox.data.bool.Boolean
@@ -68,4 +70,8 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     }
 
     companion object
+}
+
+fun <FirstT, SecondT> FirstT.with(second: SecondT): Pair<FirstT, SecondT> {
+    return Pair(this, second)
 }
