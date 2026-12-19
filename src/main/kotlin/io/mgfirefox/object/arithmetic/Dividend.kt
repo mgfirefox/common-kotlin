@@ -1,6 +1,7 @@
 package io.mgfirefox.`object`.arithmetic
 
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.data.pair.with
 import io.mgfirefox.exception.arithmetic.DivisionByZeroException
 
 interface Dividend<in DivisorT, out QuotientT, out RemainderT>
@@ -34,7 +35,8 @@ fun <DividendT, DivisorT, QuotientT, RemainderT> DividendT.divideWithRemainderBy
     where DividendT : Dividend<DivisorT, QuotientT, RemainderT>,
           QuotientT : Dividend<DivisorT, QuotientT, RemainderT>,
           RemainderT : Dividend<DivisorT, QuotientT, RemainderT> { // @formatter:on
-    val pair = Pair(this.over(divisor), this.getDivisionRemainder(divisor))
+    val quotient: QuotientT = this / divisor
+    val remainder: RemainderT = this.getDivisionRemainder(divisor)
 
-    return pair
+    return quotient with remainder
 }
