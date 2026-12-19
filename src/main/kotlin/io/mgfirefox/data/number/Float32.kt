@@ -10,7 +10,6 @@ import io.mgfirefox.`object`.arithmetic.Minuend
 import io.mgfirefox.`object`.arithmetic.Multiplicand
 import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.comparable.KComparable
-import io.mgfirefox.utility.validation.validateDivisor
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32>,
     Addend<Float32, Float32>, Minuend<Float32, Float32>, Multiplicand<Float32, Float32>,
@@ -78,14 +77,10 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun divideBy(divisor: Float32): Float32 {
-        validateDivisor(divisor, U0)
-
         return of(float32 / divisor.float32)
     }
 
     override fun getDivisionRemainder(divisor: Float32): Float32 {
-        validateDivisor(divisor, U0)
-
         return of(float32 % divisor.float32)
     }
 
