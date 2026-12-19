@@ -9,8 +9,8 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.CursorNotValidIteratorException
-import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.iterator.CursorNotValidException
+import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.predicate.JUFPredicate
@@ -214,7 +214,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun set(element: ElementT) {
             if (!isCursorValid.unwrapBoolean()) {
-                throw CursorNotValidIteratorException(Utf16String.of(
+                throw CursorNotValidException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 
@@ -239,7 +239,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun getNext(): ElementT {
             if (!hasNext().unwrapBoolean()) {
-                throw EmptyElementIteratorException()
+                throw EmptyElementException()
             }
 
             val nextElement = this@FixedArray[cursor]
@@ -251,7 +251,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun getPrevious(): ElementT {
             if (!hasPrevious().unwrapBoolean()) {
-                throw EmptyElementIteratorException()
+                throw EmptyElementException()
             }
 
             cursor--
@@ -307,8 +307,8 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             override fun set(element: ElementT) {
                 try {
                     return this@Iterator.set(element)
-                } catch (e: CursorNotValidIteratorException) {
-                    throw e.unwrapStateNotValidIteratorException()
+                } catch (e: CursorNotValidException) {
+                    throw e.unwrapCursorNotValidException()
                 }
             }
 
@@ -323,16 +323,16 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             override fun next(): ElementT {
                 try {
                     return getNext()
-                } catch (e: EmptyElementIteratorException) {
-                    throw e.unwrapEmptyElementIteratorException()
+                } catch (e: EmptyElementException) {
+                    throw e.unwrapEmptyElementException()
                 }
             }
 
             override fun previous(): ElementT {
                 try {
                     return getPrevious()
-                } catch (e: EmptyElementIteratorException) {
-                    throw e.unwrapEmptyElementIteratorException()
+                } catch (e: EmptyElementException) {
+                    throw e.unwrapEmptyElementException()
                 }
             }
 

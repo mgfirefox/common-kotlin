@@ -12,7 +12,7 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
@@ -108,7 +108,7 @@ internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
         }
 
         override fun getNext(): Pair<Any?, Nothing> {
-            throw EmptyElementIteratorException()
+            throw EmptyElementException()
         }
 
         override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Pair<Any?, Nothing>> {

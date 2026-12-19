@@ -4,21 +4,20 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.KRuntimeException
 import io.mgfirefox.exception.KThrowable
 
-class EmptyElementIteratorException : IteratorException {
+class EmptyElementException : IteratorException {
     constructor() : super(Utf16String.of("Empty element has been retrieved"))
 
-    constructor(emptyElementIteratorException: KEmptyElementIteratorException) : super(
-        emptyElementIteratorException)
+    constructor(emptyElementException: KEmptyElementException) : super(emptyElementException)
 
     override fun unwrapThrowable(): KThrowable {
         return unwrapRuntimeException()
     }
 
     override fun unwrapRuntimeException(): KRuntimeException {
-        return unwrapEmptyElementIteratorException()
+        return unwrapEmptyElementException()
     }
 
-    fun unwrapEmptyElementIteratorException(): KEmptyElementIteratorException {
-        return KEmptyElementIteratorException(utf16Message.unwrapUtf16String())
+    fun unwrapEmptyElementException(): KEmptyElementException {
+        return KEmptyElementException(utf16Message.unwrapUtf16String())
     }
 }

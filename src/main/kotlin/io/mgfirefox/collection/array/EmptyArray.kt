@@ -8,7 +8,7 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
@@ -104,11 +104,11 @@ internal object EmptyArray : ReadOnlyArray<Nothing> {
         }
 
         override fun getNext(): Nothing {
-            throw EmptyElementIteratorException()
+            throw EmptyElementException()
         }
 
         override fun getPrevious(): Nothing {
-            throw EmptyElementIteratorException()
+            throw EmptyElementException()
         }
 
         override fun getNextIndex(): Integer32 {

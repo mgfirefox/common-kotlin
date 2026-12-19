@@ -9,8 +9,8 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.CursorNotValidIteratorException
-import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.iterator.CursorNotValidException
+import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.iterator.KCIterator
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.KCWriteOnlyIterator
@@ -191,7 +191,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
         override fun getNext(): ElementT {
             if (!hasNext().unwrapBoolean()) {
-                throw EmptyElementIteratorException()
+                throw EmptyElementException()
             }
 
             val nextElement = iterator.next()
@@ -208,7 +208,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw CursorNotValidIteratorException(Utf16String.of(
+                throw CursorNotValidException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 

@@ -6,7 +6,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementIteratorException
+import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
 import io.mgfirefox.iterator.collection.set.ReadOnlySetIterator
@@ -84,7 +84,7 @@ internal object EmptySet : ReadOnlySet<Nothing> {
         }
 
         override fun getNext(): Nothing {
-            throw EmptyElementIteratorException()
+            throw EmptyElementException()
         }
 
         override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Nothing> {
