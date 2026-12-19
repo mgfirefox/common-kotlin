@@ -267,7 +267,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
     }
 
     private inner class Iterator : ListIterator<ElementT> {
-        private var cursor: Integer32 = Integer32.P0
+        private var cursor: Integer32 = Integer32.U0
         private val isCursorValid: Boolean
             get() = Boolean.of(
                 hasPrevious().unwrapBoolean() && !isElementInserted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
@@ -293,7 +293,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         }
 
         override fun hasPrevious(): Boolean {
-            if (cursor <= Integer32.P0) {
+            if (cursor <= Integer32.U0) {
                 return Boolean.FALSE
             }
 

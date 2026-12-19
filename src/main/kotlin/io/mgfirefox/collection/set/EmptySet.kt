@@ -14,7 +14,7 @@ import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptySet : ReadOnlySet<Nothing> {
-    override val count: Integer32 = Integer32.P0
+    override val count: Integer32 = Integer32.U0
 
     override fun isEqualTo(other: Any?): io.mgfirefox.data.bool.Boolean {
         if (this === other) {

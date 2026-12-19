@@ -18,7 +18,7 @@ import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyArray : ReadOnlyArray<Nothing> {
-    override val count: Integer32 = Integer32.P0
+    override val count: Integer32 = Integer32.U0
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
@@ -112,7 +112,7 @@ internal object EmptyArray : ReadOnlyArray<Nothing> {
         }
 
         override fun getNextIndex(): Integer32 {
-            return Integer32.P0
+            return Integer32.U0
         }
 
         override fun getPreviousIndex(): Integer32 {

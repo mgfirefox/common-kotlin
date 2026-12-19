@@ -626,7 +626,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         }
 
         override fun isEmpty(): KBoolean {
-            return count == Integer32.P0
+            return count == Integer32.U0
         }
 
         override fun iterator(): KCCollectionIterator<Pair<KeyT, ValueT>> {

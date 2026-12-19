@@ -19,7 +19,7 @@ fun validateIndex(index: Integer32, minIndex: Integer32, maxIndexExclusive: Inte
 }
 
 fun validateIndex(index: Integer32, maxIndexExclusive: Integer32) {
-    return validateIndex(index, Integer32.P0, maxIndexExclusive)
+    return validateIndex(index, Integer32.U0, maxIndexExclusive)
 }
 
 fun validateIndexForInsert(index: Integer32, minIndex: Integer32, maxIndex: Integer32) {
@@ -34,5 +34,5 @@ fun validateIndexForInsert(index: Integer32, minIndex: Integer32, maxIndex: Inte
 }
 
 fun validateIndexForInsert(index: Integer32, maxIndex: Integer32) {
-    return validateIndexForInsert(index, Integer32.P0, maxIndex)
+    return validateIndexForInsert(index, Integer32.U0, maxIndex)
 }

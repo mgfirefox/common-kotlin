@@ -95,7 +95,7 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
 
     companion object {
         @JvmField
-        val EMPTY: Utf32CharacterArray = Utf32CharacterArray(Integer32.P0) { Utf32Character.of(0) }
+        val EMPTY: Utf32CharacterArray = Utf32CharacterArray(Integer32.U0) { Utf32Character.U0 }
 
         @JvmStatic
         fun of(vararg elements: Utf32Character): Utf32CharacterArray {

@@ -97,7 +97,7 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
 
     companion object {
         @JvmField
-        val EMPTY: BooleanArray = BooleanArray(Integer32.P0) { Boolean.FALSE }
+        val EMPTY: BooleanArray = BooleanArray(Integer32.U0) { Boolean.FALSE }
 
         @JvmStatic
         fun of(vararg elements: Boolean): BooleanArray {

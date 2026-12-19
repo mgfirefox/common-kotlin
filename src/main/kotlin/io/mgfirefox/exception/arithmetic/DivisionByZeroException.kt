@@ -4,8 +4,8 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.KRuntimeException
 import io.mgfirefox.exception.KThrowable
 
-class DivisionByZeroException(val zeroDivisor: Any?) :
-    ArithmeticException(Utf16String.of("Division by $zeroDivisor is not defined")) {
+class DivisionByZeroException(val u0Divisor: Any?) :
+    ArithmeticException(Utf16String.of("Division by $u0Divisor is not defined")) {
     override fun unwrapThrowable(): KThrowable {
         return unwrapRuntimeException()
     }

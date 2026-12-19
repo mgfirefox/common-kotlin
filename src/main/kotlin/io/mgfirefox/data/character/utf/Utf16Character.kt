@@ -100,7 +100,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
 
     companion object {
         @JvmField
-        val P0: Utf16Character = of('\u0000')
+        val U0: Utf16Character = of('\u0000')
 
         @JvmField
         val P1: Utf16Character = of('\u0001')

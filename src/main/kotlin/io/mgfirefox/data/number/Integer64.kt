@@ -81,13 +81,13 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
     }
 
     override fun over(divisor: Integer64): Integer64 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(integer64.div(divisor.integer64))
     }
 
     override fun getDivisionRemainder(divisor: Integer64): Integer64 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(integer64.rem(divisor.integer64))
     }
@@ -181,9 +181,7 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         val M1: Integer64 = of(-1L)
 
         @JvmField
-        val M0: Integer64 = of(-0L)
-        @JvmField
-        val P0: Integer64 = of(0L)
+        val U0: Integer64 = of(0L)
 
         @JvmField
         val P1: Integer64 = of(1L)

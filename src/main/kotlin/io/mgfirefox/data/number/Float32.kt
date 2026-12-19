@@ -78,13 +78,13 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun over(divisor: Float32): Float32 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(float32.div(divisor.float32))
     }
 
     override fun getDivisionRemainder(divisor: Float32): Float32 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(float32.rem(divisor.float32))
     }
@@ -154,9 +154,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         val M1: Float32 = of(-1.0f)
 
         @JvmField
-        val M0: Float32 = of(-0.0f)
-        @JvmField
-        val P0: Float32 = of(0.0f)
+        val U0: Float32 = of(0.0f)
 
         @JvmField
         val P1: Float32 = of(1.0f)

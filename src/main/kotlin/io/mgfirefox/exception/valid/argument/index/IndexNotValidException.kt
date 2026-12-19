@@ -10,7 +10,7 @@ class IndexNotValidException(
     val index: Integer32, val minValidIndex: Integer32, val maxValidIndexExclusive: Integer32
 ) : ArgumentNotValidException(Utf16String.of("Index"), index,
     Utf16String.of("Valid index range is [$minValidIndex, $maxValidIndexExclusive)")) {
-    constructor(index: Integer32, maxValidIndexExclusive: Integer32) : this(index, Integer32.P0,
+    constructor(index: Integer32, maxValidIndexExclusive: Integer32) : this(index, Integer32.U0,
         maxValidIndexExclusive)
 
     override fun unwrapThrowable(): KThrowable {

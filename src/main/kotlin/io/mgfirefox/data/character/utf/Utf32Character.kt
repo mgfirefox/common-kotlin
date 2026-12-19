@@ -98,7 +98,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
 
     companion object {
         @JvmField
-        val P0: Utf32Character = of(0)
+        val U0: Utf32Character = of(0)
 
         @JvmField
         val P1: Utf32Character = of(1)

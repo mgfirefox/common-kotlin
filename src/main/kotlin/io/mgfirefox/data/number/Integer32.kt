@@ -81,13 +81,13 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
     }
 
     override fun over(divisor: Integer32): Integer32 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(integer32.div(divisor.integer32))
     }
 
     override fun getDivisionRemainder(divisor: Integer32): Integer32 {
-        validateDivisor(divisor, P0, M0)
+        validateDivisor(divisor, U0)
 
         return of(integer32.rem(divisor.integer32))
     }
@@ -181,9 +181,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         val M1: Integer32 = of(-1)
 
         @JvmField
-        val M0: Integer32 = of(-0)
-        @JvmField
-        val P0: Integer32 = of(0)
+        val U0: Integer32 = of(0)
 
         @JvmField
         val P1: Integer32 = of(1)
