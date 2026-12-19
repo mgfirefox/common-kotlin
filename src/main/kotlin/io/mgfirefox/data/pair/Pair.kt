@@ -72,6 +72,6 @@ class Pair<out FirstT, out SecondT>(val first: FirstT, val second: SecondT) : Eq
     companion object
 }
 
-fun <FirstT, SecondT> FirstT.with(second: SecondT): Pair<FirstT, SecondT> {
+infix fun <FirstT, SecondT> FirstT.with(second: SecondT): Pair<FirstT, SecondT> {
     return Pair(this, second)
 }
