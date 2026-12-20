@@ -72,6 +72,10 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         return this * M1D0
     }
 
+    override fun multiplyByU0(): Float32 {
+        return U0D0
+    }
+
     override fun multiplyByP1(): Float32 {
         return this
     }

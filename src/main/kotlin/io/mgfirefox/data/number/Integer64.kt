@@ -76,6 +76,10 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return this * M1
     }
 
+    override fun multiplyByU0(): Integer64 {
+        return U0
+    }
+
     override fun multiplyByP1(): Integer64 {
         return this
     }

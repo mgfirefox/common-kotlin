@@ -76,6 +76,10 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return this * M1
     }
 
+    override fun multiplyByU0(): Integer32 {
+        return U0
+    }
+
     override fun multiplyByP1(): Integer32 {
         return this
     }
