@@ -2,9 +2,9 @@ package io.mgfirefox.`object`.bit
 
 import io.mgfirefox.data.number.Integer32
 
-interface BitShiftable<out ResultT>
+interface BitShiftOperand<out ResultT>
 // @formatter:off
-    where ResultT : BitShiftable<ResultT> { // @formatter:on
+    where ResultT : BitShiftOperand<ResultT> { // @formatter:on
     fun performBitLeftShift(count: Integer32): ResultT
     fun performBitRightShift(count: Integer32): ResultT
     fun performBitRightUnsignedShift(count: Integer32): ResultT

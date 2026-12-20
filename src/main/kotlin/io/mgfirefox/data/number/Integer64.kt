@@ -8,7 +8,7 @@ import io.mgfirefox.`object`.arithmetic.Addend
 import io.mgfirefox.`object`.arithmetic.Dividend
 import io.mgfirefox.`object`.arithmetic.Minuend
 import io.mgfirefox.`object`.arithmetic.Multiplicand
-import io.mgfirefox.`object`.bit.BitShiftable
+import io.mgfirefox.`object`.bit.BitShiftOperand
 import io.mgfirefox.`object`.bit.BitwiseOperand
 import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.comparable.KComparable
@@ -17,7 +17,7 @@ import io.mgfirefox.utility.validation.validateDivisor
 class Integer64 private constructor(private val integer64: KInteger64) : Number,
     Comparable<Integer64>, Addend<Integer64, Integer64>, Minuend<Integer64, Integer64>,
     Multiplicand<Integer64, Integer64>, Dividend<Integer64, Integer64, Integer64>,
-    BitShiftable<Integer64>, BitwiseOperand<Integer64, Integer64> {
+    BitShiftOperand<Integer64>, BitwiseOperand<Integer64, Integer64> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
