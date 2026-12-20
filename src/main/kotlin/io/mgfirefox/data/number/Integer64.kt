@@ -92,15 +92,15 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return of(integer64 % divisor.integer64)
     }
 
-    override fun shiftLeftward(count: Integer32): Integer64 {
+    override fun performBitLeftShift(count: Integer32): Integer64 {
         return of(integer64 shl count.unwrapInteger32())
     }
 
-    override fun shiftRightward(count: Integer32): Integer64 {
+    override fun performBitRightShift(count: Integer32): Integer64 {
         return of(integer64 shr count.unwrapInteger32())
     }
 
-    override fun shiftRightwardUnsigned(count: Integer32): Integer64 {
+    override fun performBitRightUnsignedShift(count: Integer32): Integer64 {
         return of(integer64 ushr count.unwrapInteger32())
     }
 
