@@ -2,7 +2,6 @@ package io.mgfirefox.`object`.arithmetic
 
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.pair.with
-import io.mgfirefox.exception.arithmetic.DivisionByZeroException
 
 interface Dividend<in DivisorT, out QuotientT, out RemainderT>
 // @formatter:off
@@ -12,19 +11,11 @@ interface Dividend<in DivisorT, out QuotientT, out RemainderT>
     fun getDivisionRemainder(divisor: DivisorT): RemainderT
 
     operator fun div(divisor: DivisorT): QuotientT {
-        try {
-            return divideBy(divisor)
-        } catch (e: DivisionByZeroException) {
-            throw e.unwrapDivisionByZeroException()
-        }
+        return divideBy(divisor)
     }
 
     operator fun rem(divisor: DivisorT): RemainderT {
-        try {
-            return getDivisionRemainder(divisor)
-        } catch (e: DivisionByZeroException) {
-            throw e.unwrapDivisionByZeroException()
-        }
+        return getDivisionRemainder(divisor)
     }
 }
 
