@@ -100,6 +100,9 @@ class Integer8 private constructor(private val integer8: KInteger8) : Number, Co
 
     companion object {
         @JvmField
+        val U0: Integer8 = of(0)
+
+        @JvmField
         val MIN_VALUE: Integer8 = of(KInteger8.MIN_VALUE)
         @JvmField
         val MAX_VALUE: Integer8 = of(KInteger8.MAX_VALUE)

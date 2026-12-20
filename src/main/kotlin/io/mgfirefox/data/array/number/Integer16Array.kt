@@ -95,7 +95,7 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
 
     companion object {
         @JvmField
-        val EMPTY: Integer16Array = Integer16Array(Integer32.U0) { Integer16.of(0) }
+        val EMPTY: Integer16Array = Integer16Array(Integer32.U0) { Integer16.U0 }
 
         @JvmStatic
         fun of(vararg elements: Integer16): Integer16Array {

@@ -101,6 +101,9 @@ class Integer16 private constructor(private val integer16: KInteger16) : Number,
 
     companion object {
         @JvmField
+        val U0: Integer16 = of(0)
+
+        @JvmField
         val MIN_VALUE: Integer16 = of(KInteger16.MIN_VALUE)
         @JvmField
         val MAX_VALUE: Integer16 = of(KInteger16.MAX_VALUE)
