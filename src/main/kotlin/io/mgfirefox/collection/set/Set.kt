@@ -1,7 +1,7 @@
 package io.mgfirefox.collection.set
 
 import io.mgfirefox.collection.Collection
-import io.mgfirefox.iterator.collection.set.SetIterator
+import io.mgfirefox.collection.iterator.set.SetIterator
 
 interface Set<ElementT> : Collection<ElementT>, ReadOnlySet<ElementT>, WriteOnlySet<ElementT> {
     override fun getIterator(): SetIterator<ElementT>

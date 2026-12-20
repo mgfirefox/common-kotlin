@@ -1,7 +1,7 @@
 package io.mgfirefox.`object`.iterable
 
-import io.mgfirefox.iterator.KCReadOnlyIterator
-import io.mgfirefox.iterator.ReadOnlyIterator
+import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
+import io.mgfirefox.`object`.iterator.ReadOnlyIterator
 
 interface ReadOnlyIterable<out ElementT> : KCReadOnlyIterable<ElementT> {
     fun getIterator(): ReadOnlyIterator<ElementT>

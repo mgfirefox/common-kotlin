@@ -1,9 +1,9 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.ReadOnlyCollection
+import io.mgfirefox.collection.iterator.array.ReadOnlyArrayIterator
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
-import io.mgfirefox.iterator.collection.array.ReadOnlyArrayIterator
 import io.mgfirefox.`object`.accessor.index.ReadOnlyIndexAccessor
 
 interface ReadOnlyArray<out ElementT> : ReadOnlyCollection<ElementT>,

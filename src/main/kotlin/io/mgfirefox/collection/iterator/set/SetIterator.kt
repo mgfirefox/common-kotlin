@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection.set
+package io.mgfirefox.collection.iterator.set
 
-import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.collection.iterator.CollectionIterator
 
 interface SetIterator<ElementT> : CollectionIterator<ElementT>, ReadOnlySetIterator<ElementT>,
     WriteOnlySetIterator<ElementT>

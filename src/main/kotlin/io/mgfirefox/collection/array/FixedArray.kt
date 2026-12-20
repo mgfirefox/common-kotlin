@@ -1,6 +1,12 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.KCReadOnlyCollection
+import io.mgfirefox.collection.iterator.KCCollectionIterator
+import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
+import io.mgfirefox.collection.iterator.array.ArrayIterator
+import io.mgfirefox.collection.iterator.array.KCArrayIterator
+import io.mgfirefox.collection.iterator.array.KCReadOnlyArrayIterator
+import io.mgfirefox.collection.iterator.array.KCWriteOnlyArrayIterator
 import io.mgfirefox.data.array.`object`.KArray
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
@@ -14,19 +20,13 @@ import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.predicate.JUFPredicate
-import io.mgfirefox.iterator.KCIterator
-import io.mgfirefox.iterator.KCReadOnlyIterator
-import io.mgfirefox.iterator.KCWriteOnlyIterator
-import io.mgfirefox.iterator.collection.KCCollectionIterator
-import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
-import io.mgfirefox.iterator.collection.array.ArrayIterator
-import io.mgfirefox.iterator.collection.array.KCArrayIterator
-import io.mgfirefox.iterator.collection.array.KCReadOnlyArrayIterator
-import io.mgfirefox.iterator.collection.array.KCWriteOnlyArrayIterator
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterator.KCIterator
+import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
+import io.mgfirefox.`object`.iterator.KCWriteOnlyIterator
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder

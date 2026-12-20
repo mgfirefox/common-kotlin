@@ -1,6 +1,6 @@
 package io.mgfirefox.collection
 
-import io.mgfirefox.iterator.collection.CollectionIterator
+import io.mgfirefox.collection.iterator.CollectionIterator
 import io.mgfirefox.`object`.iterable.Iterable
 
 interface Collection<ElementT> : Iterable<ElementT>, ReadOnlyCollection<ElementT>,

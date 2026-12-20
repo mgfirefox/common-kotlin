@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection
+package io.mgfirefox.collection.iterator
 
-import io.mgfirefox.iterator.ReadOnlyIterator
+import io.mgfirefox.`object`.iterator.ReadOnlyIterator
 
 interface ReadOnlyCollectionIterator<out ElementT> : ReadOnlyIterator<ElementT> {
     fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ElementT>

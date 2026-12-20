@@ -1,6 +1,6 @@
 package io.mgfirefox.collection.array
 
-import io.mgfirefox.iterator.collection.array.ArrayIterator
+import io.mgfirefox.collection.iterator.array.ArrayIterator
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 

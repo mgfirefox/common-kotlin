@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection.map
+package io.mgfirefox.collection.iterator.map
 
+import io.mgfirefox.collection.iterator.WriteOnlyCollectionIterator
 import io.mgfirefox.data.pair.Pair
-import io.mgfirefox.iterator.collection.WriteOnlyCollectionIterator
 
 interface WriteOnlyMapIterator<in KeyT, in ValueT> : WriteOnlyCollectionIterator<Pair<KeyT, ValueT>>

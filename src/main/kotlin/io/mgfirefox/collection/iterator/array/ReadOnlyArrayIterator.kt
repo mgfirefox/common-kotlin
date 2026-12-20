@@ -1,8 +1,8 @@
-package io.mgfirefox.iterator.collection.array
+package io.mgfirefox.collection.iterator.array
 
+import io.mgfirefox.collection.iterator.ReadOnlyCollectionIterator
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
 
 interface ReadOnlyArrayIterator<out ElementT> : ReadOnlyCollectionIterator<ElementT> {
     fun hasPrevious(): Boolean

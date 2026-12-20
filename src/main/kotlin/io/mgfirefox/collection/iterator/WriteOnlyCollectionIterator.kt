@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection
+package io.mgfirefox.collection.iterator
 
-import io.mgfirefox.iterator.WriteOnlyIterator
+import io.mgfirefox.`object`.iterator.WriteOnlyIterator
 
 interface WriteOnlyCollectionIterator<in ElementT> : WriteOnlyIterator<ElementT> {
     fun remove()

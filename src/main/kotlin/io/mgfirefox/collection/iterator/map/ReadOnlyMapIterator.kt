@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection.map
+package io.mgfirefox.collection.iterator.map
 
+import io.mgfirefox.collection.iterator.ReadOnlyCollectionIterator
 import io.mgfirefox.data.pair.Pair
-import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
 
 interface ReadOnlyMapIterator<out KeyT, out ValueT> : ReadOnlyCollectionIterator<Pair<KeyT, ValueT>>

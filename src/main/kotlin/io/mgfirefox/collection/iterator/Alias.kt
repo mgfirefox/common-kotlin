@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection
+package io.mgfirefox.collection.iterator
 
-import io.mgfirefox.iterator.KCReadOnlyIterator
+import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 
 typealias KCReadOnlyCollectionIterator<ElementT> = KCReadOnlyIterator<ElementT>
 typealias KCWriteOnlyCollectionIterator<ElementT> = KCCollectionIterator<*>

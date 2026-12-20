@@ -10,8 +10,8 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
-import io.mgfirefox.iterator.KCReadOnlyIterator
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
+import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.stream.JUSStream
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream

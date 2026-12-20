@@ -1,6 +1,6 @@
-package io.mgfirefox.iterator.collection.array
+package io.mgfirefox.collection.iterator.array
 
-import io.mgfirefox.iterator.Iterator
+import io.mgfirefox.`object`.iterator.Iterator
 
 interface ArrayIterator<ElementT> : Iterator<ElementT>, ReadOnlyArrayIterator<ElementT>,
     WriteOnlyArrayIterator<ElementT> {

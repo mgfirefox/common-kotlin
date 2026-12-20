@@ -1,6 +1,6 @@
 package io.mgfirefox.collection.array
 
-import io.mgfirefox.iterator.collection.array.WriteOnlyArrayIterator
+import io.mgfirefox.collection.iterator.array.WriteOnlyArrayIterator
 import io.mgfirefox.`object`.accessor.index.WriteOnlyIndexAccessor
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.iterable.WriteOnlyIterable

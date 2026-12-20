@@ -1,6 +1,9 @@
 package io.mgfirefox.collection.list
 
 import io.mgfirefox.collection.KCReadOnlyCollection
+import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
+import io.mgfirefox.collection.iterator.list.KCReadOnlyListIterator
+import io.mgfirefox.collection.iterator.list.ReadOnlyListIterator
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -10,12 +13,9 @@ import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
-import io.mgfirefox.iterator.KCReadOnlyIterator
-import io.mgfirefox.iterator.collection.KCReadOnlyCollectionIterator
-import io.mgfirefox.iterator.collection.list.KCReadOnlyListIterator
-import io.mgfirefox.iterator.collection.list.ReadOnlyListIterator
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
+import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {

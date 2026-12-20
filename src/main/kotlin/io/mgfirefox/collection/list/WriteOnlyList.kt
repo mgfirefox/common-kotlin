@@ -1,8 +1,8 @@
 package io.mgfirefox.collection.list
 
 import io.mgfirefox.collection.WriteOnlyCollection
+import io.mgfirefox.collection.iterator.list.WriteOnlyListIterator
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.iterator.collection.list.WriteOnlyListIterator
 import io.mgfirefox.`object`.accessor.index.WriteOnlyIndexAccessor
 
 interface WriteOnlyList<ElementT> : WriteOnlyCollection<ElementT>,

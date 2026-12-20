@@ -1,9 +1,9 @@
 package io.mgfirefox.collection.map
 
 import io.mgfirefox.collection.Collection
+import io.mgfirefox.collection.iterator.map.MapIterator
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
-import io.mgfirefox.iterator.collection.map.MapIterator
 import io.mgfirefox.`object`.accessor.key.KeyAccessor
 
 interface Map<KeyT, ValueT> : Collection<Pair<KeyT, ValueT>>, KeyAccessor<KeyT, ValueT>,

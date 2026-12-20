@@ -1,6 +1,6 @@
 package io.mgfirefox.collection
 
-import io.mgfirefox.iterator.collection.ReadOnlyCollectionIterator
+import io.mgfirefox.collection.iterator.ReadOnlyCollectionIterator
 import io.mgfirefox.`object`.container.Container
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable

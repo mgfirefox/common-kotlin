@@ -1,4 +1,4 @@
-package io.mgfirefox.iterator
+package io.mgfirefox.`object`.iterator
 
 import kotlin.collections.Iterator
 

@@ -1,8 +1,8 @@
-package io.mgfirefox.iterator.collection.array
+package io.mgfirefox.collection.iterator.array
 
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.iterator.WriteOnlyIterator
+import io.mgfirefox.`object`.iterator.WriteOnlyIterator
 
 interface WriteOnlyArrayIterator<in ElementT> : WriteOnlyIterator<ElementT> {
     fun set(element: ElementT)
