@@ -72,12 +72,12 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32 * multiplier.integer32)
     }
 
-    override fun multiplyByP1(): Integer32 {
-        return this
-    }
-
     override fun multiplyByM1(): Integer32 {
         return this * M1
+    }
+
+    override fun multiplyByP1(): Integer32 {
+        return this
     }
 
     override fun divideBy(divisor: Integer32): Integer32 {

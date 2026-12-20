@@ -68,12 +68,12 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
         return of(float32 * multiplier.float32)
     }
 
-    override fun multiplyByP1(): Float32 {
-        return this
-    }
-
     override fun multiplyByM1(): Float32 {
         return this * M1D0
+    }
+
+    override fun multiplyByP1(): Float32 {
+        return this
     }
 
     override fun divideBy(divisor: Float32): Float32 {

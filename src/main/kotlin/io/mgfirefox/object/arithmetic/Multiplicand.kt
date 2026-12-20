@@ -4,8 +4,8 @@ interface Multiplicand<in MultiplierT, out ProductT>
 // @formatter:off
     where ProductT : Multiplicand<MultiplierT, ProductT> { // @formatter:on
     fun multiplyBy(multiplier: MultiplierT): ProductT
-    fun multiplyByP1(): ProductT
     fun multiplyByM1(): ProductT
+    fun multiplyByP1(): ProductT
 
     operator fun times(multiplier: MultiplierT): ProductT {
         return multiplyBy(multiplier)
