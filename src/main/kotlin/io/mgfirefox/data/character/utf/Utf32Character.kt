@@ -53,7 +53,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     override fun addP1(): Utf32Character {
-        return this + P1
+        return this + U0000_0001
     }
 
     override fun subtract(subtrahend: Utf32Character): Utf32Character {
@@ -61,7 +61,7 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
     }
 
     override fun subtractP1(): Utf32Character {
-        return this - P1
+        return this - U0000_0001
     }
 
     override fun unwrapComparable(): KComparable<Utf32Character> {
@@ -98,10 +98,9 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
 
     companion object {
         @JvmField
-        val U0: Utf32Character = of(0)
-
+        val U0000_0000: Utf32Character = Utf32Character(0)
         @JvmField
-        val P1: Utf32Character = of(1)
+        val U0000_0001: Utf32Character = Utf32Character(1)
 
         @JvmField
         val MIN_VALUE: Utf32Character = of(KUtf32Character.MIN_VALUE)
@@ -115,7 +114,12 @@ class Utf32Character private constructor(private val utf32Character: KUtf32Chara
 
         @JvmStatic
         fun of(utf32Character: KUtf32Character): Utf32Character {
-            return Utf32Character(utf32Character)
+            return when (utf32Character) {
+                0 -> U0000_0000
+                1 -> U0000_0001
+
+                else -> Utf32Character(utf32Character)
+            }
         }
 
         @JvmStatic

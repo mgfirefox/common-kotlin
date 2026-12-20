@@ -55,7 +55,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun addP1(): Utf16Character {
-        return this + P1
+        return this + U0001
     }
 
     override fun subtract(subtrahend: Utf16Character): Utf16Character {
@@ -63,7 +63,7 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
     }
 
     override fun subtractP1(): Utf16Character {
-        return this - P1
+        return this - U0001
     }
 
     override fun unwrapComparable(): KComparable<Utf16Character> {
@@ -100,10 +100,9 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
 
     companion object {
         @JvmField
-        val U0: Utf16Character = of('\u0000')
-
+        val U0000: Utf16Character = Utf16Character('\u0000')
         @JvmField
-        val P1: Utf16Character = of('\u0001')
+        val U0001: Utf16Character = Utf16Character('\u0001')
 
         @JvmField
         val MIN_VALUE: Utf16Character = of(KUtf16Character.MIN_VALUE)
@@ -117,7 +116,12 @@ class Utf16Character private constructor(private val utf16Character: KUtf16Chara
 
         @JvmStatic
         fun of(utf16Character: KUtf16Character): Utf16Character {
-            return Utf16Character(utf16Character)
+            return when (utf16Character) {
+                '\u0000' -> U0000
+                '\u0001' -> U0001
+
+                else -> Utf16Character(utf16Character)
+            }
         }
 
         @JvmStatic

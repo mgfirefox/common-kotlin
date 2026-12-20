@@ -53,7 +53,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun addP1(): Float32 {
-        return this + P1
+        return this + P1D0
     }
 
     override fun subtract(subtrahend: Float32): Float32 {
@@ -61,7 +61,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun subtractP1(): Float32 {
-        return this - P1
+        return this - P1D0
     }
 
     override fun multiplyBy(multiplier: Float32): Float32 {
@@ -73,7 +73,7 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
     }
 
     override fun multiplyByM1(): Float32 {
-        return this * M1
+        return this * M1D0
     }
 
     override fun divideBy(divisor: Float32): Float32 {
@@ -146,13 +146,13 @@ class Float32 private constructor(private val float32: KFloat32) : Number, Compa
 
     companion object {
         @JvmField
-        val M1: Float32 = of(-1.0f)
+        val M1D0: Float32 = of(-1.0f)
 
         @JvmField
-        val U0: Float32 = of(0.0f)
+        val U0D0: Float32 = of(0.0f)
 
         @JvmField
-        val P1: Float32 = of(1.0f)
+        val P1D0: Float32 = of(1.0f)
 
         @JvmField
         val MIN_VALUE: Float32 = of(KFloat32.MIN_VALUE)

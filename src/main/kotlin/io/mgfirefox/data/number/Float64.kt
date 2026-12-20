@@ -53,7 +53,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun addP1(): Float64 {
-        return this + P1
+        return this + P1D0
     }
 
     override fun subtract(subtrahend: Float64): Float64 {
@@ -61,7 +61,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun subtractP1(): Float64 {
-        return this - P1
+        return this - P1D0
     }
 
     override fun multiplyBy(multiplier: Float64): Float64 {
@@ -73,7 +73,7 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
     }
 
     override fun multiplyByM1(): Float64 {
-        return this * M1
+        return this * M1D0
     }
 
     override fun divideBy(divisor: Float64): Float64 {
@@ -146,13 +146,13 @@ class Float64 private constructor(private val float64: KFloat64) : Number, Compa
 
     companion object {
         @JvmField
-        val M1: Float64 = of(-1.0)
+        val M1D0: Float64 = of(-1.0)
 
         @JvmField
-        val U0: Float64 = of(0.0)
+        val U0D0: Float64 = of(0.0)
 
         @JvmField
-        val P1: Float64 = of(1.0)
+        val P1D0: Float64 = of(1.0)
 
         @JvmField
         val MIN_VALUE: Float64 = of(KFloat64.MIN_VALUE)
