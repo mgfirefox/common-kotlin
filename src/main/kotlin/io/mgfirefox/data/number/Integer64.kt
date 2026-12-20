@@ -104,19 +104,19 @@ class Integer64 private constructor(private val integer64: KInteger64) : Number,
         return of(integer64 ushr count.unwrapInteger32())
     }
 
-    override fun negate(): Integer64 {
+    override fun performBitNegation(): Integer64 {
         return of(integer64.inv())
     }
 
-    override fun performAnd(other: Integer64): Integer64 {
+    override fun performBitConjunction(other: Integer64): Integer64 {
         return of(integer64 and other.integer64)
     }
 
-    override fun performOr(other: Integer64): Integer64 {
+    override fun performBitDisjunction(other: Integer64): Integer64 {
         return of(integer64 or other.integer64)
     }
 
-    override fun performExclusiveOr(other: Integer64): Integer64 {
+    override fun performBitExclusiveDisjunction(other: Integer64): Integer64 {
         return of(integer64 xor other.integer64)
     }
 

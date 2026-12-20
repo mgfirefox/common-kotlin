@@ -3,24 +3,24 @@ package io.mgfirefox.`object`.bit
 interface BitwiseOperand<in OtherT, out ResultT>
 // @formatter:off
     where ResultT : BitwiseOperand<OtherT, ResultT> { // @formatter:on
-    fun negate(): ResultT
-    fun performAnd(other: OtherT): ResultT
-    fun performOr(other: OtherT): ResultT
-    fun performExclusiveOr(other: OtherT): ResultT
+    fun performBitNegation(): ResultT
+    fun performBitConjunction(other: OtherT): ResultT
+    fun performBitDisjunction(other: OtherT): ResultT
+    fun performBitExclusiveDisjunction(other: OtherT): ResultT
 
     fun inv(): ResultT {
-        return negate()
+        return performBitNegation()
     }
 
     infix fun and(other: OtherT): ResultT {
-        return performAnd(other)
+        return performBitConjunction(other)
     }
 
     infix fun or(other: OtherT): ResultT {
-        return performOr(other)
+        return performBitDisjunction(other)
     }
 
     infix fun xor(other: OtherT): ResultT {
-        return performExclusiveOr(other)
+        return performBitExclusiveDisjunction(other)
     }
 }

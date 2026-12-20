@@ -104,19 +104,19 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32 ushr count.unwrapInteger32())
     }
 
-    override fun negate(): Integer32 {
+    override fun performBitNegation(): Integer32 {
         return of(integer32.inv())
     }
 
-    override fun performAnd(other: Integer32): Integer32 {
+    override fun performBitConjunction(other: Integer32): Integer32 {
         return of(integer32 and other.integer32)
     }
 
-    override fun performOr(other: Integer32): Integer32 {
+    override fun performBitDisjunction(other: Integer32): Integer32 {
         return of(integer32 or other.integer32)
     }
 
-    override fun performExclusiveOr(other: Integer32): Integer32 {
+    override fun performBitExclusiveDisjunction(other: Integer32): Integer32 {
         return of(integer32 xor other.integer32)
     }
 
