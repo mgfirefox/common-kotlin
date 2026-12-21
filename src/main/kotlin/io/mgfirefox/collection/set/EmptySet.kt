@@ -3,6 +3,7 @@ package io.mgfirefox.collection.set
 import io.mgfirefox.collection.KCReadOnlyCollection
 import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
 import io.mgfirefox.collection.iterator.set.ReadOnlySetIterator
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
@@ -17,20 +18,20 @@ internal object EmptySet : ReadOnlySet<Nothing> {
     override val count: Integer32
         get() = Integer32.U0
 
-    override fun isEqualTo(other: Any?): io.mgfirefox.data.bool.Boolean {
+    override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
-            return io.mgfirefox.data.bool.Boolean.TRUE
+            return Boolean.TRUE
         }
 
         if (other !is ReadOnlySet<*>) {
-            return io.mgfirefox.data.bool.Boolean.FALSE
+            return Boolean.FALSE
         }
 
         if (count != other.count) {
-            return io.mgfirefox.data.bool.Boolean.FALSE
+            return Boolean.FALSE
         }
 
-        return io.mgfirefox.data.bool.Boolean.TRUE
+        return Boolean.TRUE
     }
 
     override fun equals(other: Any?): KBoolean {
@@ -47,8 +48,8 @@ internal object EmptySet : ReadOnlySet<Nothing> {
         return getHashCode().unwrapInteger32()
     }
 
-    override fun isContaining(element: Nothing): io.mgfirefox.data.bool.Boolean {
-        return io.mgfirefox.data.bool.Boolean.FALSE
+    override fun isContaining(element: Nothing): Boolean {
+        return Boolean.FALSE
     }
 
     override fun getIterator(): ReadOnlySetIterator<Nothing> {
@@ -80,8 +81,8 @@ internal object EmptySet : ReadOnlySet<Nothing> {
     }
 
     private object Iterator : ReadOnlySetIterator<Nothing> {
-        override val hasNext: io.mgfirefox.data.bool.Boolean
-            get() = io.mgfirefox.data.bool.Boolean.FALSE
+        override val hasNext: Boolean
+            get() = Boolean.FALSE
 
         override fun getNext(): Nothing {
             throw EmptyElementException()
