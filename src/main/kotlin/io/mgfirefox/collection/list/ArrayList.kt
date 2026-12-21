@@ -58,7 +58,6 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
                     return Boolean.FALSE
                 }
             }
-
             is RandomAccess -> {
                 if (!equalsRandomAccessList(other).unwrapBoolean()) {
                     return Boolean.FALSE
