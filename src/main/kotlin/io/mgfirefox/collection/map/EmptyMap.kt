@@ -21,10 +21,13 @@ import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.utility.hash.HashCodeBuilder
 
 internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
-    override val count: Integer32 = Integer32.U0
+    override val count: Integer32
+        get() = Integer32.U0
 
-    override val keys: ReadOnlySet<Any?> = Set.EMPTY
-    override val values: ReadOnlyCollection<Nothing> = Array.EMPTY
+    override val keys: ReadOnlySet<Any?>
+        get() = Set.EMPTY
+    override val values: ReadOnlyCollection<Nothing>
+        get() = Array.EMPTY
 
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {

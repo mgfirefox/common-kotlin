@@ -6,8 +6,10 @@ import io.mgfirefox.data.string.utf.Utf16String
 abstract class Exception(
     final override val utf16Message: Utf16String, final override val innerCause: Throwable?
 ) : KException(), Throwable {
-    final override val message: KUtf16String = utf16Message.unwrapUtf16String()
-    final override val cause: KThrowable? = innerCause?.unwrapThrowable()
+    final override val message: KUtf16String
+        get() = utf16Message.unwrapUtf16String()
+    final override val cause: KThrowable?
+        get() = innerCause?.unwrapThrowable()
 
     constructor(utf16Message: Utf16String) : this(utf16Message, null)
 
