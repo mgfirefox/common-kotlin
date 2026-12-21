@@ -76,7 +76,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
     private fun buildHashCode(builder: HashCodeBuilder) {
         val iterator: SetIterator<ElementT> = getIterator()
-        while (iterator.hasNext.unwrapBoolean()) {
+        while (iterator.hasNext == Boolean.TRUE) {
             val element: ElementT = iterator.getNext()
 
             builder.add(element)
@@ -180,7 +180,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     private inner class Iterator(private val iterator: KCCollectionIterator<ElementT>) :
         SetIterator<ElementT> {
         private val isCursorValid: Boolean
-            get() = Boolean.of(isStarted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
+            get() = Boolean.of(isStarted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
 
         private var isStarted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
@@ -189,7 +189,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
             get() = Boolean.of(iterator.hasNext())
 
         override fun getNext(): ElementT {
-            if (!hasNext.unwrapBoolean()) {
+            if (!hasNext == Boolean.TRUE) {
                 throw EmptyElementException()
             }
 
@@ -206,7 +206,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         }
 
         override fun remove() {
-            if (!isCursorValid.unwrapBoolean()) {
+            if (!isCursorValid == Boolean.TRUE) {
                 throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 

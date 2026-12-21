@@ -65,7 +65,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             }
 
             else -> {
-                if (!equalsArray(other).unwrapBoolean()) {
+                if (!equalsArray(other) == Boolean.TRUE) {
                     return Boolean.FALSE
                 }
             }
@@ -214,7 +214,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             get() = Boolean.of(cursor > Integer32.U0)
 
         override fun set(element: ElementT) {
-            if (!isCursorValid.unwrapBoolean()) {
+            if (!isCursorValid == Boolean.TRUE) {
                 throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 
@@ -240,7 +240,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             }
 
         override fun getNext(): ElementT {
-            if (!hasNext.unwrapBoolean()) {
+            if (!hasNext == Boolean.TRUE) {
                 throw EmptyElementException()
             }
 
@@ -252,7 +252,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun getPrevious(): ElementT {
-            if (!hasPrevious.unwrapBoolean()) {
+            if (!hasPrevious == Boolean.TRUE) {
                 throw EmptyElementException()
             }
 
@@ -355,7 +355,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             }
 
             override fun forEachRemaining(action: Consumer<in ElementT>) {
-                while (this@Iterator.hasNext.unwrapBoolean()) {
+                while (this@Iterator.hasNext == Boolean.TRUE) {
                     val element: ElementT = getNext()
 
                     action.accept(element)
@@ -497,7 +497,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun indexOf(element: ElementT): KInteger32 {
             val index: Optional<Integer32> = getIndexOf(element)
-            if (!index.hasValue.unwrapBoolean()) {
+            if (!index.hasValue == Boolean.TRUE) {
                 return -1
             }
 
@@ -506,7 +506,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun lastIndexOf(element: ElementT): KInteger32 {
             val index: Optional<Integer32> = getLastIndexOf(element)
-            if (!index.hasValue.unwrapBoolean()) {
+            if (!index.hasValue == Boolean.TRUE) {
                 return -1
             }
 
