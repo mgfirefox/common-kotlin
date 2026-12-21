@@ -4,20 +4,20 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.KRuntimeException
 import io.mgfirefox.exception.KThrowable
 
-class CursorNotValidException : IteratorException {
+class StateNotValidException : IteratorException {
     constructor(utf16Message: Utf16String) : super(utf16Message)
 
-    constructor(cursorNotValidException: KCursorNotValidException) : super(cursorNotValidException)
+    constructor(stateNotValidException: KStateNotValidException) : super(stateNotValidException)
 
     override fun unwrapThrowable(): KThrowable {
         return unwrapRuntimeException()
     }
 
     override fun unwrapRuntimeException(): KRuntimeException {
-        return unwrapCursorNotValidException()
+        return unwrapStateNotValidException()
     }
 
-    fun unwrapCursorNotValidException(): KCursorNotValidException {
-        return KCursorNotValidException(utf16Message.unwrapUtf16String())
+    fun unwrapStateNotValidException(): KStateNotValidException {
+        return KStateNotValidException(utf16Message.unwrapUtf16String())
     }
 }

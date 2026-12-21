@@ -25,8 +25,8 @@ import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.CursorNotValidException
 import io.mgfirefox.exception.iterator.EmptyElementException
+import io.mgfirefox.exception.iterator.StateNotValidException
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.wrapPredicate
@@ -282,7 +282,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw CursorNotValidException(Utf16String.of(
+                throw StateNotValidException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 
@@ -331,8 +331,8 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             override fun remove() {
                 try {
                     this@Iterator.remove()
-                } catch (e: CursorNotValidException) {
-                    throw e.unwrapCursorNotValidException()
+                } catch (e: StateNotValidException) {
+                    throw e.unwrapStateNotValidException()
                 }
             }
 

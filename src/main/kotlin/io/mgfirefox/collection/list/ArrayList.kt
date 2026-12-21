@@ -18,8 +18,8 @@ import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.CursorNotValidException
 import io.mgfirefox.exception.iterator.EmptyElementException
+import io.mgfirefox.exception.iterator.StateNotValidException
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
@@ -277,7 +277,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
         override fun set(element: ElementT) {
             if (!isCursorValid.unwrapBoolean()) {
-                throw CursorNotValidException(Utf16String.of(
+                throw StateNotValidException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext method must be called first"))
             }
 
@@ -350,7 +350,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw CursorNotValidException(Utf16String.of(
+                throw StateNotValidException(Utf16String.of(
                     "Iterator cursor is not valid. Reason: getNext or getPrevious method must be called first"))
             }
 
@@ -406,8 +406,8 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
             override fun set(element: ElementT) {
                 try {
                     return this@Iterator.set(element)
-                } catch (e: CursorNotValidException) {
-                    throw e.unwrapCursorNotValidException()
+                } catch (e: StateNotValidException) {
+                    throw e.unwrapStateNotValidException()
                 }
             }
 
@@ -450,8 +450,8 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
             override fun remove() {
                 try {
                     this@Iterator.remove()
-                } catch (e: CursorNotValidException) {
-                    throw e.unwrapCursorNotValidException()
+                } catch (e: StateNotValidException) {
+                    throw e.unwrapStateNotValidException()
                 }
             }
 
