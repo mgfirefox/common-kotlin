@@ -76,7 +76,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
     private fun buildHashCode(builder: HashCodeBuilder) {
         val iterator: SetIterator<ElementT> = getIterator()
-        while (iterator.hasNext().unwrapBoolean()) {
+        while (iterator.hasNext.unwrapBoolean()) {
             val element: ElementT = iterator.getNext()
 
             builder.add(element)
@@ -185,12 +185,11 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         private var isStarted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
 
-        override fun hasNext(): Boolean {
-            return Boolean.of(iterator.hasNext())
-        }
+        override val hasNext: Boolean
+            get() = Boolean.of(iterator.hasNext())
 
         override fun getNext(): ElementT {
-            if (!hasNext().unwrapBoolean()) {
+            if (!hasNext.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -208,8 +207,7 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw StateNotValidException(Utf16String.of(
-                    "Iterator cursor is not valid. Reason: getNext method must be called first"))
+                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 
             iterator.remove()

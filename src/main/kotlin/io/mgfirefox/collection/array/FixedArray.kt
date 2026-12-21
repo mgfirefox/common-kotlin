@@ -215,31 +215,32 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
 
         override fun set(element: ElementT) {
             if (!isCursorValid.unwrapBoolean()) {
-                throw StateNotValidException(Utf16String.of(
-                    "Iterator cursor is not valid. Reason: getNext method must be called first"))
+                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 
             this@FixedArray[cursor - Integer32.P1] = element
         }
 
-        override fun hasNext(): Boolean {
-            if (cursor >= count) {
-                return Boolean.FALSE
+        override val hasNext: Boolean
+            get() {
+                if (cursor >= count) {
+                    return Boolean.FALSE
+                }
+
+                return Boolean.TRUE
             }
 
-            return Boolean.TRUE
-        }
+        override val hasPrevious: Boolean
+            get() {
+                if (cursor <= Integer32.U0) {
+                    return Boolean.FALSE
+                }
 
-        override fun hasPrevious(): Boolean {
-            if (cursor <= Integer32.U0) {
-                return Boolean.FALSE
+                return Boolean.TRUE
             }
-
-            return Boolean.TRUE
-        }
 
         override fun getNext(): ElementT {
-            if (!hasNext().unwrapBoolean()) {
+            if (!hasNext.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -251,7 +252,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
         }
 
         override fun getPrevious(): ElementT {
-            if (!hasPrevious().unwrapBoolean()) {
+            if (!hasPrevious.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -314,11 +315,11 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             }
 
             override fun hasNext(): KBoolean {
-                return this@Iterator.hasNext().unwrapBoolean()
+                return this@Iterator.hasNext.unwrapBoolean()
             }
 
             override fun hasPrevious(): KBoolean {
-                return this@Iterator.hasNext().unwrapBoolean()
+                return this@Iterator.hasNext.unwrapBoolean()
             }
 
             override fun next(): ElementT {
@@ -354,7 +355,7 @@ class FixedArray<ElementT> private constructor(private val data: ObjectArray<Ele
             }
 
             override fun forEachRemaining(action: Consumer<in ElementT>) {
-                while (this@Iterator.hasNext().unwrapBoolean()) {
+                while (this@Iterator.hasNext.unwrapBoolean()) {
                     val element: ElementT = getNext()
 
                     action.accept(element)

@@ -5,7 +5,8 @@ import io.mgfirefox.exception.KRuntimeException
 import io.mgfirefox.exception.KThrowable
 
 class StateNotValidException : IteratorException {
-    constructor(utf16Message: Utf16String) : super(utf16Message)
+    constructor(reason: Utf16String) : super(
+        Utf16String.of("Iterator state is not valid. Reason: $reason"))
 
     constructor(stateNotValidException: KStateNotValidException) : super(stateNotValidException)
 

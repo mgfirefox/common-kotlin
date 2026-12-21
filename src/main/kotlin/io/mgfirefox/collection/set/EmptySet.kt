@@ -80,9 +80,8 @@ internal object EmptySet : ReadOnlySet<Nothing> {
     }
 
     private object Iterator : ReadOnlySetIterator<Nothing> {
-        override fun hasNext(): io.mgfirefox.data.bool.Boolean {
-            return io.mgfirefox.data.bool.Boolean.FALSE
-        }
+        override val hasNext: io.mgfirefox.data.bool.Boolean
+            get() = io.mgfirefox.data.bool.Boolean.FALSE
 
         override fun getNext(): Nothing {
             throw EmptyElementException()

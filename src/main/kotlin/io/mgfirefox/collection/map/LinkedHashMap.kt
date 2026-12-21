@@ -99,7 +99,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
     private fun buildHashCode(builder: HashCodeBuilder) {
         val iterator: MapIterator<KeyT, ValueT> = getIterator()
-        while (iterator.hasNext().unwrapBoolean()) {
+        while (iterator.hasNext.unwrapBoolean()) {
             val element: Pair<KeyT, ValueT> = iterator.getNext()
 
             builder.add(element)
@@ -259,12 +259,11 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         private var isStarted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
 
-        override fun hasNext(): Boolean {
-            return Boolean.of(iterator.hasNext())
-        }
+        override val hasNext: Boolean
+            get() = Boolean.of(iterator.hasNext())
 
         override fun getNext(): Pair<KeyT, ValueT> {
-            if (!hasNext().unwrapBoolean()) {
+            if (!hasNext.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -282,8 +281,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw StateNotValidException(Utf16String.of(
-                    "Iterator cursor is not valid. Reason: getNext method must be called first"))
+                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 
             iterator.remove()
@@ -317,7 +315,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         private inner class Wrapper : KCCollectionIterator<Pair<KeyT, ValueT>> {
             override fun hasNext(): KBoolean {
-                return this@Iterator.hasNext().unwrapBoolean()
+                return this@Iterator.hasNext.unwrapBoolean()
             }
 
             override fun next(): Pair<KeyT, ValueT> {
@@ -337,7 +335,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             }
 
             override fun forEachRemaining(action: Consumer<in Pair<KeyT, ValueT>>) {
-                while (this@Iterator.hasNext().unwrapBoolean()) {
+                while (this@Iterator.hasNext.unwrapBoolean()) {
                     val element: Pair<KeyT, ValueT> = getNext()
 
                     action.accept(element)
@@ -382,7 +380,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         private fun buildHashCode(builder: HashCodeBuilder) {
             val iterator: ReadOnlySetIterator<KeyT> = getIterator()
-            while (iterator.hasNext().unwrapBoolean()) {
+            while (iterator.hasNext.unwrapBoolean()) {
                 val element: KeyT = iterator.getNext()
 
                 builder.add(element)
@@ -427,12 +425,11 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         private inner class Iterator(private val iterator: KCCollectionIterator<KeyT>) :
             ReadOnlySetIterator<KeyT> {
-            override fun hasNext(): Boolean {
-                return Boolean.of(iterator.hasNext())
-            }
+            override val hasNext: Boolean
+                get() = Boolean.of(iterator.hasNext())
 
             override fun getNext(): KeyT {
-                if (!hasNext().unwrapBoolean()) {
+                if (!hasNext.unwrapBoolean()) {
                     throw EmptyElementException()
                 }
 
@@ -487,7 +484,7 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         private fun buildHashCode(builder: HashCodeBuilder) {
             val iterator: ReadOnlyCollectionIterator<ValueT> = getIterator()
-            while (iterator.hasNext().unwrapBoolean()) {
+            while (iterator.hasNext.unwrapBoolean()) {
                 val element: ValueT = iterator.getNext()
 
                 builder.add(element)
@@ -528,12 +525,11 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
         private inner class Iterator(private val iterator: KCCollectionIterator<ValueT>) :
             ReadOnlyCollectionIterator<ValueT> {
-            override fun hasNext(): Boolean {
-                return Boolean.of(iterator.hasNext())
-            }
+            override val hasNext: Boolean
+                get() = Boolean.of(iterator.hasNext())
 
             override fun getNext(): ValueT {
-                if (!hasNext().unwrapBoolean()) {
+                if (!hasNext.unwrapBoolean()) {
                     throw EmptyElementException()
                 }
 

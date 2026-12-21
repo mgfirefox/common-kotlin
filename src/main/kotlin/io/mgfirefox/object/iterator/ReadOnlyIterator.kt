@@ -3,7 +3,8 @@ package io.mgfirefox.`object`.iterator
 import io.mgfirefox.data.bool.Boolean
 
 interface ReadOnlyIterator<out ElementT> {
-    fun hasNext(): Boolean
+    val hasNext: Boolean
+
     fun getNext(): ElementT
 
     fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT>

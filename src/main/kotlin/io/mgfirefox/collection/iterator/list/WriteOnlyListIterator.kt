@@ -5,9 +5,9 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
 
 interface WriteOnlyListIterator<in ElementT> : WriteOnlyCollectionIterator<ElementT> {
-    fun set(element: ElementT)
+    val hasPrevious: Boolean
 
-    fun hasPrevious(): Boolean
+    fun set(element: ElementT)
 
     fun getNextIndex(): Integer32
     fun getPreviousIndex(): Integer32

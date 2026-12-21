@@ -106,9 +106,8 @@ internal object EmptyMap : ReadOnlyMap<Any?, Nothing> {
     }
 
     private object Iterator : ReadOnlyMapIterator<Any?, Nothing> {
-        override fun hasNext(): Boolean {
-            return Boolean.FALSE
-        }
+        override val hasNext: Boolean
+            get() = Boolean.FALSE
 
         override fun getNext(): Pair<Any?, Nothing> {
             throw EmptyElementException()

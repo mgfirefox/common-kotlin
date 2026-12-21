@@ -97,13 +97,11 @@ internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
     }
 
     private object Iterator : ReadOnlyListIterator<Nothing> {
-        override fun hasNext(): Boolean {
-            return Boolean.FALSE
-        }
+        override val hasNext: Boolean
+            get() = Boolean.FALSE
 
-        override fun hasPrevious(): Boolean {
-            return Boolean.FALSE
-        }
+        override val hasPrevious: Boolean
+            get() = Boolean.FALSE
 
         override fun getNext(): Nothing {
             throw EmptyElementException()

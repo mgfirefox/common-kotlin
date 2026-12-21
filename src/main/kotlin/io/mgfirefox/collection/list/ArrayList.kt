@@ -269,38 +269,39 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         private var cursor: Integer32 = Integer32.U0
         private val isCursorValid: Boolean
             get() = Boolean.of(
-                hasPrevious().unwrapBoolean() && !isElementInserted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
+                hasPrevious.unwrapBoolean() && !isElementInserted.unwrapBoolean() && !isElementRemoved.unwrapBoolean())
 
         private var isElementInserted: Boolean = Boolean.FALSE
         private var isElementRemoved: Boolean = Boolean.FALSE
 
         override fun set(element: ElementT) {
             if (!isCursorValid.unwrapBoolean()) {
-                throw StateNotValidException(Utf16String.of(
-                    "Iterator cursor is not valid. Reason: getNext method must be called first"))
+                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
             }
 
             this@ArrayList[cursor - Integer32.P1] = element
         }
 
-        override fun hasNext(): Boolean {
-            if (cursor >= count) {
-                return Boolean.FALSE
+        override val hasNext: Boolean
+            get() {
+                if (cursor >= count) {
+                    return Boolean.FALSE
+                }
+
+                return Boolean.TRUE
             }
 
-            return Boolean.TRUE
-        }
+        override val hasPrevious: Boolean
+            get() {
+                if (cursor <= Integer32.U0) {
+                    return Boolean.FALSE
+                }
 
-        override fun hasPrevious(): Boolean {
-            if (cursor <= Integer32.U0) {
-                return Boolean.FALSE
+                return Boolean.TRUE
             }
-
-            return Boolean.TRUE
-        }
 
         override fun getNext(): ElementT {
-            if (!hasNext().unwrapBoolean()) {
+            if (!hasNext.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -314,7 +315,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         }
 
         override fun getPrevious(): ElementT {
-            if (!hasPrevious().unwrapBoolean()) {
+            if (!hasPrevious.unwrapBoolean()) {
                 throw EmptyElementException()
             }
 
@@ -349,8 +350,8 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
 
         override fun remove() {
             if (!isCursorValid.unwrapBoolean()) {
-                throw StateNotValidException(Utf16String.of(
-                    "Iterator cursor is not valid. Reason: getNext or getPrevious method must be called first"))
+                throw StateNotValidException(
+                    Utf16String.of("getNext or getPrevious method must be called first"))
             }
 
             cursor--
@@ -411,11 +412,11 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
             }
 
             override fun hasNext(): KBoolean {
-                return this@Iterator.hasNext().unwrapBoolean()
+                return this@Iterator.hasNext.unwrapBoolean()
             }
 
             override fun hasPrevious(): KBoolean {
-                return this@Iterator.hasNext().unwrapBoolean()
+                return this@Iterator.hasNext.unwrapBoolean()
             }
 
             override fun next(): ElementT {
@@ -455,7 +456,7 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
             }
 
             override fun forEachRemaining(action: Consumer<in ElementT>) {
-                while (this@Iterator.hasNext().unwrapBoolean()) {
+                while (this@Iterator.hasNext.unwrapBoolean()) {
                     val element: ElementT = getNext()
 
                     action.accept(element)
