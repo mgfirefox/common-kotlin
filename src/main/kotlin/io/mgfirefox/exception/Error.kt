@@ -16,5 +16,9 @@ abstract class Error(
     constructor(error: KError) : this(Utf16String.of(error.message ?: ""),
         error.cause?.let { Throwable.of(it) })
 
+    final override fun unwrapThrowable(): KThrowable {
+        return unwrapError()
+    }
+
     abstract fun unwrapError(): KError
 }

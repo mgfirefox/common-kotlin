@@ -3,7 +3,6 @@ package io.mgfirefox.exception.valid.argument.index
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.KRuntimeException
-import io.mgfirefox.exception.KThrowable
 import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
 
 class IndexNotValidException(
@@ -13,15 +12,11 @@ class IndexNotValidException(
     constructor(index: Integer32, maxValidIndexExclusive: Integer32) : this(index, Integer32.U0,
         maxValidIndexExclusive)
 
-    override fun unwrapThrowable(): KThrowable {
-        return unwrapRuntimeException()
-    }
-
     override fun unwrapRuntimeException(): KRuntimeException {
-        return unwrapArgumentNotValidException()
+        return unwrapIndexNotValidException()
     }
 
     fun unwrapIndexNotValidException(): KIndexNotValidException {
-        return KIndexNotValidException(message)
+        return KIndexNotValidException(utf16Message.unwrapUtf16String())
     }
 }

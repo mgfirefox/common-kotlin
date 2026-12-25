@@ -17,7 +17,7 @@ interface Map<KeyT, ValueT> : Collection<Pair<KeyT, ValueT>>, KeyAccessor<KeyT, 
     fun unwrapMap(): KCMap<KeyT, ValueT>
 
     companion object {
-        private val EMPTY: ReadOnlyMap<Any?, Nothing> = EmptyMap
+        private val EMPTY: ReadOnlyMap<Any?, Nothing> = EmptyMap.INSTANCE
 
         @JvmStatic
         fun <KeyT, ValueT> ofEmpty(): ReadOnlyMap<KeyT, ValueT> {

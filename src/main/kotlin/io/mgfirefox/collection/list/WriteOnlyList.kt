@@ -8,6 +8,7 @@ import io.mgfirefox.`object`.accessor.index.WriteOnlyIndexAccessor
 interface WriteOnlyList<ElementT> : WriteOnlyCollection<ElementT>,
     WriteOnlyIndexAccessor<ElementT> {
     override fun getIterator(): WriteOnlyListIterator<ElementT>
+    fun getIterator(index: Integer32): WriteOnlyListIterator<ElementT>
 
     fun insertAt(index: Integer32, element: ElementT)
     fun removeAt(index: Integer32): ElementT

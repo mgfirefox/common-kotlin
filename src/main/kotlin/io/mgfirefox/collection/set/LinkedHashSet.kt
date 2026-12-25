@@ -1,91 +1,21 @@
 package io.mgfirefox.collection.set
 
-import io.mgfirefox.collection.KCCollection
-import io.mgfirefox.collection.KCReadOnlyCollection
-import io.mgfirefox.collection.KCWriteOnlyCollection
 import io.mgfirefox.collection.iterator.KCCollectionIterator
-import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
-import io.mgfirefox.collection.iterator.KCWriteOnlyCollectionIterator
 import io.mgfirefox.collection.iterator.set.SetIterator
 import io.mgfirefox.data.bool.Boolean
-import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.data.number.KInteger32
-import io.mgfirefox.data.string.utf.KUtf16String
-import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementException
-import io.mgfirefox.exception.iterator.StateNotValidException
-import io.mgfirefox.`object`.iterable.KCIterable
-import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
-import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
+import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.`object`.iterator.KCIterator
-import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
-import io.mgfirefox.`object`.iterator.KCWriteOnlyIterator
 import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.utility.hash.HashCodeBuilder
 
 class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
-    Set<ElementT> {
-    constructor(capacity: Integer32) : this(KCLinkedHashSet(capacity.unwrapInteger32()))
-
-    constructor(set: KCReadOnlySet<ElementT>) : this(KCLinkedHashSet(set))
-
+    AbstractSet<ElementT>() {
     override val count: Integer32
         get() = Integer32.of(linkedHashSet.size)
 
-    override fun isEqualTo(other: Any?): Boolean {
-        if (this === other) {
-            return Boolean.TRUE
-        }
+    constructor(capacity: Integer32) : this(KCLinkedHashSet(capacity.unwrapInteger32()))
 
-        if (other !is ReadOnlySet<*>) {
-            return Boolean.FALSE
-        }
-
-        when (other) {
-            is LinkedHashSet<*> -> {
-                if (linkedHashSet != other.linkedHashSet) {
-                    return Boolean.FALSE
-                }
-            }
-
-            else -> {
-                if (linkedHashSet != other.unwrapReadOnlySet()) {
-                    return Boolean.FALSE
-                }
-            }
-        }
-
-        return Boolean.TRUE
-    }
-
-    override fun equals(other: Any?): KBoolean {
-        return isEqualTo(other).unwrapBoolean()
-    }
-
-    override fun getHashCode(): Integer32 {
-        val builder = HashCodeBuilder()
-
-        buildHashCode(builder)
-
-        val hashCode = builder.build()
-
-        return hashCode
-    }
-
-    private fun buildHashCode(builder: HashCodeBuilder) {
-        val iterator: SetIterator<ElementT> = getIterator()
-        while (iterator.hasNext == Boolean.TRUE) {
-            val element: ElementT = iterator.getNext()
-
-            builder.add(element)
-        }
-    }
-
-    override fun hashCode(): KInteger32 {
-        return getHashCode().unwrapInteger32()
-    }
+    constructor(set: KCReadOnlySet<ElementT>) : this(KCLinkedHashSet(set))
 
     override fun isContaining(element: ElementT): Boolean {
         return Boolean.of(element in linkedHashSet)
@@ -95,10 +25,6 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         val iterator = Iterator(linkedHashSet.iterator())
 
         return iterator
-    }
-
-    override fun add(element: ElementT) {
-        insert(element)
     }
 
     override fun insert(element: ElementT): Boolean {
@@ -111,54 +37,8 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
         return Boolean.of(linkedHashSet.remove(element))
     }
 
-    override fun clear() {
-        linkedHashSet.clear()
-    }
-
-    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ElementT> {
-        return unwrapIterable()
-    }
-
-    override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
-        return unwrapIterable()
-    }
-
-    override fun unwrapIterable(): KCIterable<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapWriteOnlyCollection(): KCWriteOnlyCollection<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapCollection(): KCCollection<ElementT> {
-        return unwrapSet()
-    }
-
-    override fun unwrapReadOnlySet(): KCReadOnlySet<ElementT> {
-        return unwrapSet()
-    }
-
-    override fun unwrapWriteOnlySet(): KCWriteOnlySet<ElementT> {
-        return unwrapSet()
-    }
-
     override fun unwrapSet(): KCSet<ElementT> {
-        return linkedHashSet
-    }
-
-    override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(linkedHashSet.toString())
-
-        return utf16String
-    }
-
-    override fun toString(): KUtf16String {
-        return toUtf16String().unwrapUtf16String()
+        return Wrapper()
     }
 
     companion object {
@@ -178,65 +58,27 @@ class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<Element
     }
 
     private inner class Iterator(private val iterator: KCCollectionIterator<ElementT>) :
-        SetIterator<ElementT> {
-        private val isCursorValid: Boolean
-            get() = Boolean.of(isStarted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
-
-        private var isStarted: Boolean = Boolean.FALSE
-        private var isElementRemoved: Boolean = Boolean.FALSE
-
-        override val hasNext: Boolean
-            get() = Boolean.of(iterator.hasNext())
-
-        override fun getNext(): ElementT {
-            if (!hasNext == Boolean.TRUE) {
-                throw EmptyElementException()
-            }
-
-            val nextElement = iterator.next()
-
-            isStarted = Boolean.TRUE
-            isElementRemoved = Boolean.FALSE
-
-            return nextElement
+        AbstractSet<ElementT>.Iterator() {
+        override fun unwrapCollectionIterator(): KCCollectionIterator<ElementT> {
+            return Wrapper()
         }
 
-        override fun moveToNext() {
-            getNext()
+        override fun onNextRetrieved(): Optional<ElementT> {
+            super.onNextRetrieved()
+
+            val nextElement: ElementT = iterator.next()
+
+            return Optional.of(nextElement)
         }
 
-        override fun remove() {
-            if (!isCursorValid == Boolean.TRUE) {
-                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
-            }
+        override fun onCurrentRemoved() {
+            super.onCurrentRemoved()
 
             iterator.remove()
-
-            isElementRemoved = Boolean.TRUE
         }
 
-        override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT> {
-            return unwrapIterator()
-        }
-
-        override fun unwrapWriteOnlyIterator(): KCWriteOnlyIterator<ElementT> {
-            return unwrapIterator()
-        }
-
-        override fun unwrapIterator(): KCIterator<ElementT> {
-            return unwrapCollectionIterator()
-        }
-
-        override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ElementT> {
-            return unwrapCollectionIterator()
-        }
-
-        override fun unwrapWriteOnlyCollectionIterator(): KCWriteOnlyCollectionIterator<ElementT> {
-            return unwrapCollectionIterator()
-        }
-
-        override fun unwrapCollectionIterator(): KCCollectionIterator<ElementT> {
-            return iterator
-        }
+        private inner class Wrapper : AbstractSet<ElementT>.Iterator.Wrapper()
     }
+
+    private inner class Wrapper : AbstractSet<ElementT>.Wrapper()
 }

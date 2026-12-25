@@ -17,5 +17,9 @@ abstract class RuntimeException(
         Utf16String.of(runtimeException.message ?: ""),
         runtimeException.cause?.let { Throwable.of(it) })
 
+    final override fun unwrapThrowable(): KThrowable {
+        return unwrapRuntimeException()
+    }
+
     abstract fun unwrapRuntimeException(): KRuntimeException
 }

@@ -1,136 +1,42 @@
 package io.mgfirefox.collection.list
 
-import io.mgfirefox.collection.KCReadOnlyCollection
-import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
 import io.mgfirefox.collection.iterator.list.KCReadOnlyListIterator
 import io.mgfirefox.collection.iterator.list.ReadOnlyListIterator
-import io.mgfirefox.data.bool.Boolean
-import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.data.number.KInteger32
-import io.mgfirefox.data.optional.Optional
-import io.mgfirefox.data.string.utf.KUtf16String
-import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementException
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
-import io.mgfirefox.marker.collection.RandomAccess
-import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
-import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
-import io.mgfirefox.utility.hash.HashCodeBuilder
+import io.mgfirefox.utility.validation.validateIndexForInsert
 
-internal object EmptyList : ReadOnlyList<Nothing>, RandomAccess {
-    override val count: Integer32
-        get() = Integer32.U0
-
-    override fun isEqualTo(other: Any?): Boolean {
-        if (this === other) {
-            return Boolean.TRUE
-        }
-
-        if (other !is ReadOnlyList<*>) {
-            return Boolean.FALSE
-        }
-
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        return Boolean.TRUE
-    }
-
-    override fun equals(other: Any?): KBoolean {
-        return isEqualTo(other).unwrapBoolean()
-    }
-
-    override fun getHashCode(): Integer32 {
-        val hashCode = HashCodeBuilder.INITIAL_VALUE
-
-        return hashCode
-    }
-
-    override fun hashCode(): KInteger32 {
-        return getHashCode().unwrapInteger32()
-    }
-
-    override fun get(index: Integer32): Nothing {
-        throw IndexNotValidException(index, count)
-    }
-
-    override fun isContaining(element: Nothing): Boolean {
-        return Boolean.FALSE
-    }
-
+internal class EmptyList private constructor() : AbstractEmptyList<Nothing>() {
     override fun getIterator(): ReadOnlyListIterator<Nothing> {
-        return Iterator
+        return ITERATOR
     }
 
-    override fun getIndexOf(element: Nothing): Optional<Integer32> {
-        return Optional.EMPTY
-    }
+    override fun getIterator(index: Integer32): ReadOnlyListIterator<Nothing> {
+        validateIndexForInsert(index, count)
 
-    override fun getLastIndexOf(element: Nothing): Optional<Integer32> {
-        return Optional.EMPTY
-    }
-
-    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<Nothing> {
-        return unwrapReadOnlyCollection()
-    }
-
-    override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<Nothing> {
-        return unwrapReadOnlyList()
+        return ITERATOR
     }
 
     override fun unwrapReadOnlyList(): KCReadOnlyList<Nothing> {
-        val list = emptyList<Nothing>()
-
-        return list
+        return WRAPPER
     }
 
-    override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of("[]")
+    companion object {
+        @JvmField
+        internal val INSTANCE: EmptyList = EmptyList()
 
-        return utf16String
+        private val ITERATOR: Iterator = INSTANCE.Iterator()
+        private val ITERATOR_WRAPPER: Iterator.Wrapper = ITERATOR.Wrapper()
+
+        private val WRAPPER: Wrapper = INSTANCE.Wrapper()
     }
 
-    override fun toString(): KUtf16String {
-        return toUtf16String().unwrapUtf16String()
-    }
-
-    private object Iterator : ReadOnlyListIterator<Nothing> {
-        override val hasNext: Boolean
-            get() = Boolean.FALSE
-
-        override val hasPrevious: Boolean
-            get() = Boolean.FALSE
-
-        override fun getNext(): Nothing {
-            throw EmptyElementException()
-        }
-
-        override fun getPrevious(): Nothing {
-            throw EmptyElementException()
-        }
-
-        override fun getNextIndex(): Integer32 {
-            return Integer32.U0
-        }
-
-        override fun getPreviousIndex(): Integer32 {
-            return Integer32.M1
-        }
-
-        override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<Nothing> {
-            return unwrapReadOnlyCollectionIterator()
-        }
-
-        override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<Nothing> {
-            return unwrapReadOnlyListIterator()
-        }
-
+    private inner class Iterator : AbstractEmptyList<Nothing>.Iterator() {
         override fun unwrapReadOnlyListIterator(): KCReadOnlyListIterator<Nothing> {
-            val iterator = unwrapReadOnlyList().listIterator()
-
-            return iterator
+            return ITERATOR_WRAPPER
         }
+
+        inner class Wrapper : AbstractEmptyList<Nothing>.Iterator.Wrapper()
     }
+
+    private inner class Wrapper : AbstractEmptyList<Nothing>.Wrapper()
 }

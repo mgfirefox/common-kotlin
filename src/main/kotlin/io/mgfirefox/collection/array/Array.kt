@@ -1,17 +1,19 @@
 package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.iterator.array.ArrayIterator
+import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
 
 interface Array<ElementT> : Iterable<ElementT>, IndexAccessor<ElementT>, ReadOnlyArray<ElementT>,
     WriteOnlyArray<ElementT> {
     override fun getIterator(): ArrayIterator<ElementT>
+    override fun getIterator(index: Integer32): ArrayIterator<ElementT>
 
     fun unwrapArray(): KCArray<ElementT>
 
     companion object {
         @JvmField
-        val EMPTY: ReadOnlyArray<Nothing> = EmptyArray
+        val EMPTY: ReadOnlyArray<Nothing> = EmptyArray.INSTANCE
 
         @JvmStatic
         fun <ElementT> ofEmpty(): ReadOnlyArray<ElementT> {

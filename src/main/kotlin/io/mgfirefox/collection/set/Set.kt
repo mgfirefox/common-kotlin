@@ -10,7 +10,7 @@ interface Set<ElementT> : Collection<ElementT>, ReadOnlySet<ElementT>, WriteOnly
 
     companion object {
         @JvmField
-        val EMPTY: ReadOnlySet<Nothing> = EmptySet
+        val EMPTY: ReadOnlySet<Nothing> = EmptySet.INSTANCE
 
         @JvmStatic
         fun <ElementT> ofEmpty(): ReadOnlySet<ElementT> {

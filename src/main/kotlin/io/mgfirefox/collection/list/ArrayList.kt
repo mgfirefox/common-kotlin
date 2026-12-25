@@ -1,145 +1,21 @@
 package io.mgfirefox.collection.list
 
-import io.mgfirefox.collection.KCCollection
-import io.mgfirefox.collection.KCReadOnlyCollection
-import io.mgfirefox.collection.KCWriteOnlyCollection
-import io.mgfirefox.collection.iterator.KCCollectionIterator
-import io.mgfirefox.collection.iterator.KCReadOnlyCollectionIterator
-import io.mgfirefox.collection.iterator.KCWriteOnlyCollectionIterator
 import io.mgfirefox.collection.iterator.list.KCListIterator
-import io.mgfirefox.collection.iterator.list.KCReadOnlyListIterator
-import io.mgfirefox.collection.iterator.list.KCWriteOnlyListIterator
 import io.mgfirefox.collection.iterator.list.ListIterator
-import io.mgfirefox.collection.iterator.list.ReadOnlyListIterator
-import io.mgfirefox.data.bool.Boolean
-import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.data.number.KInteger32
-import io.mgfirefox.data.optional.Optional
-import io.mgfirefox.data.string.utf.KUtf16String
-import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.iterator.EmptyElementException
-import io.mgfirefox.exception.iterator.StateNotValidException
-import io.mgfirefox.marker.collection.RandomAccess
-import io.mgfirefox.`object`.iterable.KCIterable
-import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
-import io.mgfirefox.`object`.iterable.KCWriteOnlyIterable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.`object`.iterator.KCIterator
-import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
-import io.mgfirefox.`object`.iterator.KCWriteOnlyIterator
 import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 import io.mgfirefox.utility.validation.validateIndexForInsert
-import java.util.function.Consumer
 
-class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<ElementT>,
-    RandomAccess {
-    constructor(capacity: Integer32) : this(KCArrayList(capacity.unwrapInteger32()))
-
-    constructor(list: KCReadOnlyList<ElementT>) : this(KCArrayList(list))
-
+class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) :
+    AbstractRandomAccessList<ElementT>() {
     override val count: Integer32
         get() = Integer32.of(arrayList.size)
 
-    override fun isEqualTo(other: Any?): Boolean {
-        if (this === other) {
-            return Boolean.TRUE
-        }
+    constructor(capacity: Integer32) : this(KCArrayList(capacity.unwrapInteger32()))
 
-        if (other !is ReadOnlyList<*>) {
-            return Boolean.FALSE
-        }
-
-        when (other) {
-            is ArrayList<*> -> {
-                if (arrayList != other.arrayList) {
-                    return Boolean.FALSE
-                }
-            }
-            is RandomAccess -> {
-                if (!equalsRandomAccessList(other) == Boolean.TRUE) {
-                    return Boolean.FALSE
-                }
-            }
-
-            else -> {
-                if (!equalsIterableList(other) == Boolean.TRUE) {
-                    return Boolean.FALSE
-                }
-            }
-        }
-
-        return Boolean.TRUE
-    }
-
-    private fun equalsRandomAccessList(other: ReadOnlyList<*>): Boolean {
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this@ArrayList[index32]
-            val otherElement: Any? = other[index32]
-
-            if (element != otherElement) {
-                return Boolean.FALSE
-            }
-        }
-
-        return Boolean.TRUE
-    }
-
-    private fun equalsIterableList(other: ReadOnlyList<*>): Boolean {
-        if (count != other.count) {
-            return Boolean.FALSE
-        }
-
-        val iterator: ReadOnlyListIterator<*> = other.getIterator()
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this@ArrayList[index32]
-            val otherElement: Any? = iterator.getNext()
-
-            if (element != otherElement) {
-                return Boolean.FALSE
-            }
-        }
-
-        return Boolean.TRUE
-    }
-
-    override fun equals(other: Any?): KBoolean {
-        return isEqualTo(other).unwrapBoolean()
-    }
-
-    override fun getHashCode(): Integer32 {
-        val builder = HashCodeBuilder()
-
-        buildHashCode(builder)
-
-        val hashCode = builder.build()
-
-        return hashCode
-    }
-
-    private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this[index32]
-
-            builder.add(element)
-        }
-    }
-
-    override fun hashCode(): KInteger32 {
-        return getHashCode().unwrapInteger32()
-    }
+    constructor(list: KCReadOnlyList<ElementT>) : this(KCArrayList(list))
 
     override fun get(index: Integer32): ElementT {
         validateIndex(index, count)
@@ -153,34 +29,14 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         arrayList[index.unwrapInteger32()] = element
     }
 
-    override fun isContaining(element: ElementT): Boolean {
-        return Boolean.of(element in arrayList)
-    }
-
     override fun getIterator(): ListIterator<ElementT> {
         return Iterator()
     }
 
-    override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(arrayList.indexOf(element))
-        if (index == Integer32.M1) {
-            return Optional.EMPTY
-        }
+    override fun getIterator(index: Integer32): ListIterator<ElementT> {
+        validateIndexForInsert(index, count)
 
-        return Optional.of(index)
-    }
-
-    override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        val index = Integer32.of(arrayList.lastIndexOf(element))
-        if (index == Integer32.M1) {
-            return Optional.EMPTY
-        }
-
-        return Optional.of(index)
-    }
-
-    override fun add(element: ElementT) {
-        arrayList.add(element)
+        return Iterator(index)
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
@@ -189,64 +45,14 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         arrayList.add(index.unwrapInteger32(), element)
     }
 
-    override fun remove(element: ElementT): Boolean {
-        return Boolean.of(arrayList.remove(element))
-    }
-
     override fun removeAt(index: Integer32): ElementT {
         validateIndex(index, count)
 
         return arrayList.removeAt(index.unwrapInteger32())
     }
 
-    override fun clear() {
-        arrayList.clear()
-    }
-
-    override fun unwrapReadOnlyIterable(): KCReadOnlyIterable<ElementT> {
-        return unwrapIterable()
-    }
-
-    override fun unwrapWriteOnlyIterable(): KCWriteOnlyIterable<ElementT> {
-        return unwrapIterable()
-    }
-
-    override fun unwrapIterable(): KCIterable<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapReadOnlyCollection(): KCReadOnlyCollection<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapWriteOnlyCollection(): KCWriteOnlyCollection<ElementT> {
-        return unwrapCollection()
-    }
-
-    override fun unwrapCollection(): KCCollection<ElementT> {
-        return unwrapList()
-    }
-
-    override fun unwrapReadOnlyList(): KCReadOnlyList<ElementT> {
-        return unwrapList()
-    }
-
-    override fun unwrapWriteOnlyList(): KCWriteOnlyList<ElementT> {
-        return unwrapList()
-    }
-
     override fun unwrapList(): KCList<ElementT> {
-        return arrayList
-    }
-
-    override fun toUtf16String(): Utf16String {
-        val utf16String = Utf16String.of(arrayList.toString())
-
-        return utf16String
-    }
-
-    override fun toString(): KUtf16String {
-        return toUtf16String().unwrapUtf16String()
+        return Wrapper()
     }
 
     companion object {
@@ -265,203 +71,17 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) : List<E
         }
     }
 
-    private inner class Iterator : ListIterator<ElementT> {
-        private var cursor: Integer32 = Integer32.U0
-        private val isCursorValid: Boolean
-            get() = Boolean.of(
-                hasPrevious == Boolean.TRUE && !isElementInserted == Boolean.TRUE && !isElementRemoved == Boolean.TRUE)
+    private inner class Iterator : AbstractRandomAccessList<ElementT>.Iterator {
+        constructor() : super()
 
-        private var isElementInserted: Boolean = Boolean.FALSE
-        private var isElementRemoved: Boolean = Boolean.FALSE
-
-        override fun set(element: ElementT) {
-            if (!isCursorValid == Boolean.TRUE) {
-                throw StateNotValidException(Utf16String.of("getNext method must be called first"))
-            }
-
-            this@ArrayList[cursor - Integer32.P1] = element
-        }
-
-        override val hasNext: Boolean
-            get() {
-                if (cursor >= count) {
-                    return Boolean.FALSE
-                }
-
-                return Boolean.TRUE
-            }
-
-        override val hasPrevious: Boolean
-            get() {
-                if (cursor <= Integer32.U0) {
-                    return Boolean.FALSE
-                }
-
-                return Boolean.TRUE
-            }
-
-        override fun getNext(): ElementT {
-            if (!hasNext == Boolean.TRUE) {
-                throw EmptyElementException()
-            }
-
-            val nextElement = this@ArrayList[cursor]
-
-            cursor++
-
-            resetFlags()
-
-            return nextElement
-        }
-
-        override fun getPrevious(): ElementT {
-            if (!hasPrevious == Boolean.TRUE) {
-                throw EmptyElementException()
-            }
-
-            cursor--
-
-            resetFlags()
-
-            return this@ArrayList[cursor]
-        }
-
-        override fun getNextIndex(): Integer32 {
-            return cursor
-        }
-
-        override fun getPreviousIndex(): Integer32 {
-            return cursor - Integer32.P1
-        }
-
-        override fun moveToNext() {
-            getNext()
-        }
-
-        override fun moveToPrevious() {
-            getPrevious()
-        }
-
-        override fun insert(element: ElementT) {
-            insertAt(cursor, element)
-
-            isElementInserted = Boolean.TRUE
-        }
-
-        override fun remove() {
-            if (!isCursorValid == Boolean.TRUE) {
-                throw StateNotValidException(
-                    Utf16String.of("getNext or getPrevious method must be called first"))
-            }
-
-            cursor--
-
-            removeAt(cursor)
-
-            isElementRemoved = Boolean.TRUE
-        }
-
-        override fun unwrapReadOnlyIterator(): KCReadOnlyIterator<ElementT> {
-            return unwrapIterator()
-        }
-
-        override fun unwrapWriteOnlyIterator(): KCWriteOnlyIterator<ElementT> {
-            return unwrapIterator()
-        }
-
-        override fun unwrapIterator(): KCIterator<ElementT> {
-            return unwrapListIterator()
-        }
-
-        override fun unwrapReadOnlyCollectionIterator(): KCReadOnlyCollectionIterator<ElementT> {
-            return unwrapCollectionIterator()
-        }
-
-        override fun unwrapWriteOnlyCollectionIterator(): KCWriteOnlyCollectionIterator<ElementT> {
-            return unwrapCollectionIterator()
-        }
-
-        override fun unwrapCollectionIterator(): KCCollectionIterator<ElementT> {
-            return unwrapListIterator()
-        }
-
-        override fun unwrapReadOnlyListIterator(): KCReadOnlyListIterator<ElementT> {
-            return unwrapListIterator()
-        }
-
-        override fun unwrapWriteOnlyListIterator(): KCWriteOnlyListIterator<ElementT> {
-            return unwrapListIterator()
-        }
+        constructor(index: Integer32) : super(index)
 
         override fun unwrapListIterator(): KCListIterator<ElementT> {
             return Wrapper()
         }
 
-        private fun resetFlags() {
-            isElementInserted = Boolean.FALSE
-            isElementRemoved = Boolean.FALSE
-        }
-
-        private inner class Wrapper : KCListIterator<ElementT> {
-            override fun set(element: ElementT) {
-                try {
-                    return this@Iterator.set(element)
-                } catch (e: StateNotValidException) {
-                    throw e.unwrapStateNotValidException()
-                }
-            }
-
-            override fun hasNext(): KBoolean {
-                return this@Iterator.hasNext.unwrapBoolean()
-            }
-
-            override fun hasPrevious(): KBoolean {
-                return this@Iterator.hasNext.unwrapBoolean()
-            }
-
-            override fun next(): ElementT {
-                try {
-                    return getNext()
-                } catch (e: EmptyElementException) {
-                    throw e.unwrapEmptyElementException()
-                }
-            }
-
-            override fun previous(): ElementT {
-                try {
-                    return getPrevious()
-                } catch (e: EmptyElementException) {
-                    throw e.unwrapEmptyElementException()
-                }
-            }
-
-            override fun nextIndex(): KInteger32 {
-                return getNextIndex().unwrapInteger32()
-            }
-
-            override fun previousIndex(): KInteger32 {
-                return getPreviousIndex().unwrapInteger32()
-            }
-
-            override fun add(element: ElementT) {
-                insert(element)
-            }
-
-            override fun remove() {
-                try {
-                    this@Iterator.remove()
-                } catch (e: StateNotValidException) {
-                    throw e.unwrapStateNotValidException()
-                }
-            }
-
-            override fun forEachRemaining(action: Consumer<in ElementT>) {
-                while (this@Iterator.hasNext == Boolean.TRUE) {
-                    val element: ElementT = getNext()
-
-                    action.accept(element)
-                }
-            }
-        }
+        private inner class Wrapper : AbstractRandomAccessList<ElementT>.Iterator.Wrapper()
     }
+
+    private inner class Wrapper : AbstractRandomAccessList<ElementT>.Wrapper()
 }

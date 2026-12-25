@@ -16,5 +16,9 @@ abstract class Exception(
     constructor(exception: KException) : this(Utf16String.of(exception.message ?: ""),
         exception.cause?.let { Throwable.of(it) })
 
+    final override fun unwrapThrowable(): KThrowable {
+        return unwrapException()
+    }
+
     abstract fun unwrapException(): KException
 }
