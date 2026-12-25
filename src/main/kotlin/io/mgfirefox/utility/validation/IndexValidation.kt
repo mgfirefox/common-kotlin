@@ -28,7 +28,7 @@ fun validateIndexForInsert(index: Integer32, minIndex: Integer32, maxIndex: Inte
             Utf16String.of("maxIndex must be more than minIndex ($minIndex)"))
     }
 
-    if (index !in minIndex..<maxIndex) {
+    if (index !in minIndex..maxIndex) {
         throw IndexNotValidException(index, minIndex, maxIndex)
     }
 }
