@@ -8,7 +8,7 @@ import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.equatable.Equatable
-import io.mgfirefox.`object`.logical.LogicalOperand
+import io.mgfirefox.`object`.operand.logical.LogicalOperand
 
 class Boolean private constructor(private val boolean: KBoolean) : Equatable, Comparable<Boolean>,
     LogicalOperand<Boolean, Boolean>, Utf16StringConvertible {

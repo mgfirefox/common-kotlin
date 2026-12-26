@@ -4,12 +4,12 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.`object`.arithmetic.Addend
-import io.mgfirefox.`object`.arithmetic.Dividend
-import io.mgfirefox.`object`.arithmetic.Minuend
-import io.mgfirefox.`object`.arithmetic.Multiplicand
 import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.comparable.KComparable
+import io.mgfirefox.`object`.operand.arithmetic.Addend
+import io.mgfirefox.`object`.operand.arithmetic.Dividend
+import io.mgfirefox.`object`.operand.arithmetic.Minuend
+import io.mgfirefox.`object`.operand.arithmetic.Multiplicand
 
 class Float32 private constructor(private val float32: KFloat32) : Number, Comparable<Float32>,
     Addend<Float32, Float32>, Minuend<Float32, Float32>, Multiplicand<Float32, Float32>,

@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.arithmetic
+package io.mgfirefox.`object`.operand.arithmetic
 
 interface Addend<in OtherT, out SumT>
 // @formatter:off

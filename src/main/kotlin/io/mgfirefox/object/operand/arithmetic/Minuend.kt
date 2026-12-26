@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.arithmetic
+package io.mgfirefox.`object`.operand.arithmetic
 
 interface Minuend<in SubtrahendT, out DifferenceT>
 // @formatter:off

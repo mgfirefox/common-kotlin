@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.arithmetic
+package io.mgfirefox.`object`.operand.arithmetic
 
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.pair.with

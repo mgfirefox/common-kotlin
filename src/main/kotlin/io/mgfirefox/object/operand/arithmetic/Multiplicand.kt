@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.arithmetic
+package io.mgfirefox.`object`.operand.arithmetic
 
 interface Multiplicand<in MultiplierT, out ProductT>
 // @formatter:off

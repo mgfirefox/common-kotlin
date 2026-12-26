@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.bit
+package io.mgfirefox.`object`.operand.bit
 
 import io.mgfirefox.data.number.Integer32
 

@@ -6,10 +6,10 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.string.utf.KUtf16String
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.`object`.arithmetic.Addend
-import io.mgfirefox.`object`.arithmetic.Minuend
 import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.comparable.KComparable
+import io.mgfirefox.`object`.operand.arithmetic.Addend
+import io.mgfirefox.`object`.operand.arithmetic.Minuend
 
 class Utf16Character private constructor(private val utf16Character: KUtf16Character) :
     UtfCharacter, Comparable<Utf16Character>, Addend<Utf16Character, Utf16Character>,

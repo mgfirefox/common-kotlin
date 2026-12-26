@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.bit
+package io.mgfirefox.`object`.operand.bit
 
 interface BitwiseOperand<in OtherT, out ResultT>
 // @formatter:off

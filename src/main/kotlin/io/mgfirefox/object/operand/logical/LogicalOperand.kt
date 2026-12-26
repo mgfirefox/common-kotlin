@@ -1,4 +1,4 @@
-package io.mgfirefox.`object`.logical
+package io.mgfirefox.`object`.operand.logical
 
 interface LogicalOperand<in OtherT, out ResultT>
 // @formatter:off
