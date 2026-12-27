@@ -3,36 +3,21 @@
 package io.mgfirefox.utility.validation
 
 import io.mgfirefox.data.number.Integer32
-import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.ArgumentNotValidException
+import io.mgfirefox.data.range.closed.ClosedRange
+import io.mgfirefox.data.range.crng
 import io.mgfirefox.exception.valid.IndexNotValidException
+import io.mgfirefox.`object`.interval.open.RightOpenInterval
 
-fun validateIndex(index: Integer32, minIndex: Integer32, maxIndexExclusive: Integer32) {
-    if (maxIndexExclusive < minIndex) {
-        throw ArgumentNotValidException(Utf16String.of("maxIndexExclusive"), maxIndexExclusive,
-            Utf16String.of("maxIndexExclusive must be more than minIndex ($minIndex)"))
-    }
-
-    if (index !in minIndex..<maxIndexExclusive) {
-        throw IndexNotValidException(index, minIndex, maxIndexExclusive)
+fun validateIndex(index: Integer32, indexes: RightOpenInterval<Integer32>) {
+    if (index !in indexes) {
+        throw IndexNotValidException(index, indexes)
     }
 }
 
-fun validateIndex(index: Integer32, maxIndexExclusive: Integer32) {
-    return validateIndex(index, Integer32.U0, maxIndexExclusive)
-}
+fun validateIndexForInsert(index: Integer32, indexes: RightOpenInterval<Integer32>) {
+    val indexesForInsert: ClosedRange<Integer32> = indexes.left crng indexes.right
 
-fun validateIndexForInsert(index: Integer32, minIndex: Integer32, maxIndex: Integer32) {
-    if (maxIndex < minIndex) {
-        throw ArgumentNotValidException(Utf16String.of("maxIndex"), maxIndex,
-            Utf16String.of("maxIndex must be more than minIndex ($minIndex)"))
+    if (index !in indexesForInsert) {
+        throw IndexNotValidException(index, indexesForInsert)
     }
-
-    if (index !in minIndex..maxIndex) {
-        throw IndexNotValidException(index, minIndex, maxIndex)
-    }
-}
-
-fun validateIndexForInsert(index: Integer32, maxIndex: Integer32) {
-    return validateIndexForInsert(index, Integer32.U0, maxIndex)
 }

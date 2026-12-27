@@ -11,6 +11,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
@@ -68,13 +69,13 @@ class Float32Array(private val float32Array: KFloat32Array) : NumberArray, Index
     }
 
     override fun get(index: Integer32): Float32 {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return Float32.of(float32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Float32) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         float32Array[index.unwrapInteger32()] = element.unwrapFloat32()
     }

@@ -11,6 +11,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
@@ -69,13 +70,13 @@ class Utf32CharacterArray(private val utf32CharacterArray: KUtf32CharacterArray)
     }
 
     override fun get(index: Integer32): Utf32Character {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return Utf32Character.of(utf32CharacterArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Utf32Character) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         utf32CharacterArray[index.unwrapInteger32()] = element.unwrapUtf32Character()
     }

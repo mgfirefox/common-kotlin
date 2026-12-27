@@ -5,6 +5,7 @@ import io.mgfirefox.collection.iterator.array.KCArrayIterator
 import io.mgfirefox.data.array.`object`.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.function.initializer.array.ArrayInitializer
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
@@ -21,13 +22,13 @@ class FixedArray<ElementT> private constructor(private val data: Array<ElementT>
         { index -> array[index.unwrapInteger32()] })
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return data[index]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         data[index] = element
     }
@@ -37,7 +38,7 @@ class FixedArray<ElementT> private constructor(private val data: Array<ElementT>
     }
 
     override fun getIterator(index: Integer32): ArrayIterator<ElementT> {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return Iterator(index)
     }

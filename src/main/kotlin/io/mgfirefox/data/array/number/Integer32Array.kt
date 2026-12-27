@@ -10,6 +10,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import io.mgfirefox.utility.validation.validateIndex
 
@@ -68,13 +69,13 @@ class Integer32Array(private val integer32Array: KInteger32Array) : NumberArray,
     }
 
     override fun get(index: Integer32): Integer32 {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return Integer32.of(integer32Array[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Integer32) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         integer32Array[index.unwrapInteger32()] = element.unwrapInteger32()
     }

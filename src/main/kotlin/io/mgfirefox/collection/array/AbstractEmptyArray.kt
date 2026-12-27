@@ -16,6 +16,7 @@ import io.mgfirefox.exception.iterator.IteratorException
 import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
+import io.mgfirefox.`object`.accessor.index.indexes
 import java.util.Spliterator
 
 abstract class AbstractEmptyArray<out ElementT> :
@@ -38,7 +39,7 @@ abstract class AbstractEmptyArray<out ElementT> :
     }
 
     final override fun get(index: Integer32): ElementT {
-        throw IndexNotValidException(index, count)
+        throw IndexNotValidException(index, indexes)
     }
 
     final override fun getIndexOf(element: @UnsafeVariance ElementT): Optional<Integer32> {

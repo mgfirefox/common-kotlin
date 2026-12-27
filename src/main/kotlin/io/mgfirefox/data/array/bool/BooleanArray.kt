@@ -10,6 +10,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.function.initializer.array.unwrapArrayInitializer
 import io.mgfirefox.`object`.accessor.index.IndexAccessor
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.convertible.string.utf.Utf16StringConvertible
 import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.equatable.Equatable
@@ -71,13 +72,13 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     override fun get(index: Integer32): Boolean {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return Boolean.of(booleanArray[index.unwrapInteger32()])
     }
 
     override fun set(index: Integer32, element: Boolean) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         booleanArray[index.unwrapInteger32()] = element.unwrapBoolean()
     }

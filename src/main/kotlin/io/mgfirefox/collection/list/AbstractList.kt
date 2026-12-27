@@ -49,7 +49,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
     }
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         val iterator: ListIterator<ElementT> = getIterator()
         while (iterator.hasNext == Boolean.TRUE) {
@@ -61,11 +61,11 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
         }
 
-        throw IndexNotValidException(index, count)
+        throw IndexNotValidException(index, indexes)
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         val iterator: ListIterator<ElementT> = getIterator()
         while (iterator.hasNext == Boolean.TRUE) {
@@ -79,7 +79,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
         }
 
-        throw IndexNotValidException(index, count)
+        throw IndexNotValidException(index, indexes)
     }
 
     override fun getIndexOf(element: ElementT): Optional<Integer32> {
@@ -117,7 +117,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         val iterator: ListIterator<ElementT> = getIterator()
         while (iterator.hasNext == Boolean.TRUE) {
@@ -131,11 +131,11 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
         }
 
-        throw IndexNotValidException(index, count)
+        throw IndexNotValidException(index, indexes)
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         val iterator: ListIterator<ElementT> = getIterator()
         while (iterator.hasNext == Boolean.TRUE) {
@@ -149,7 +149,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
         }
 
-        throw IndexNotValidException(index, count)
+        throw IndexNotValidException(index, indexes)
     }
 
     final override fun unwrapCollection(): KCCollection<ElementT> {
@@ -549,7 +549,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
         ): KBoolean {
             var wrappedIndex = Integer32.of(index)
             try {
-                validateIndex(wrappedIndex, count)
+                validateIndex(wrappedIndex, this@AbstractList.indexes)
             } catch (e: IndexNotValidException) {
                 throw e.unwrapIndexNotValidException()
             }

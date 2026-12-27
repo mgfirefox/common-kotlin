@@ -3,6 +3,7 @@ package io.mgfirefox.collection.list
 import io.mgfirefox.collection.iterator.list.KCReadOnlyListIterator
 import io.mgfirefox.collection.iterator.list.ReadOnlyListIterator
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.utility.validation.validateIndexForInsert
 
 internal class EmptyList private constructor() : AbstractEmptyList<Nothing>() {
@@ -11,7 +12,7 @@ internal class EmptyList private constructor() : AbstractEmptyList<Nothing>() {
     }
 
     override fun getIterator(index: Integer32): ReadOnlyListIterator<Nothing> {
-        validateIndexForInsert(index, count)
+        validateIndexForInsert(index, indexes)
 
         return ITERATOR
     }

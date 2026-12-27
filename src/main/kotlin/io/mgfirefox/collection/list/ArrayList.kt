@@ -3,6 +3,7 @@ package io.mgfirefox.collection.list
 import io.mgfirefox.collection.iterator.list.KCListIterator
 import io.mgfirefox.collection.iterator.list.ListIterator
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
@@ -18,13 +19,13 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) :
     constructor(list: KCReadOnlyList<ElementT>) : this(KCArrayList(list))
 
     override fun get(index: Integer32): ElementT {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return arrayList[index.unwrapInteger32()]
     }
 
     override fun set(index: Integer32, element: ElementT) {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         arrayList[index.unwrapInteger32()] = element
     }
@@ -34,19 +35,19 @@ class ArrayList<ElementT>(private val arrayList: KCArrayList<ElementT>) :
     }
 
     override fun getIterator(index: Integer32): ListIterator<ElementT> {
-        validateIndexForInsert(index, count)
+        validateIndexForInsert(index, indexes)
 
         return Iterator(index)
     }
 
     override fun insertAt(index: Integer32, element: ElementT) {
-        validateIndexForInsert(index, count)
+        validateIndexForInsert(index, indexes)
 
         arrayList.add(index.unwrapInteger32(), element)
     }
 
     override fun removeAt(index: Integer32): ElementT {
-        validateIndex(index, count)
+        validateIndex(index, indexes)
 
         return arrayList.removeAt(index.unwrapInteger32())
     }
