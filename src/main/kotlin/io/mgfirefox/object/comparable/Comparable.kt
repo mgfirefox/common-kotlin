@@ -11,4 +11,13 @@ interface Comparable<in OtherT> : KComparable<OtherT> {
     override fun compareTo(other: OtherT): KInteger32 {
         return compareWith(other).unwrapInteger32()
     }
+
+    infix fun eql(other: OtherT): Boolean {
+        return this.compareWith(other) == Integer32.U0
+    }
+
+    @Suppress("SpellCheckingInspection")
+    infix fun neql(other: OtherT): Boolean {
+        return this.compareWith(other) != Integer32.U0
+    }
 }
