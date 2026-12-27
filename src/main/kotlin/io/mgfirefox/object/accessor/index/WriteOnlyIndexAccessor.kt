@@ -82,3 +82,17 @@ val <ElementT, AccessorT> AccessorT.reversedIndexes: RightOpenRange<Integer32>
 
         return indexes
     }
+
+fun <ElementT, AccessorT> AccessorT.setAll(indexes: RightOpenRange<Integer32>, element: ElementT)
+// @formatter:off
+    where AccessorT : WriteOnlyIndexAccessor<ElementT> { // @formatter:on
+    for (index in indexes) {
+        this[index] = element
+    }
+}
+
+fun <ElementT, AccessorT> AccessorT.setAll(element: ElementT)
+// @formatter:off
+    where AccessorT : WriteOnlyIndexAccessor<ElementT>, AccessorT : Countable { // @formatter:on
+    setAll(indexes, element)
+}
