@@ -1,5 +1,6 @@
 package io.mgfirefox.`object`.comparable
 
+import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 
@@ -13,11 +14,11 @@ interface Comparable<in OtherT> : KComparable<OtherT> {
     }
 
     infix fun eql(other: OtherT): Boolean {
-        return this.compareWith(other) == Integer32.U0
+        return this.compareWith(other).isEqualTo(Integer32.U0)
     }
 
     @Suppress("SpellCheckingInspection")
     infix fun neql(other: OtherT): Boolean {
-        return this.compareWith(other) != Integer32.U0
+        return !eql(other)
     }
 }

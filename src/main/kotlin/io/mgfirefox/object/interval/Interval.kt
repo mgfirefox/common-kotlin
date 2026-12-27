@@ -70,7 +70,7 @@ val <ElementT, IntervalT> IntervalT.isEmpty: Boolean
         if (isClosed == Boolean.TRUE) {
             return Boolean.FALSE
         }
-        if (left neql right) {
+        if (left neql right == Boolean.TRUE) {
             return Boolean.FALSE
         }
 
@@ -85,7 +85,7 @@ val <ElementT, IntervalT> IntervalT.isDegenerate: Boolean
         if (!isClosed == Boolean.TRUE) {
             return Boolean.FALSE
         }
-        if (left neql right) {
+        if (left neql right == Boolean.TRUE) {
             return Boolean.FALSE
         }
 
