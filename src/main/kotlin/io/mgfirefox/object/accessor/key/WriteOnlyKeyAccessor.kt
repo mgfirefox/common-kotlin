@@ -1,5 +1,7 @@
 package io.mgfirefox.`object`.accessor.key
 
-interface WriteOnlyKeyAccessor<in KeyT, in ElementT> {
-    operator fun set(key: KeyT, element: ElementT)
+import io.mgfirefox.`object`.accessor.WriteOnlyAccessor
+
+interface WriteOnlyKeyAccessor<in KeyT, in ValueT> : WriteOnlyAccessor<KeyT, ValueT> {
+    override fun set(key: KeyT, value: ValueT)
 }

@@ -10,8 +10,6 @@ interface Map<KeyT, ValueT> : Collection<Pair<KeyT, ValueT>>, KeyAccessor<KeyT, 
     ReadOnlyMap<KeyT, ValueT>, WriteOnlyMap<KeyT, ValueT> {
     override fun getIterator(): MapIterator<KeyT, ValueT>
 
-    override fun set(key: KeyT, @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") value: ValueT)
-
     fun removeBy(key: KeyT): Optional<ValueT>
 
     fun unwrapMap(): KCMap<KeyT, ValueT>

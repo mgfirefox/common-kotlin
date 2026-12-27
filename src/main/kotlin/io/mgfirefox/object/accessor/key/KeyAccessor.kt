@@ -1,4 +1,6 @@
 package io.mgfirefox.`object`.accessor.key
 
-interface KeyAccessor<in KeyT, ElementT> : ReadOnlyKeyAccessor<KeyT, ElementT>,
-    WriteOnlyKeyAccessor<KeyT, ElementT>
+import io.mgfirefox.`object`.accessor.Accessor
+
+interface KeyAccessor<in KeyT, ValueT> : Accessor<KeyT, ValueT>, ReadOnlyKeyAccessor<KeyT, ValueT>,
+    WriteOnlyKeyAccessor<KeyT, ValueT>
