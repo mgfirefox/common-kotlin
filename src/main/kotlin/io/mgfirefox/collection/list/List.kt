@@ -7,10 +7,6 @@ import io.mgfirefox.`object`.accessor.index.IndexAccessor
 
 interface List<ElementT> : Collection<ElementT>, IndexAccessor<ElementT>, ReadOnlyList<ElementT>,
     WriteOnlyList<ElementT> {
-    override fun set(
-        index: Integer32, @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") element: ElementT
-    )
-
     override fun getIterator(): ListIterator<ElementT>
     override fun getIterator(index: Integer32): ListIterator<ElementT>
 

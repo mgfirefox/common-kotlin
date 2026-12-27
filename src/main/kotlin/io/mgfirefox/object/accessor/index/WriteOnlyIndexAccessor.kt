@@ -12,9 +12,9 @@ import io.mgfirefox.`object`.countable.Countable
 import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.utility.validation.validateFalse
 
-interface WriteOnlyIndexAccessor<in ValueT> : WriteOnlyAccessor<Integer32, ValueT> {
+interface WriteOnlyIndexAccessor<in ElementT> : WriteOnlyAccessor<Integer32, ElementT> {
     override fun set(
-        @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32, value: ValueT
+        @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32, element: ElementT
     )
 }
 

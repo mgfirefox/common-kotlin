@@ -5,11 +5,11 @@ import io.mgfirefox.data.range.open.RightOpenRange
 import io.mgfirefox.`object`.accessor.Accessor
 import io.mgfirefox.`object`.countable.Countable
 
-interface IndexAccessor<ValueT> : Accessor<Integer32, ValueT>, ReadOnlyIndexAccessor<ValueT>,
-    WriteOnlyIndexAccessor<ValueT> {
-    override fun get(@Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32): ValueT
+interface IndexAccessor<ElementT> : Accessor<Integer32, ElementT>, ReadOnlyIndexAccessor<ElementT>,
+    WriteOnlyIndexAccessor<ElementT> {
+    override fun get(@Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32): ElementT
     override fun set(
-        @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32, value: ValueT
+        @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE") index: Integer32, element: ElementT
     )
 }
 

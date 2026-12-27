@@ -1,5 +1,5 @@
 package io.mgfirefox.`object`.accessor
 
-interface ReadOnlyAccessor<in KeyT, out ValueT> {
-    operator fun get(key: KeyT): ValueT
+interface ReadOnlyAccessor<in KeyT, out ElementT> {
+    operator fun get(key: KeyT): ElementT
 }
