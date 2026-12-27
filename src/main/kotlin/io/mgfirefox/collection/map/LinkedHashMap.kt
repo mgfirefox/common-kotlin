@@ -128,6 +128,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
         override fun onNextRetrieved(): Optional<Pair<KeyT, ValueT>> {
             super.onNextRetrieved()
 
+            if (!iterator.hasNext()) {
+                return Optional.EMPTY
+            }
+
             nextEntry = Optional.of(iterator.next())
 
             val nextElement = Pair.fromMapEntry(nextEntry.value)
@@ -157,6 +161,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             AbstractMap<KeyT, ValueT>.KeySet.Iterator() {
             override fun onNextRetrieved(): Optional<KeyT> {
                 super.onNextRetrieved()
+
+                if (!iterator.hasNext()) {
+                    return Optional.EMPTY
+                }
 
                 val nextElement: KeyT = iterator.next()
 
@@ -199,6 +207,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
             override fun onNextRetrieved(): Optional<ValueT> {
                 super.onNextRetrieved()
 
+                if (!iterator.hasNext()) {
+                    return Optional.EMPTY
+                }
+
                 val nextElement: ValueT = iterator.next()
 
                 return Optional.of(nextElement)
@@ -237,6 +249,10 @@ class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<Key
 
             override fun onNextRetrieved(): Optional<KCMapEntry<KeyT, ValueT>> {
                 super.onNextRetrieved()
+
+                if (!iterator.hasNext()) {
+                    return Optional.EMPTY
+                }
 
                 val nextElement: KCMapEntry<KeyT, ValueT> = iterator.next()
 
