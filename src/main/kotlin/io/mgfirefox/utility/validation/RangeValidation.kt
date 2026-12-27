@@ -11,7 +11,7 @@ import io.mgfirefox.`object`.operand.arithmetic.Addend
 fun <ElementT> validateRange(first: ElementT, last: ElementT, difference: ElementT)
 // @formatter:off
     where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
-    if (first eql last) {
+    if (first eql last == Boolean.TRUE) {
         return
     }
 
@@ -49,7 +49,7 @@ private fun <ElementT> isDifferencePositive(
 private fun <ElementT> isDifferenceZero(first: ElementT, difference: ElementT): Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @foramtter:on
-    if (first + difference neql first) {
+    if (first + difference neql first == Boolean.TRUE) {
         return Boolean.FALSE
     }
 
