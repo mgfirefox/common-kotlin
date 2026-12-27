@@ -6,6 +6,7 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
+import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractEmptyIterable
 import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
@@ -86,7 +87,7 @@ abstract class AbstractEmptyCollection<out ElementT, out IteratorT> :
             get() = this@AbstractEmptyCollection.count.unwrapInteger32()
 
         final override fun isEmpty(): KBoolean {
-            return this@AbstractEmptyCollection.count == Integer32.U0
+            return this@AbstractEmptyCollection.isEmpty.unwrapBoolean()
         }
 
         final override fun hashCode(): KInteger32 {

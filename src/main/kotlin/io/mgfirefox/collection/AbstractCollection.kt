@@ -13,6 +13,7 @@ import io.mgfirefox.exception.iterator.IteratorException
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.wrapPredicate
+import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractIterable
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterator.KCIterator
@@ -216,7 +217,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> :
             get() = this@AbstractCollection.count.unwrapInteger32()
 
         final override fun isEmpty(): KBoolean {
-            return this@AbstractCollection.count == Integer32.U0
+            return this@AbstractCollection.isEmpty.unwrapBoolean()
         }
 
         protected fun equalsCollection(other: KCReadOnlyCollection<*>): Boolean {

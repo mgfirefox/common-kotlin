@@ -24,6 +24,7 @@ import io.mgfirefox.exception.iterator.IteratorException
 import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
+import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
@@ -178,11 +179,9 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
                 return Boolean.FALSE
             }
 
-            for (index in 0 until list.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-
-                val listElement: Any? = list[index32]
-                val otherElement: Any? = other[index32]
+            for (index in list.indexes) {
+                val listElement: Any? = list[index]
+                val otherElement: Any? = other[index]
 
                 if (listElement != otherElement) {
                     return Boolean.FALSE
@@ -225,10 +224,8 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
 
             val collectionIterator: ReadOnlyCollectionIterator<*> = collection.getIterator()
-            for (index in 0 until list.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-
-                val listElement: Any? = list[index32]
+            for (index in list.indexes) {
+                val listElement: Any? = list[index]
                 val collectionElement: Any? = collectionIterator.getNext()
 
                 if (listElement != collectionElement) {
@@ -624,9 +621,8 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
 
             val iterator: ListIterator<ElementT> = this@AbstractList.getIterator()
-            for (index in 0 until count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = sortedElements[index32]
+            for (index in indexes) {
+                val element: ElementT = sortedElements[index]
                 iterator.moveToNext()
 
                 iterator.set(element)

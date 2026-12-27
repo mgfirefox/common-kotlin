@@ -5,12 +5,17 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
+import io.mgfirefox.data.range.rorng
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.wrapPredicate
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
+import io.mgfirefox.`object`.accessor.index.indexes
+import io.mgfirefox.`object`.accessor.index.lastIndex
+import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.function.Consumer
@@ -45,9 +50,8 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     }
 
     final override fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-            val element: ElementT = this[index32]
+        for (index in indexes) {
+            val element: ElementT = this[index]
 
             builder.add(element)
         }
@@ -58,9 +62,8 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     abstract override fun set(index: Integer32, element: ElementT)
 
     final override fun isContaining(element: ElementT): Boolean {
-        for (otherIndex in 0 until count.unwrapInteger32()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in indexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
                 return Boolean.TRUE
@@ -71,12 +74,11 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     }
 
     final override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in 0 until count.unwrapInteger32()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in indexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
-                return Optional.of(otherIndex32)
+                return Optional.of(otherIndex)
             }
         }
 
@@ -84,12 +86,11 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     }
 
     final override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in (0 until count.unwrapInteger32()).reversed()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in reversedIndexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
-                return Optional.of(otherIndex32)
+                return Optional.of(otherIndex)
             }
         }
 
@@ -99,12 +100,11 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     abstract override fun insertAt(index: Integer32, element: ElementT)
 
     final override fun remove(element: ElementT): Boolean {
-        for (otherIndex in 0 until count.unwrapInteger32()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in indexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
-                removeAt(otherIndex32)
+                removeAt(otherIndex)
 
                 return Boolean.TRUE
             }
@@ -116,10 +116,8 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
     abstract override fun removeAt(index: Integer32): ElementT
 
     final override fun clear() {
-        for (index in (0 until count.unwrapInteger32()).reversed()) {
-            val index32 = Integer32.of(index)
-
-            removeAt(index32)
+        for (index in reversedIndexes) {
+            removeAt(index)
         }
     }
 
@@ -178,21 +176,19 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
 
         protected abstract inner class Wrapper : AbstractList<ElementT>.Iterator.Wrapper() {
             final override fun forEachRemaining(action: Consumer<in ElementT>) {
-                if (this@AbstractRandomAccessList.count <= Integer32.U0) {
+                if (this@AbstractRandomAccessList.isEmpty == Boolean.TRUE) {
                     return
                 }
 
-                for (index in this@Iterator.getNextIndex()
-                    .unwrapInteger32() until (this@AbstractRandomAccessList.count - Integer32.P1).unwrapInteger32()) {
-                    val index32 = Integer32.of(index)
-                    val element: ElementT = this@AbstractRandomAccessList[index32]
-
-                    action.accept(element)
-                }
-
-                val lastIndex: Integer32 = this@AbstractRandomAccessList.count - Integer32.P1
+                val lastIndex: Integer32 = this@AbstractRandomAccessList.lastIndex
                 if (lastIndex == index) {
                     return
+                }
+
+                for (index in this@Iterator.getNextIndex() rorng lastIndex) {
+                    val element: ElementT = this@AbstractRandomAccessList[index]
+
+                    action.accept(element)
                 }
 
                 val lastElement: ElementT = this@AbstractRandomAccessList[lastIndex]
@@ -238,9 +234,8 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
 
             var isAnyElementRemoved = Boolean.FALSE
 
-            for (index in 0 until this@AbstractRandomAccessList.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = this@AbstractRandomAccessList[index32]
+            for (index in this@AbstractRandomAccessList.indexes) {
+                val element: ElementT = this@AbstractRandomAccessList[index]
 
                 if (!predicate(element) == Boolean.TRUE) {
                     continue
@@ -257,9 +252,8 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
         final override fun retainAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
             var isAnyElementRemoved = Boolean.FALSE
 
-            for (index in 0 until this@AbstractRandomAccessList.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = this@AbstractRandomAccessList[index32]
+            for (index in this@AbstractRandomAccessList.indexes) {
+                val element: ElementT = this@AbstractRandomAccessList[index]
 
                 if (element in elements) {
                     continue
@@ -274,13 +268,12 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
         }
 
         final override fun replaceAll(operator: UnaryOperator<ElementT>) {
-            for (index in 0 until this@AbstractRandomAccessList.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = this@AbstractRandomAccessList[index32]
+            for (index in this@AbstractRandomAccessList.indexes) {
+                val element: ElementT = this@AbstractRandomAccessList[index]
 
                 val newElement: ElementT = operator.apply(element)
 
-                this@AbstractRandomAccessList[index32] = newElement
+                this@AbstractRandomAccessList[index] = newElement
             }
         }
 
@@ -294,18 +287,16 @@ abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), Ra
                     .sortWith { element, other -> c.compare(element, other) }
             }
 
-            for (index in 0 until this@AbstractRandomAccessList.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = sortedElements[index32]
+            for (index in this@AbstractRandomAccessList.indexes) {
+                val element: ElementT = sortedElements[index]
 
-                this@AbstractRandomAccessList[index32] = element
+                this@AbstractRandomAccessList[index] = element
             }
         }
 
         final override fun forEach(action: Consumer<in ElementT>) {
-            for (index in 0 until this@AbstractRandomAccessList.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = this@AbstractRandomAccessList[index32]
+            for (index in this@AbstractRandomAccessList.indexes) {
+                val element: ElementT = this@AbstractRandomAccessList[index]
 
                 action.accept(element)
             }

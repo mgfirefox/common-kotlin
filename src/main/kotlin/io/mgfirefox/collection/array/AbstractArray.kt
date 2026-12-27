@@ -15,6 +15,7 @@ import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.KInteger32
 import io.mgfirefox.data.optional.Optional
+import io.mgfirefox.data.range.rorng
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.enumeration.iterator.IteratorState
 import io.mgfirefox.exception.iterator.EmptyElementException
@@ -23,6 +24,10 @@ import io.mgfirefox.exception.iterator.IteratorException
 import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.marker.collection.KCRandomAccess
+import io.mgfirefox.`object`.accessor.index.indexes
+import io.mgfirefox.`object`.accessor.index.lastIndex
+import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractIterable
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterator.KCIterator
@@ -59,11 +64,9 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             return Boolean.FALSE
         }
 
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this[index32]
-            val otherElement: Any? = other[index32]
+        for (index in indexes) {
+            val element: ElementT = this[index]
+            val otherElement: Any? = other[index]
 
             if (element != otherElement) {
                 return Boolean.FALSE
@@ -88,9 +91,8 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in 0 until count.unwrapInteger32()) {
-            val index32 = Integer32.of(index)
-            val element: ElementT = this[index32]
+        for (index in indexes) {
+            val element: ElementT = this[index]
 
             builder.add(element)
         }
@@ -105,9 +107,8 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     abstract override fun set(index: Integer32, element: ElementT)
 
     final override fun isContaining(element: ElementT): Boolean {
-        for (otherIndex in 0 until count.unwrapInteger32()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in indexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
                 return Boolean.TRUE
@@ -122,12 +123,11 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     final override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in 0 until count.unwrapInteger32()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in indexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
-                return Optional.of(otherIndex32)
+                return Optional.of(otherIndex)
             }
         }
 
@@ -135,12 +135,11 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     final override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in (0 until count.unwrapInteger32()).reversed()) {
-            val otherIndex32 = Integer32.of(otherIndex)
-            val otherElement: ElementT = this[otherIndex32]
+        for (otherIndex in reversedIndexes) {
+            val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
-                return Optional.of(otherIndex32)
+                return Optional.of(otherIndex)
             }
         }
 
@@ -352,21 +351,19 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             }
 
             final override fun forEachRemaining(action: Consumer<in ElementT>) {
-                if (this@AbstractArray.count <= Integer32.U0) {
+                if (this@AbstractArray.isEmpty == Boolean.TRUE) {
                     return
                 }
 
-                for (index in this@Iterator.getNextIndex()
-                    .unwrapInteger32() until (this@AbstractArray.count - Integer32.P1).unwrapInteger32()) {
-                    val index32 = Integer32.of(index)
-                    val element: ElementT = this@AbstractArray[index32]
-
-                    action.accept(element)
-                }
-
-                val lastIndex: Integer32 = this@AbstractArray.count - Integer32.P1
+                val lastIndex: Integer32 = this@AbstractArray.lastIndex
                 if (lastIndex == index) {
                     return
+                }
+
+                for (index in this@Iterator.getNextIndex() rorng lastIndex) {
+                    val element: ElementT = this@AbstractArray[index]
+
+                    action.accept(element)
                 }
 
                 val lastElement: ElementT = this@AbstractArray[lastIndex]
@@ -387,7 +384,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             get() = this@AbstractArray.count.unwrapInteger32()
 
         final override fun isEmpty(): KBoolean {
-            return this@AbstractArray.count == Integer32.U0
+            return this@AbstractArray.isEmpty.unwrapBoolean()
         }
 
         final override fun equals(other: Any?): KBoolean {
@@ -621,9 +618,8 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
         }
 
         final override fun forEach(action: Consumer<in ElementT>) {
-            for (index in 0 until this@AbstractArray.count.unwrapInteger32()) {
-                val index32 = Integer32.of(index)
-                val element: ElementT = this@AbstractArray[index32]
+            for (index in indexes) {
+                val element: ElementT = this@AbstractArray[index]
 
                 action.accept(element)
             }
