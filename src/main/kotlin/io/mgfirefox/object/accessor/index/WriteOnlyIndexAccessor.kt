@@ -1,5 +1,7 @@
+// @formatter:off
 @file:JvmName("IndexAccessorUtility")
 @file:JvmMultifileClass
+// @formatter:on
 
 package io.mgfirefox.`object`.accessor.index
 

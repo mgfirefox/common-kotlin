@@ -1,5 +1,7 @@
+// @formatter:off
 @file:JvmName("KeyAccessorUtility")
 @file:JvmMultifileClass
+// @formatter:on
 
 package io.mgfirefox.`object`.accessor.key
 
