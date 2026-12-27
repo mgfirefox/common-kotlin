@@ -71,10 +71,8 @@ class Array<ElementT>(private val array: KArray<ElementT>) : Countable, Equatabl
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in array.indices) {
-            val index32 = Integer32.of(index)
-
-            val element: ElementT = this[index32]
+        for (index in indexes) {
+            val element: ElementT = this[index]
 
             builder.add(element)
         }

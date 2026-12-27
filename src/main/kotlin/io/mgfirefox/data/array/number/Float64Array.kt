@@ -55,10 +55,8 @@ class Float64Array(private val float64Array: KFloat64Array) : NumberArray, Index
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in float64Array.indices) {
-            val index32 = Integer32.of(index)
-
-            val float64: Float64 = this[index32]
+        for (index in indexes) {
+            val float64: Float64 = this[index]
 
             builder.add(float64)
         }

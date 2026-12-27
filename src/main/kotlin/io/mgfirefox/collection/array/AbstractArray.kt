@@ -419,11 +419,9 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
                 return Boolean.FALSE
             }
 
-            for (index in other.indices) {
-                val index32 = Integer32.of(index)
-
-                val element: ElementT = this@AbstractArray[index32]
-                val otherElement: Any? = other[index]
+            for (index in this@AbstractArray.indexes) {
+                val element: ElementT = this@AbstractArray[index]
+                val otherElement: Any? = other[index.unwrapInteger32()]
 
                 if (element != otherElement) {
                     return Boolean.FALSE
@@ -439,10 +437,8 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             }
 
             val collectionIterator: KCReadOnlyCollectionIterator<*> = collection.iterator()
-            for (index in collection.indices) {
-                val index32 = Integer32.of(index)
-
-                val element: ElementT = this@AbstractArray[index32]
+            for (index in this@AbstractArray.indexes) {
+                val element: ElementT = this@AbstractArray[index]
                 val collectionElement: Any? = collectionIterator.next()
 
                 if (element != collectionElement) {

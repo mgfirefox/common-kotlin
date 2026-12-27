@@ -56,10 +56,8 @@ class Integer8Array(private val integer8Array: KInteger8Array) : NumberArray,
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in integer8Array.indices) {
-            val index32 = Integer32.of(index)
-
-            val integer8: Integer8 = this[index32]
+        for (index in indexes) {
+            val integer8: Integer8 = this[index]
 
             builder.add(integer8)
         }
