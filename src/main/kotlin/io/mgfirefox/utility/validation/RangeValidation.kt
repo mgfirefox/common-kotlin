@@ -34,12 +34,10 @@ fun <ElementT> validateRange(first: ElementT, last: ElementT, difference: Elemen
     }
 }
 
-private fun <ElementT> isDifferencePositive(
-    first: ElementT, difference: ElementT
-): Boolean
+private fun <ElementT> isDifferenceNegative(first: ElementT, difference: ElementT): Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @foramtter:on
-    if (first + difference <= first) {
+    if (first + difference >= first) {
         return Boolean.FALSE
     }
 
@@ -56,10 +54,12 @@ private fun <ElementT> isDifferenceZero(first: ElementT, difference: ElementT): 
     return Boolean.TRUE
 }
 
-private fun <ElementT> isDifferenceNegative(first: ElementT, difference: ElementT): Boolean
+private fun <ElementT> isDifferencePositive(
+    first: ElementT, difference: ElementT
+): Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @foramtter:on
-    if (first + difference >= first) {
+    if (first + difference <= first) {
         return Boolean.FALSE
     }
 
