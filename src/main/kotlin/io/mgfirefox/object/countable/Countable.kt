@@ -1,3 +1,5 @@
+@file:JvmName("CountableUtility")
+
 package io.mgfirefox.`object`.countable
 
 import io.mgfirefox.data.bool.Boolean

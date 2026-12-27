@@ -1,3 +1,6 @@
+@file:JvmName("IndexAccessorUtility")
+@file:JvmMultifileClass
+
 package io.mgfirefox.`object`.accessor.index
 
 import io.mgfirefox.data.number.Integer32
