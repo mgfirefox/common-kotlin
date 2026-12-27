@@ -109,7 +109,7 @@ abstract class AbstractSet<ElementT> : AbstractCollection<ElementT, SetIterator<
         final override fun addAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
             var isAnyElementAdded = Boolean.FALSE
 
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 val isElementAdded: Boolean = this@AbstractSet.insert(element)
 
                 if (isAnyElementAdded == Boolean.TRUE) {

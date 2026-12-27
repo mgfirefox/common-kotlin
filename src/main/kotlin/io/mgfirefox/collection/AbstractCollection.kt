@@ -248,7 +248,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> :
         }
 
         final override fun containsAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 if (element !in this@AbstractCollection) {
                     return false
                 }
@@ -287,7 +287,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> :
         override fun addAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
             var isAnyElementAdded = Boolean.FALSE
 
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 if (element !in this@AbstractCollection) {
                     isAnyElementAdded = Boolean.TRUE
                 }
@@ -305,7 +305,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> :
         final override fun removeAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
             var isAnyElementRemoved = Boolean.FALSE
 
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 val isElementRemoved = this@AbstractCollection.remove(element)
 
                 if (isAnyElementRemoved == Boolean.TRUE) {

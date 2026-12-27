@@ -368,7 +368,7 @@ abstract class AbstractMap<KeyT, ValueT> :
         }
 
         final override fun putAll(from: KCReadOnlyMap<out KeyT, ValueT>) {
-            for (entry in from) {
+            for (entry: KCReadOnlyMapEntry<KeyT, ValueT> in from) {
                 val element = Pair.fromMapEntry(entry)
 
                 this@AbstractMap.add(element)

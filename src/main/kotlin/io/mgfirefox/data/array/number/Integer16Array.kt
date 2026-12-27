@@ -56,7 +56,7 @@ class Integer16Array(private val integer16Array: KInteger16Array) : NumberArray,
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in indexes) {
+        for (index: Integer32 in indexes) {
             val integer16: Integer16 = this[index]
 
             builder.add(integer16)

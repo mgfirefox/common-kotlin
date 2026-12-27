@@ -15,7 +15,7 @@ interface WriteOnlyKeyAccessor<in KeyT, in ValueT> : WriteOnlyAccessor<KeyT, Val
 fun <KeyT, ValueT, AccessorT> AccessorT.setAll(keys: ReadOnlyIterable<KeyT>, value: ValueT)
 // @formatter:off
     where AccessorT : WriteOnlyKeyAccessor<KeyT, ValueT> { // @formatter:on
-    for (key in keys) {
+    for (key: KeyT in keys) {
         this[key] = value
     }
 }

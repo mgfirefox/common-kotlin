@@ -56,7 +56,7 @@ class Utf16CharacterArray(private val utf16CharacterArray: KUtf16CharacterArray)
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in indexes) {
+        for (index: Integer32 in indexes) {
             val utf16Character: Utf16Character = this[index]
 
             builder.add(utf16Character)

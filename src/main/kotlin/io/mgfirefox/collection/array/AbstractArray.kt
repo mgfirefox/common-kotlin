@@ -63,7 +63,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             return Boolean.FALSE
         }
 
-        for (index in indexes) {
+        for (index: Integer32 in indexes) {
             val element: ElementT = this[index]
             val otherElement: Any? = other[index]
 
@@ -90,7 +90,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in indexes) {
+        for (index: Integer32 in indexes) {
             val element: ElementT = this[index]
 
             builder.add(element)
@@ -106,7 +106,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     abstract override fun set(index: Integer32, element: ElementT)
 
     final override fun isContaining(element: ElementT): Boolean {
-        for (otherIndex in indexes) {
+        for (otherIndex: Integer32 in indexes) {
             val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
@@ -122,7 +122,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     final override fun getIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in indexes) {
+        for (otherIndex: Integer32 in indexes) {
             val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
@@ -134,7 +134,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
     }
 
     final override fun getLastIndexOf(element: ElementT): Optional<Integer32> {
-        for (otherIndex in reversedIndexes) {
+        for (otherIndex: Integer32 in reversedIndexes) {
             val otherElement: ElementT = this[otherIndex]
 
             if (element == otherElement) {
@@ -359,7 +359,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
                     return
                 }
 
-                for (index in this@Iterator.getNextIndex() rorng lastIndex) {
+                for (index: Integer32 in this@Iterator.getNextIndex() rorng lastIndex) {
                     val element: ElementT = this@AbstractArray[index]
 
                     action.accept(element)
@@ -418,7 +418,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
                 return Boolean.FALSE
             }
 
-            for (index in this@AbstractArray.indexes) {
+            for (index: Integer32 in this@AbstractArray.indexes) {
                 val element: ElementT = this@AbstractArray[index]
                 val otherElement: Any? = other[index.unwrapInteger32()]
 
@@ -436,7 +436,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             }
 
             val collectionIterator: KCReadOnlyCollectionIterator<*> = collection.iterator()
-            for (index in this@AbstractArray.indexes) {
+            for (index: Integer32 in this@AbstractArray.indexes) {
                 val element: ElementT = this@AbstractArray[index]
                 val collectionElement: Any? = collectionIterator.next()
 
@@ -479,7 +479,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
         }
 
         final override fun containsAll(elements: KCReadOnlyCollection<ElementT>): KBoolean {
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 if (element !in this@AbstractArray) {
                     return false
                 }
@@ -613,7 +613,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
         }
 
         final override fun forEach(action: Consumer<in ElementT>) {
-            for (index in indexes) {
+            for (index: Integer32 in indexes) {
                 val element: ElementT = this@AbstractArray[index]
 
                 action.accept(element)

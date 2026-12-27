@@ -179,7 +179,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
                 return Boolean.FALSE
             }
 
-            for (index in list.indexes) {
+            for (index: Integer32 in list.indexes) {
                 val listElement: Any? = list[index]
                 val otherElement: Any? = other[index]
 
@@ -201,7 +201,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
                 return Boolean.FALSE
             }
 
-            for (index in list.indices) {
+            for (index: KInteger32 in list.indices) {
                 val listElement: Any? = list[index]
                 val otherElement: Any? = other[index]
 
@@ -224,7 +224,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
 
             val collectionIterator: ReadOnlyCollectionIterator<*> = collection.getIterator()
-            for (index in list.indexes) {
+            for (index: Integer32 in list.indexes) {
                 val listElement: Any? = list[index]
                 val collectionElement: Any? = collectionIterator.getNext()
 
@@ -247,7 +247,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
 
             val collectionIterator: KCReadOnlyCollectionIterator<*> = collection.iterator()
-            for (index in list.indices) {
+            for (index: KInteger32 in list.indices) {
                 val listElement: Any? = list[index]
                 val collectionElement: Any? = collectionIterator.next()
 
@@ -537,7 +537,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
                 return false
             }
 
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 this@AbstractList.add(element)
             }
 
@@ -558,7 +558,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
                 return false
             }
 
-            for (element in elements) {
+            for (element: ElementT in elements) {
                 this@AbstractList.insertAt(wrappedIndex, element)
 
                 wrappedIndex++
@@ -621,7 +621,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             }
 
             val iterator: ListIterator<ElementT> = this@AbstractList.getIterator()
-            for (index in indexes) {
+            for (index: Integer32 in indexes) {
                 val element: ElementT = sortedElements[index]
                 iterator.moveToNext()
 

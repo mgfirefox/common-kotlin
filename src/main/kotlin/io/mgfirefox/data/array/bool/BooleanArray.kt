@@ -58,7 +58,7 @@ class BooleanArray(private val booleanArray: KBooleanArray) : Countable, Equatab
     }
 
     private fun buildHashCode(builder: HashCodeBuilder) {
-        for (index in indexes) {
+        for (index: Integer32 in indexes) {
             val boolean: Boolean = this[index]
 
             builder.add(boolean)
