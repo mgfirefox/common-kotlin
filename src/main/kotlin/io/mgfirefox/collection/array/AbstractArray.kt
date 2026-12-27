@@ -9,7 +9,6 @@ import io.mgfirefox.collection.iterator.array.KCReadOnlyArrayIterator
 import io.mgfirefox.collection.iterator.array.KCWriteOnlyArrayIterator
 import io.mgfirefox.collection.iterator.list.KCListIterator
 import io.mgfirefox.collection.list.KCList
-import io.mgfirefox.collection.list.KCReadOnlyList
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
@@ -398,7 +397,7 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
 
             when (other) {
                 is KCRandomAccess -> {
-                    if (!equalsRandomAccessList(other) == Boolean.TRUE) {
+                    if (!equalsArray(other) == Boolean.TRUE) {
                         return false
                     }
                 }
@@ -412,9 +411,9 @@ abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterato
             return true
         }
 
-        protected fun <ListT> equalsRandomAccessList(other: ListT): Boolean
+        protected fun <ArrayT> equalsArray(other: ArrayT): Boolean
 // @formatter:off
-            where ListT : KCReadOnlyList<*>, ListT : KCRandomAccess { // @formatter:on
+            where ArrayT : KCReadOnlyArray<*>, ArrayT : KCRandomAccess { // @formatter:on
             if (this@AbstractArray.count != Integer32.of(other.size)) {
                 return Boolean.FALSE
             }
