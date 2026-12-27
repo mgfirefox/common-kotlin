@@ -12,7 +12,7 @@ fun <ElementT> ElementT.validateLessThanOrEqualTo(
     argumentName: Utf16String, otherName: Utf16String, other: ElementT
 )
 // @formatter:off
-        where ElementT : Comparable<ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT> { // @formatter:on
     if (this > other) {
         throw ArgumentNotValidException(argumentName, this,
             Utf16String.of("$argumentName must be less or equal to $otherName ($other)"))

@@ -75,7 +75,7 @@ val <ElementT, AccessorT> AccessorT.indexes: RightOpenRange<Integer32>
 
 val <ElementT, AccessorT> AccessorT.reversedIndexes: RightOpenRange<Integer32>
 // @formatter:off
-        where AccessorT : WriteOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
+    where AccessorT : WriteOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
         val indexes =
             if (isEmpty == Boolean.TRUE) Integer32.U0 rorng Integer32.U0 else lastIndex rorng firstIndex

@@ -163,8 +163,8 @@ infix fun <ElementT, ProgressionT> ProgressionT.crng(last: ElementT): ClosedRang
 @Suppress("SpellCheckingInspection")
 infix fun <ElementT> ElementT.lorng(last: ElementT): LeftOpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
-              ElementT : Minuend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
+          ElementT : Minuend<ElementT, ElementT> { // @formatter:on
     val difference: ElementT = getOneDifference(this, last)
 
     return LeftOpenRange(this, last, difference)
@@ -173,8 +173,8 @@ infix fun <ElementT> ElementT.lorng(last: ElementT): LeftOpenRange<ElementT>
 @Suppress("SpellCheckingInspection")
 infix fun <ElementT> ElementT.rorng(last: ElementT): RightOpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
-              ElementT : Minuend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
+          ElementT : Minuend<ElementT, ElementT> { // @formatter:on
     val difference: ElementT = getOneDifference(this, last)
 
     return RightOpenRange(this, last, difference)
@@ -183,8 +183,8 @@ infix fun <ElementT> ElementT.rorng(last: ElementT): RightOpenRange<ElementT>
 @Suppress("SpellCheckingInspection")
 infix fun <ElementT> ElementT.orng(last: ElementT): OpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
-              ElementT : Minuend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
+          ElementT : Minuend<ElementT, ElementT> { // @formatter:on
     val difference: ElementT = getOneDifference(this, last)
 
     return OpenRange(this, last, difference)
@@ -193,8 +193,8 @@ infix fun <ElementT> ElementT.orng(last: ElementT): OpenRange<ElementT>
 @Suppress("SpellCheckingInspection")
 infix fun <ElementT> ElementT.crng(last: ElementT): ClosedRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
-              ElementT : Minuend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
+          ElementT : Minuend<ElementT, ElementT> { // @formatter:on
     val difference: ElementT = getOneDifference(this, last)
 
     return ClosedRange(this, last, difference)
@@ -202,7 +202,7 @@ infix fun <ElementT> ElementT.crng(last: ElementT): ClosedRange<ElementT>
 
 infix fun <ElementT> LeftOpenRange<ElementT>.diff(difference: ElementT): LeftOpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
     try {
         return LeftOpenRange(first, last, difference)
     } catch (e: ArgumentNotValidException) {
@@ -222,7 +222,7 @@ infix fun <ElementT> LeftOpenRange<ElementT>.diff(difference: ElementT): LeftOpe
 
 infix fun <ElementT> RightOpenRange<ElementT>.diff(difference: ElementT): RightOpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
     try {
         return RightOpenRange(first, last, difference)
     } catch (e: ArgumentNotValidException) {
@@ -242,7 +242,7 @@ infix fun <ElementT> RightOpenRange<ElementT>.diff(difference: ElementT): RightO
 
 infix fun <ElementT> OpenRange<ElementT>.diff(difference: ElementT): OpenRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
     try {
         return OpenRange(first, last, difference)
     } catch (e: ArgumentNotValidException) {
@@ -262,7 +262,7 @@ infix fun <ElementT> OpenRange<ElementT>.diff(difference: ElementT): OpenRange<E
 
 infix fun <ElementT> ClosedRange<ElementT>.diff(difference: ElementT): ClosedRange<ElementT>
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT> { // @formatter:on
     try {
         return ClosedRange(first, last, difference)
     } catch (e: ArgumentNotValidException) {
@@ -282,8 +282,8 @@ infix fun <ElementT> ClosedRange<ElementT>.diff(difference: ElementT): ClosedRan
 
 private fun <ElementT> getOneDifference(first: ElementT, last: ElementT): ElementT
 // @formatter:off
-        where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
-              ElementT : Minuend<ElementT, ElementT> { // @formatter:on
+    where ElementT : Comparable<ElementT>, ElementT : Addend<ElementT, ElementT>,
+          ElementT : Minuend<ElementT, ElementT> { // @formatter:on
     if (first > last) {
         var second: ElementT = first
         second--

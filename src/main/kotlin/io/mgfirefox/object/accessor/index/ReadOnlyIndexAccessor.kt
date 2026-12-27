@@ -21,7 +21,7 @@ interface ReadOnlyIndexAccessor<out ValueT> : ReadOnlyAccessor<Integer32, ValueT
 
 val <ElementT, AccessorT> AccessorT.firstIndex: Integer32
 // @formatter:off
-        where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
+    where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
         try {
             isEmpty.validateFalse(Utf16String.of("isEmpty"))
@@ -43,7 +43,7 @@ val <ElementT, AccessorT> AccessorT.firstIndex: Integer32
 
 val <ElementT, AccessorT> AccessorT.lastIndex: Integer32
 // @formatter:off
-        where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
+    where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
         try {
             isEmpty.validateFalse(Utf16String.of("isEmpty"))
@@ -65,7 +65,7 @@ val <ElementT, AccessorT> AccessorT.lastIndex: Integer32
 
 val <ElementT, AccessorT> AccessorT.indexes: RightOpenRange<Integer32>
 // @formatter:off
-        where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
+    where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
         val indexes =
             if (isEmpty == Boolean.TRUE) Integer32.U0 rorng Integer32.U0 else firstIndex rorng lastIndex

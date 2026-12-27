@@ -174,7 +174,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             list: ListT, other: ListT
         ): Boolean
 // @formatter:off
-        where ListT : ReadOnlyList<*>, ListT : RandomAccess { // @formatter:on
+            where ListT : ReadOnlyList<*>, ListT : RandomAccess { // @formatter:on
             if (list.count != other.count) {
                 return Boolean.FALSE
             }
@@ -196,7 +196,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             list: ListT, other: ListT
         ): Boolean
 // @formatter:off
-        where ListT : KCReadOnlyList<*>, ListT : KCRandomAccess { // @formatter:on
+            where ListT : KCReadOnlyList<*>, ListT : KCRandomAccess { // @formatter:on
             if (list.size != other.size) {
                 return Boolean.FALSE
             }
@@ -218,7 +218,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             list: ListT, collection: ReadOnlyCollection<*>
         ): Boolean
 // @formatter:off
-        where ListT : ReadOnlyList<*>, ListT : RandomAccess { // @formatter:on
+            where ListT : ReadOnlyList<*>, ListT : RandomAccess { // @formatter:on
             if (list.count != collection.count) {
                 return Boolean.FALSE
             }
@@ -241,7 +241,7 @@ abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterato
             list: ListT, collection: KCReadOnlyCollection<*>
         ): Boolean
 // @formatter:off
-        where ListT : KCReadOnlyList<*>, ListT : KCRandomAccess { // @formatter:on
+            where ListT : KCReadOnlyList<*>, ListT : KCRandomAccess { // @formatter:on
             if (list.size != collection.size) {
                 return Boolean.FALSE
             }

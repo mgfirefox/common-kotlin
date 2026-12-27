@@ -34,8 +34,8 @@ val <ElementT, IntervalT> IntervalT.isOpen: Boolean
 
 val <ElementT, IntervalT> IntervalT.isClosed: Boolean
 // @formatter:off
-        where ElementT : Comparable<ElementT>,
-              IntervalT : Interval<ElementT> // @formatter:on
+    where ElementT : Comparable<ElementT>,
+          IntervalT : Interval<ElementT> // @formatter:on
     get() {
         if (isLeftOpen == Boolean.TRUE) {
             return Boolean.FALSE
@@ -49,8 +49,8 @@ val <ElementT, IntervalT> IntervalT.isClosed: Boolean
 
 val <ElementT, IntervalT> IntervalT.isHalfOpen: Boolean
 // @formatter:off
-        where ElementT : Comparable<ElementT>,
-              IntervalT : Interval<ElementT> // @formatter:on
+    where ElementT : Comparable<ElementT>,
+          IntervalT : Interval<ElementT> // @formatter:on
     get() {
         if (isOpen == Boolean.TRUE) {
             return Boolean.FALSE
