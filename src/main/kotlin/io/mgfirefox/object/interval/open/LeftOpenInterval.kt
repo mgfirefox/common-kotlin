@@ -1,0 +1,29 @@
+package io.mgfirefox.`object`.interval.open
+
+import io.mgfirefox.data.bool.Boolean
+import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.`object`.comparable.Comparable
+
+interface LeftOpenInterval<ElementT> : HalfOpenInterval<ElementT>
+// @formatter:off
+    where ElementT : Comparable<ElementT> { // @formatter:on
+    override val isLeftOpen: Boolean
+        get() = Boolean.TRUE
+    override val isRightOpen: Boolean
+        get() = Boolean.FALSE
+
+    override fun isContaining(element: ElementT): Boolean {
+        if (element <= left) {
+            return Boolean.FALSE
+        }
+        if (element > right) {
+            return Boolean.FALSE
+        }
+
+        return Boolean.TRUE
+    }
+
+    override fun toUtf16String(): Utf16String {
+        return Utf16String.of("($left; $right]")
+    }
+}
