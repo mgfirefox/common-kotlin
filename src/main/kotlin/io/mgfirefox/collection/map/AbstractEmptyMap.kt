@@ -102,11 +102,7 @@ abstract class AbstractEmptyMap<KeyT, out ValueT> :
         }
 
         final override fun getOrDefault(key: KeyT, defaultValue: @UnsafeVariance ValueT): ValueT {
-            return try {
-                this@AbstractEmptyMap[key]
-            } catch (_: KeyNotValidException) {
-                defaultValue
-            }
+            return defaultValue
         }
 
         final override fun containsKey(key: KeyT): KBoolean {
