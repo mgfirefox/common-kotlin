@@ -1,3 +1,0 @@
-package io.mgfirefox.exception.valid.argument
-
-typealias KArgumentNotValidException = IllegalArgumentException

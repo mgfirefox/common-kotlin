@@ -4,8 +4,8 @@ package io.mgfirefox.utility.validation
 
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.exception.valid.ArgumentNotValidException
+import io.mgfirefox.exception.valid.IndexNotValidException
 
 fun validateIndex(index: Integer32, minIndex: Integer32, maxIndexExclusive: Integer32) {
     if (maxIndexExclusive < minIndex) {

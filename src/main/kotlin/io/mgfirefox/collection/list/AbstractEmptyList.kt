@@ -13,7 +13,7 @@ import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.iterator.IteratorException
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import java.util.Spliterator

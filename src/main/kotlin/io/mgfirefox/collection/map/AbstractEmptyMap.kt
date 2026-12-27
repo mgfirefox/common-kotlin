@@ -13,7 +13,7 @@ import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
+import io.mgfirefox.exception.valid.KeyNotValidException
 import java.util.Spliterator
 import java.util.Spliterators
 import java.util.function.BiConsumer

@@ -3,7 +3,7 @@
 package io.mgfirefox.utility.validation
 
 import io.mgfirefox.collection.set.ReadOnlySet
-import io.mgfirefox.exception.valid.argument.key.KeyNotValidException
+import io.mgfirefox.exception.valid.KeyNotValidException
 
 fun <KeyT> validateKey(key: KeyT, keys: ReadOnlySet<KeyT>) {
     if (key !in keys) {

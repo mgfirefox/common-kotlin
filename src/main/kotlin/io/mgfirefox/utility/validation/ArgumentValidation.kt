@@ -4,7 +4,8 @@ package io.mgfirefox.utility.validation
 
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.string.utf.Utf16String
-import io.mgfirefox.exception.valid.argument.ArgumentNotValidException
+import io.mgfirefox.exception.valid.ArgumentNotValidException
+import io.mgfirefox.`object`.comparable.Comparable
 
 fun Integer32.validateNonNegative(argumentName: Utf16String) {
     if (this >= Integer32.U0) {

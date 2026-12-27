@@ -21,7 +21,7 @@ import io.mgfirefox.enumeration.iterator.IteratorState
 import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.iterator.IteratorError
 import io.mgfirefox.exception.iterator.IteratorException
-import io.mgfirefox.exception.valid.argument.index.IndexNotValidException
+import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.stream.element.DefaultElementStream

@@ -1,0 +1,9 @@
+package io.mgfirefox.exception.valid
+
+typealias KArgumentNotValidException = IllegalArgumentException
+
+typealias KArgumentPropertyNotValidException = KArgumentNotValidException
+
+typealias KIndexNotValidException = IndexOutOfBoundsException
+
+typealias KKeyNotValidException = NoSuchElementException
