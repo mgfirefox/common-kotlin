@@ -11,7 +11,7 @@ import io.mgfirefox.`object`.interval.closed.ClosedInterval
 import io.mgfirefox.`object`.interval.open.LeftOpenInterval
 import io.mgfirefox.`object`.interval.open.OpenInterval
 import io.mgfirefox.`object`.interval.open.RightOpenInterval
-import io.mgfirefox.utility.validation.validateIsLessThanOrEqualTo
+import io.mgfirefox.utility.validation.validateLessThanOrEqualTo
 import io.mgfirefox.data.interval.closed.ClosedInterval as DataClosedInterval
 import io.mgfirefox.data.interval.open.LeftOpenInterval as DataLeftOpenInterval
 import io.mgfirefox.data.interval.open.OpenInterval as DataOpenInterval
@@ -23,7 +23,7 @@ abstract class AbstractInterval<ElementT>(
 // @formatter:off
     where ElementT : Comparable<ElementT> { // @formatter:on
     init {
-        left.validateIsLessThanOrEqualTo(Utf16String.of("left"), Utf16String.of("right"), right)
+        left.validateLessThanOrEqualTo(Utf16String.of("left"), Utf16String.of("right"), right)
     }
 
     final override fun contains(element: ElementT): KBoolean {

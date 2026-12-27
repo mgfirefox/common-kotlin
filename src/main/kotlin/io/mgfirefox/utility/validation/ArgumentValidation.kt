@@ -7,7 +7,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.exception.valid.ArgumentNotValidException
 import io.mgfirefox.`object`.comparable.Comparable
 
-fun <ElementT> ElementT.validateIsLessThanOrEqualTo(
+fun <ElementT> ElementT.validateLessThanOrEqualTo(
     argumentName: Utf16String, otherName: Utf16String, other: ElementT
 )
 // @formatter:off
