@@ -12,7 +12,6 @@ import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
-import io.mgfirefox.stream.JUSStream
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.element.iterable.IterableStream
@@ -24,8 +23,6 @@ abstract class AbstractElementStream<ElementT, out StreamT> protected constructo
 ) : ElementStream<ElementT, StreamT>
 // @formatter:off
     where StreamT : ElementStream<ElementT, StreamT> { // @formatter:on
-    protected constructor(elementStream: JUSElementStream<ElementT>) : this(elementStream.toList())
-
     override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT, *> {
         return create(mapStream(mapper))
     }
@@ -116,14 +113,6 @@ abstract class AbstractElementStream<ElementT, out StreamT> protected constructo
 
     final override fun unwrapStream(): KCStream<ElementT> {
         return elementStream
-    }
-
-    final override fun unwrapJavaStream(): JUSStream<ElementT, *> {
-        return unwrapJavaElementStream()
-    }
-
-    final override fun unwrapJavaElementStream(): JUSElementStream<ElementT> {
-        return elementStream.toList().stream()
     }
 
     final override fun toArray(): Array<ElementT> {

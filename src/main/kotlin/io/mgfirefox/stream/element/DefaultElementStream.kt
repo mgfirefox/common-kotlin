@@ -29,8 +29,6 @@ import io.mgfirefox.stream.element.pair.DefaultPairStream
 
 class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
     AbstractElementStream<ElementT, DefaultElementStream<ElementT>>(elementStream) {
-    constructor(elementStream: JUSElementStream<ElementT>) : this(elementStream.toList())
-
     override fun <ResultT> map(
         mapper: Mapper<ElementT, ResultT>
     ): DefaultElementStream<ResultT> {

@@ -6,13 +6,10 @@ import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.stream.element.JUSElementStream
 import io.mgfirefox.stream.element.iterable.DefaultIterableStream
 
 class DefaultPairStream<FirstT, SecondT>(pairStream: KCStream<Pair<FirstT, SecondT>>) :
     AbstractPairStream<FirstT, SecondT, DefaultPairStream<FirstT, SecondT>>(pairStream) {
-    constructor(pairStream: JUSElementStream<Pair<FirstT, SecondT>>) : this(pairStream.toList())
-
     override fun <ResultT> map(
         mapper: Mapper<Pair<FirstT, SecondT>, ResultT>
     ): DefaultElementStream<ResultT> {

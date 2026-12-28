@@ -12,6 +12,7 @@ import io.mgfirefox.`object`.iterable.KCReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.stream.element.DefaultElementStream
 import io.mgfirefox.stream.element.JUSElementStream
+import io.mgfirefox.stream.element.unwrapJavaElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.stream.Stream
