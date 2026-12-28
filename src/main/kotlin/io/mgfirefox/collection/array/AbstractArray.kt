@@ -187,6 +187,8 @@ abstract class AbstractArray<ElementT> protected constructor() :
 
         protected var nextIndex: Optional<Integer32> = Optional.EMPTY
 
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         final override val isEachFlagValid: Boolean
             get() = super.isEachFlagValid
 

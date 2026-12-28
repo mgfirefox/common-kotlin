@@ -9,5 +9,6 @@ interface Countable {
     val count: Integer32
 }
 
+@get:JvmName("getIsEmpty")
 val Countable.isEmpty: Boolean
     get() = Boolean.of(count <= Integer32.U0)

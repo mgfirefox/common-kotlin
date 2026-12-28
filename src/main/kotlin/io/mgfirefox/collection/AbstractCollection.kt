@@ -165,6 +165,8 @@ abstract class AbstractCollection<ElementT, out IteratorT> protected constructor
         CollectionIterator<ElementT> {
         private var isCurrentRemoved: Boolean = Boolean.FALSE
 
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         override val isEachFlagValid: Boolean
             get() = Boolean.of(
                 super.isEachFlagValid == Boolean.TRUE && !isCurrentRemoved == Boolean.TRUE)

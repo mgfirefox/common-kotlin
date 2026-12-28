@@ -11,12 +11,17 @@ interface Interval<ElementT> : Container<ElementT>, Utf16StringConvertible
 // @formatter:off
     where ElementT : Comparable<ElementT> { // @formatter:on
     val left: ElementT
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsLeftOpen")
     val isLeftOpen: Boolean
 
     val right: ElementT
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsRightOpen")
     val isRightOpen: Boolean
 }
 
+@get:JvmName("getIsOpen")
 val <ElementT, IntervalT> IntervalT.isOpen: Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>,
@@ -32,6 +37,7 @@ val <ElementT, IntervalT> IntervalT.isOpen: Boolean
         return Boolean.TRUE
     }
 
+@get:JvmName("getIsClosed")
 val <ElementT, IntervalT> IntervalT.isClosed: Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>,
@@ -47,6 +53,7 @@ val <ElementT, IntervalT> IntervalT.isClosed: Boolean
         return Boolean.TRUE
     }
 
+@get:JvmName("getIsHalfOpen")
 val <ElementT, IntervalT> IntervalT.isHalfOpen: Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>,
@@ -62,6 +69,7 @@ val <ElementT, IntervalT> IntervalT.isHalfOpen: Boolean
         return Boolean.TRUE
     }
 
+@get:JvmName("getIsEmpty")
 val <ElementT, IntervalT> IntervalT.isEmpty: Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>,
@@ -77,6 +85,7 @@ val <ElementT, IntervalT> IntervalT.isEmpty: Boolean
         return Boolean.TRUE
     }
 
+@get:JvmName("getIsDegenerate")
 val <ElementT, IntervalT> IntervalT.isDegenerate: Boolean
 // @formatter:off
     where ElementT : Comparable<ElementT>,

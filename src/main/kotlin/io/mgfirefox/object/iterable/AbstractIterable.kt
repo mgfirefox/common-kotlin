@@ -54,6 +54,8 @@ abstract class AbstractIterable<ElementT, out IteratorT> protected constructor()
                 field = value
             }
 
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         protected open val isEachFlagValid: Boolean
             get() = Boolean.TRUE
 

@@ -61,6 +61,8 @@ abstract class AbstractSet<ElementT> protected constructor() :
 
     protected abstract inner class Iterator :
         AbstractCollection<ElementT, SetIterator<ElementT>>.Iterator(), SetIterator<ElementT> {
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         final override val isEachFlagValid: Boolean
             get() = super.isEachFlagValid
 

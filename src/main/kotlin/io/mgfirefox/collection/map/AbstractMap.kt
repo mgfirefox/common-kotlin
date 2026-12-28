@@ -114,6 +114,8 @@ abstract class AbstractMap<KeyT, ValueT> protected constructor() :
     protected abstract inner class Iterator :
         AbstractCollection<Pair<KeyT, ValueT>, MapIterator<KeyT, ValueT>>.Iterator(),
         MapIterator<KeyT, ValueT> {
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         final override val isEachFlagValid: Boolean
             get() = super.isEachFlagValid
 
@@ -204,6 +206,8 @@ abstract class AbstractMap<KeyT, ValueT> protected constructor() :
 
         protected abstract inner class Iterator :
             AbstractCollection<ValueT, CollectionIterator<ValueT>>.Iterator() {
+            @Suppress("INAPPLICABLE_JVM_NAME")
+            @get:JvmName("getIsEachFlagValid")
             final override val isEachFlagValid: Boolean
                 get() = super.isEachFlagValid
 

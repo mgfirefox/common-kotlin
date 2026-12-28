@@ -30,6 +30,8 @@ abstract class AbstractProgression<ElementT> protected constructor(
         AbstractIterable<ElementT, ObjectIterator<ElementT>>.Iterator() {
         protected var element: ElementT = first
 
+        @Suppress("INAPPLICABLE_JVM_NAME")
+        @get:JvmName("getIsEachFlagValid")
         final override val isEachFlagValid: Boolean
             get() = super.isEachFlagValid
 

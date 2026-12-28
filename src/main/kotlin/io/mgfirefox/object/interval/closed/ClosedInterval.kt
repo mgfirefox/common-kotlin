@@ -8,8 +8,12 @@ import io.mgfirefox.`object`.interval.Interval
 interface ClosedInterval<ElementT> : Interval<ElementT>
 // @formatter:off
     where ElementT : Comparable<ElementT> { // @formatter:on
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsLeftOpen")
     override val isLeftOpen: Boolean
         get() = Boolean.FALSE
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsRightOpen")
     override val isRightOpen: Boolean
         get() = Boolean.FALSE
 

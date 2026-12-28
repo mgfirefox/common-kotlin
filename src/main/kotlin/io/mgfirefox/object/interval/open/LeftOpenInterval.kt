@@ -7,8 +7,12 @@ import io.mgfirefox.`object`.comparable.Comparable
 interface LeftOpenInterval<ElementT> : HalfOpenInterval<ElementT>
 // @formatter:off
     where ElementT : Comparable<ElementT> { // @formatter:on
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsLeftOpen")
     override val isLeftOpen: Boolean
         get() = Boolean.TRUE
+    @Suppress("INAPPLICABLE_JVM_NAME")
+    @get:JvmName("getIsRightOpen")
     override val isRightOpen: Boolean
         get() = Boolean.FALSE
 
