@@ -17,6 +17,7 @@ interface BitShiftOperand<out ResultT>
         return performBitRightShift(count)
     }
 
+    @Suppress("SpellCheckingInspection")
     infix fun ushr(count: Integer32): ResultT {
         return performBitRightUnsignedShift(count)
     }
