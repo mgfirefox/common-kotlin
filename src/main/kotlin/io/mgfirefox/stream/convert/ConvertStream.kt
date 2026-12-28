@@ -26,7 +26,9 @@ import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.stream.Stream
 
-interface ConvertStream<ElementT> : Stream<ElementT> {
+interface ConvertStream<ElementT, out StreamT> : Stream<ElementT, StreamT>
+// @formatter:off
+    where StreamT : ConvertStream<ElementT, StreamT> { // @formatter:on
     fun toArray(): Array<ElementT>
 
     fun toFixedArray(): FixedArray<ElementT>
@@ -36,55 +38,55 @@ interface ConvertStream<ElementT> : Stream<ElementT> {
     fun toLinkedHashSet(): LinkedHashSet<ElementT>
 }
 
-fun ConvertStream<Integer8>.toInteger8Array(): Integer8Array {
+fun ConvertStream<Integer8, *>.toInteger8Array(): Integer8Array {
     val array = toArray()
 
     return Integer8Array.fromArray(array)
 }
 
-fun ConvertStream<Integer16>.toInteger16Array(): Integer16Array {
+fun ConvertStream<Integer16, *>.toInteger16Array(): Integer16Array {
     val array = toArray()
 
     return Integer16Array.fromArray(array)
 }
 
-fun ConvertStream<Integer32>.toInteger32Array(): Integer32Array {
+fun ConvertStream<Integer32, *>.toInteger32Array(): Integer32Array {
     val array = toArray()
 
     return Integer32Array.fromArray(array)
 }
 
-fun ConvertStream<Integer64>.toInteger64Array(): Integer64Array {
+fun ConvertStream<Integer64, *>.toInteger64Array(): Integer64Array {
     val array = toArray()
 
     return Integer64Array.fromArray(array)
 }
 
-fun ConvertStream<Float32>.toFloat32Array(): Float32Array {
+fun ConvertStream<Float32, *>.toFloat32Array(): Float32Array {
     val array = toArray()
 
     return Float32Array.fromArray(array)
 }
 
-fun ConvertStream<Float64>.toFloat64Array(): Float64Array {
+fun ConvertStream<Float64, *>.toFloat64Array(): Float64Array {
     val array = toArray()
 
     return Float64Array.fromArray(array)
 }
 
-fun ConvertStream<Boolean>.toBooleanArray(): BooleanArray {
+fun ConvertStream<Boolean, *>.toBooleanArray(): BooleanArray {
     val array = toArray()
 
     return BooleanArray.fromArray(array)
 }
 
-fun ConvertStream<Utf16Character>.toUtf16CharacterArray(): Utf16CharacterArray {
+fun ConvertStream<Utf16Character, *>.toUtf16CharacterArray(): Utf16CharacterArray {
     val array = toArray()
 
     return Utf16CharacterArray.fromArray(array)
 }
 
-fun ConvertStream<Utf32Character>.toUtf32CharacterArray(): Utf32CharacterArray {
+fun ConvertStream<Utf32Character, *>.toUtf32CharacterArray(): Utf32CharacterArray {
     val array = toArray()
 
     return Utf32CharacterArray.fromArray(array)

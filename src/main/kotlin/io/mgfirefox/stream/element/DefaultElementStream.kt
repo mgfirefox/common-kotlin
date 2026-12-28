@@ -20,34 +20,64 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
+import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.element.iterable.DefaultIterableStream
-import io.mgfirefox.stream.element.iterable.IterableStream
 import io.mgfirefox.stream.element.pair.DefaultPairStream
-import io.mgfirefox.stream.element.pair.PairStream
 
 class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
-    AbstractElementStream<ElementT>(elementStream) {
+    AbstractElementStream<ElementT, DefaultElementStream<ElementT>>(elementStream) {
     constructor(elementStream: JUSElementStream<ElementT>) : this(elementStream.toList())
 
-    override fun createDerived(stream: ElementStream<ElementT>): ElementStream<ElementT> {
-        return stream
+    override fun <ResultT> map(
+        mapper: Mapper<ElementT, ResultT>
+    ): DefaultElementStream<ResultT> {
+        return super.map(mapper) as DefaultElementStream<ResultT>
     }
 
-    override fun <ElementT> create(stream: KCStream<ElementT>): ElementStream<ElementT> {
+    override fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
+    ): DefaultPairStream<ResultT, OtherT> {
+        return super.mapToPair(mapper) as DefaultPairStream<ResultT, OtherT>
+    }
+
+    override fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
+    ): DefaultPairStream<ResultT, OtherT> {
+        return super.mapToPair(mapper, otherMapper) as DefaultPairStream<ResultT, OtherT>
+    }
+
+    override fun <ResultT> mapToIterable(
+        mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
+    ): DefaultIterableStream<ResultT> {
+        return super.mapToIterable(mapper) as DefaultIterableStream<ResultT>
+    }
+
+    override fun <OtherT> zip(
+        other: Stream<OtherT, *>
+    ): DefaultPairStream<ElementT, OtherT> {
+        return super.zip(other) as DefaultPairStream<ElementT, OtherT>
+    }
+
+    override fun createDerived(stream: KCStream<ElementT>): DefaultElementStream<ElementT> {
+        return create(stream)
+    }
+
+    override fun <ElementT> create(stream: KCStream<ElementT>): DefaultElementStream<ElementT> {
         return DefaultElementStream(stream)
     }
 
     override fun <FirstT, SecondT> createPair(
         stream: KCStream<Pair<FirstT, SecondT>>
-    ): PairStream<FirstT, SecondT> {
+    ): DefaultPairStream<FirstT, SecondT> {
         return DefaultPairStream(stream)
     }
 
     override fun <ElementT> createIterable(
         stream: KCStream<ReadOnlyIterable<ElementT>>
-    ): IterableStream<ElementT> {
+    ): DefaultIterableStream<ElementT> {
         return DefaultIterableStream(stream)
     }
 

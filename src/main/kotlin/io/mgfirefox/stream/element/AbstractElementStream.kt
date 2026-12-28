@@ -19,147 +19,149 @@ import io.mgfirefox.stream.element.iterable.IterableStream
 import io.mgfirefox.stream.element.pair.PairStream
 import io.mgfirefox.utility.validation.validateNonNegative
 
-abstract class AbstractElementStream<ElementT> protected constructor(
+abstract class AbstractElementStream<ElementT, out StreamT> protected constructor(
     private val elementStream: KCStream<ElementT>
-) : ElementStream<ElementT> {
+) : ElementStream<ElementT, StreamT>
+// @formatter:off
+    where StreamT : ElementStream<ElementT, StreamT> { // @formatter:on
     protected constructor(elementStream: JUSElementStream<ElementT>) : this(elementStream.toList())
 
-    override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT> {
+    override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT, *> {
         return create(mapStream(mapper))
     }
 
-    override fun <FirstT, SecondT> mapToPair(
-        mapper: Mapper<ElementT, Pair<FirstT, SecondT>>
-    ): PairStream<FirstT, SecondT> {
+    override fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
+    ): PairStream<ResultT, OtherT, *> {
         return createPair(elementStream.map(mapper))
     }
 
-    override fun <FirstT, SecondT> mapToPair(
-        firstMapper: Mapper<ElementT, FirstT>, secondMapper: Mapper<ElementT, SecondT>
-    ): PairStream<FirstT, SecondT> {
-        return mapToPair { element -> Pair(firstMapper(element), secondMapper(element)) }
+    override fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
+    ): PairStream<ResultT, OtherT, *> {
+        return mapToPair { element -> Pair(mapper(element), otherMapper(element)) }
     }
 
     override fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): IterableStream<ResultT> {
+    ): IterableStream<ResultT, *> {
         return createIterable(elementStream.map(mapper))
     }
 
-    override fun <OtherT> zip(other: Stream<OtherT>): PairStream<ElementT, OtherT> {
+    override fun <OtherT> zip(other: Stream<OtherT, *>): PairStream<ElementT, OtherT, *> {
         val zippedStream =
             create(elementStream.zip(other.unwrapStream())).mapToPair { pair -> Pair(pair) }
 
         return zippedStream
     }
 
-    override fun filter(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(elementStream.filter(predicate.unwrapPredicate()))
+    final override fun filter(predicate: Predicate<ElementT>): StreamT {
+        return createDerived(elementStream.filter(predicate.unwrapPredicate()))
     }
 
-    override fun exclude(predicate: Predicate<ElementT>): ElementStream<ElementT> {
+    final override fun exclude(predicate: Predicate<ElementT>): StreamT {
         val streamWithoutExcludedElements =
-            create(elementStream.filterNot(predicate.unwrapPredicate()))
+            createDerived(elementStream.filterNot(predicate.unwrapPredicate()))
 
         return streamWithoutExcludedElements
     }
 
-    override fun distinct(): ElementStream<ElementT> {
-        return create(elementStream.distinct())
+    final override fun distinct(): StreamT {
+        return createDerived(elementStream.distinct())
     }
 
-    override fun take(count: Integer32): ElementStream<ElementT> {
+    final override fun take(count: Integer32): StreamT {
         count.validateNonNegative(Utf16String.of("count"))
 
-        return create(elementStream.take(count.unwrapInteger32()))
+        return createDerived(elementStream.take(count.unwrapInteger32()))
     }
 
-    override fun takeWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(elementStream.takeWhile(predicate.unwrapPredicate()))
+    final override fun takeWhile(predicate: Predicate<ElementT>): StreamT {
+        return createDerived(elementStream.takeWhile(predicate.unwrapPredicate()))
     }
 
-    override fun takeUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {
+    final override fun takeUntil(predicate: Predicate<ElementT>): StreamT {
         val streamWithElementsUntilTrue = takeWhile { element -> !predicate(element) }
 
         return streamWithElementsUntilTrue
     }
 
-    override fun drop(count: Integer32): ElementStream<ElementT> {
+    final override fun drop(count: Integer32): StreamT {
         count.validateNonNegative(Utf16String.of("count"))
 
-        return create(elementStream.drop(count.unwrapInteger32()))
+        return createDerived(elementStream.drop(count.unwrapInteger32()))
     }
 
-    override fun dropWhile(predicate: Predicate<ElementT>): ElementStream<ElementT> {
-        return create(elementStream.dropWhile(predicate.unwrapPredicate()))
+    final override fun dropWhile(predicate: Predicate<ElementT>): StreamT {
+        return createDerived(elementStream.dropWhile(predicate.unwrapPredicate()))
     }
 
-    override fun dropUntil(predicate: Predicate<ElementT>): ElementStream<ElementT> {
+    final override fun dropUntil(predicate: Predicate<ElementT>): StreamT {
         val streamWithoutDroppedElementsUntilTrue = dropWhile { element -> !predicate(element) }
 
         return streamWithoutDroppedElementsUntilTrue
     }
 
-    override fun reverse(): ElementStream<ElementT> {
-        val reversedStream = create(elementStream.reversed())
+    final override fun reverse(): StreamT {
+        val reversedStream = createDerived(elementStream.reversed())
 
         return reversedStream
     }
 
-    override fun shuffle(): ElementStream<ElementT> {
-        val shuffledStream = create(elementStream.shuffled())
+    final override fun shuffle(): StreamT {
+        val shuffledStream = createDerived(elementStream.shuffled())
 
         return shuffledStream
     }
 
-    override fun unwrapStream(): KCStream<ElementT> {
+    final override fun unwrapStream(): KCStream<ElementT> {
         return elementStream
     }
 
-    override fun unwrapJavaStream(): JUSStream<ElementT, *> {
+    final override fun unwrapJavaStream(): JUSStream<ElementT, *> {
         return unwrapJavaElementStream()
     }
 
-    override fun unwrapJavaElementStream(): JUSElementStream<ElementT> {
+    final override fun unwrapJavaElementStream(): JUSElementStream<ElementT> {
         return elementStream.toList().stream()
     }
 
-    override fun toArray(): Array<ElementT> {
+    final override fun toArray(): Array<ElementT> {
         val count = Integer32.of(elementStream.count())
         val iterator: KCReadOnlyIterator<ElementT> = elementStream.iterator()
 
         return Array(count) { iterator.next() }
     }
 
-    override fun toFixedArray(): FixedArray<ElementT> {
+    final override fun toFixedArray(): FixedArray<ElementT> {
         val fixedArray = FixedArray(elementStream.toList())
 
         return fixedArray
     }
 
-    override fun toArrayList(): ArrayList<ElementT> {
+    final override fun toArrayList(): ArrayList<ElementT> {
         val arrayList = ArrayList(elementStream.toList())
 
         return arrayList
     }
 
-    override fun toLinkedHashSet(): LinkedHashSet<ElementT> {
+    final override fun toLinkedHashSet(): LinkedHashSet<ElementT> {
         val linkedHashSet = LinkedHashSet(elementStream.toSet())
 
         return linkedHashSet
     }
 
-    protected abstract fun createDerived(stream: ElementStream<ElementT>): ElementStream<ElementT>
+    protected abstract fun createDerived(stream: KCStream<ElementT>): StreamT
 
-    protected abstract fun <ElementT> create(stream: KCStream<ElementT>): ElementStream<ElementT>
+    protected abstract fun <ElementT> create(stream: KCStream<ElementT>): ElementStream<ElementT, *>
 
     protected abstract fun <FirstT, SecondT> createPair(
         stream: KCStream<Pair<FirstT, SecondT>>
-    ): PairStream<FirstT, SecondT>
+    ): PairStream<FirstT, SecondT, *>
 
     protected abstract fun <ElementT> createIterable(
         stream: KCStream<ReadOnlyIterable<ElementT>>
-    ): IterableStream<ElementT>
+    ): IterableStream<ElementT, *>
 
     private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KCStream<ResultT> {
         val mappedStream = elementStream.map(mapper)

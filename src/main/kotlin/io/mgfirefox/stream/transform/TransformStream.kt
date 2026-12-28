@@ -7,20 +7,22 @@ import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 import io.mgfirefox.stream.transform.pair.PairTransformStream
 
-interface TransformStream<out ElementT> : Stream<ElementT> {
-    fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): TransformStream<ResultT>
+interface TransformStream<out ElementT, out StreamT> : Stream<ElementT, StreamT>
+// @formatter:off
+    where StreamT : TransformStream<ElementT, StreamT> { // @formatter:on
+    fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): TransformStream<ResultT, *>
 
-    fun <FirstT, SecondT> mapToPair(
-        mapper: Mapper<ElementT, Pair<FirstT, SecondT>>
-    ): PairTransformStream<FirstT, SecondT>
+    fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
+    ): PairTransformStream<ResultT, OtherT, *>
 
-    fun <FirstT, SecondT> mapToPair(
-        firstMapper: Mapper<ElementT, FirstT>, secondMapper: Mapper<ElementT, SecondT>
-    ): PairTransformStream<FirstT, SecondT>
+    fun <ResultT, OtherT> mapToPair(
+        mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
+    ): PairTransformStream<ResultT, OtherT, *>
 
     fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): IterableTransformStream<ResultT>
+    ): IterableTransformStream<ResultT, *>
 
-    fun <OtherT> zip(other: Stream<OtherT>): PairTransformStream<ElementT, OtherT>
+    fun <OtherT> zip(other: Stream<OtherT, *>): PairTransformStream<ElementT, OtherT, *>
 }

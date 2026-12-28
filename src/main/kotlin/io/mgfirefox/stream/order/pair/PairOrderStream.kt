@@ -3,8 +3,7 @@ package io.mgfirefox.stream.order.pair
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.stream.order.OrderStream
 
-interface PairOrderStream<out FirstT, out SecondT> : OrderStream<Pair<FirstT, SecondT>> {
-    override fun reverse(): PairOrderStream<FirstT, SecondT>
-
-    override fun shuffle(): PairOrderStream<FirstT, SecondT>
-}
+interface PairOrderStream<out FirstT, out SecondT, out StreamT> :
+    OrderStream<Pair<FirstT, SecondT>, StreamT>
+// @formatter:off
+    where StreamT : PairOrderStream<FirstT, SecondT, StreamT> // @formatter:on
