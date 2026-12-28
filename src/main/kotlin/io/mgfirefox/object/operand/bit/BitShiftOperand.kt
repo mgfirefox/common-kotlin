@@ -7,7 +7,7 @@ interface BitShiftOperand<out ResultT>
     where ResultT : BitShiftOperand<ResultT> { // @formatter:on
     fun performBitLeftShift(count: Integer32): ResultT
     fun performBitRightShift(count: Integer32): ResultT
-    fun performBitRightUnsignedShift(count: Integer32): ResultT
+    fun performBitUnsignedRightShift(count: Integer32): ResultT
 
     infix fun shl(count: Integer32): ResultT {
         return performBitLeftShift(count)
@@ -19,6 +19,6 @@ interface BitShiftOperand<out ResultT>
 
     @Suppress("SpellCheckingInspection")
     infix fun ushr(count: Integer32): ResultT {
-        return performBitRightUnsignedShift(count)
+        return performBitUnsignedRightShift(count)
     }
 }

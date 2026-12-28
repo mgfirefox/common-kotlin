@@ -104,7 +104,7 @@ class Integer32 private constructor(private val integer32: KInteger32) : Number,
         return of(integer32 shr count.unwrapInteger32())
     }
 
-    override fun performBitRightUnsignedShift(count: Integer32): Integer32 {
+    override fun performBitUnsignedRightShift(count: Integer32): Integer32 {
         return of(integer32 ushr count.unwrapInteger32())
     }
 
