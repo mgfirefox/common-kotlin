@@ -22,7 +22,7 @@ abstract class Error protected constructor(
         return super.getLocalizedMessage()
     }
 
-    final override fun initCause(cause: kotlin.Throwable?): kotlin.Throwable? {
+    final override fun initCause(cause: KThrowable?): KThrowable? {
         return super.initCause(cause)
     }
 
@@ -38,7 +38,7 @@ abstract class Error protected constructor(
         super.printStackTrace(s)
     }
 
-    final override fun fillInStackTrace(): kotlin.Throwable? {
+    final override fun fillInStackTrace(): KThrowable? {
         return super.fillInStackTrace()
     }
 

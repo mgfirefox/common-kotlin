@@ -222,7 +222,7 @@ abstract class AbstractMap<KeyT, ValueT> protected constructor() :
         @Suppress("EqualsOrHashCode")
         protected abstract inner class Wrapper :
             AbstractCollection<ValueT, CollectionIterator<ValueT>>.Wrapper() {
-            final override fun equals(other: Any?): kotlin.Boolean {
+            final override fun equals(other: Any?): KBoolean {
                 return super.equals(other)
             }
 
