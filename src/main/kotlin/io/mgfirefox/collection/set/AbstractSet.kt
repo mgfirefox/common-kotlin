@@ -13,8 +13,8 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.function.Consumer
 
-abstract class AbstractSet<ElementT> : AbstractCollection<ElementT, SetIterator<ElementT>>(),
-    Set<ElementT> {
+abstract class AbstractSet<ElementT> protected constructor() :
+    AbstractCollection<ElementT, SetIterator<ElementT>>(), Set<ElementT> {
     final override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE

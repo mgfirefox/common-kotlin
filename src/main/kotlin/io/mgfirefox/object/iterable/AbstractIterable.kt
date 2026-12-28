@@ -16,7 +16,8 @@ import java.util.Spliterator
 import java.util.function.Consumer
 import io.mgfirefox.`object`.iterator.Iterator as ObjectIterator
 
-abstract class AbstractIterable<ElementT, out IteratorT> : Iterable<ElementT>
+abstract class AbstractIterable<ElementT, out IteratorT> protected constructor() :
+    Iterable<ElementT>
 // @formatter:off
     where IteratorT : ObjectIterator<ElementT> { // @formatter:on
     abstract override fun getIterator(): IteratorT

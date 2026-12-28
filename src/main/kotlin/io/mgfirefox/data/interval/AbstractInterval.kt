@@ -17,7 +17,7 @@ import io.mgfirefox.data.interval.open.LeftOpenInterval as DataLeftOpenInterval
 import io.mgfirefox.data.interval.open.OpenInterval as DataOpenInterval
 import io.mgfirefox.data.interval.open.RightOpenInterval as DataRightOpenInterval
 
-abstract class AbstractInterval<ElementT>(
+abstract class AbstractInterval<ElementT> protected constructor(
     override val left: ElementT, override val right: ElementT
 ) : Interval<ElementT>
 // @formatter:off

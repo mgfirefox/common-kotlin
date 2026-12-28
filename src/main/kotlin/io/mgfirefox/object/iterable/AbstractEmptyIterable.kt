@@ -9,7 +9,8 @@ import io.mgfirefox.`object`.iterator.ReadOnlyIterator
 import java.util.Spliterator
 import java.util.function.Consumer
 
-abstract class AbstractEmptyIterable<out ElementT, out IteratorT> : ReadOnlyIterable<ElementT>
+abstract class AbstractEmptyIterable<out ElementT, out IteratorT> protected constructor() :
+    ReadOnlyIterable<ElementT>
 // @formatter:off
     where IteratorT : ReadOnlyIterator<ElementT> { // @formatter:on
     abstract override fun getIterator(): IteratorT

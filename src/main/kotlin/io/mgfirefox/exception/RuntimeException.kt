@@ -5,7 +5,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import java.io.PrintStream
 import java.io.PrintWriter
 
-abstract class RuntimeException(
+abstract class RuntimeException protected constructor(
     final override val utf16Message: Utf16String, final override val innerCause: Throwable?
 ) : KRuntimeException(), Throwable {
     final override val message: KUtf16String
@@ -13,9 +13,9 @@ abstract class RuntimeException(
     final override val cause: KThrowable?
         get() = innerCause?.unwrapThrowable()
 
-    constructor(utf16Message: Utf16String) : this(utf16Message, null)
+    protected constructor(utf16Message: Utf16String) : this(utf16Message, null)
 
-    constructor(runtimeException: KRuntimeException) : this(
+    protected constructor(runtimeException: KRuntimeException) : this(
         Utf16String.of(runtimeException.message ?: ""),
         runtimeException.cause?.let { Throwable.of(it) })
 

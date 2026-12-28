@@ -30,8 +30,8 @@ import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
 import java.util.function.UnaryOperator
 
-abstract class AbstractList<ElementT> : AbstractCollection<ElementT, ListIterator<ElementT>>(),
-    List<ElementT> {
+abstract class AbstractList<ElementT> protected constructor() :
+    AbstractCollection<ElementT, ListIterator<ElementT>>(), List<ElementT> {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE

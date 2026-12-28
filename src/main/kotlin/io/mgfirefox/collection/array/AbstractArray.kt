@@ -38,8 +38,8 @@ import java.util.function.Consumer
 import java.util.function.UnaryOperator
 import java.util.stream.Stream
 
-abstract class AbstractArray<ElementT> : AbstractIterable<ElementT, ArrayIterator<ElementT>>(),
-    Array<ElementT> {
+abstract class AbstractArray<ElementT> protected constructor() :
+    AbstractIterable<ElementT, ArrayIterator<ElementT>>(), Array<ElementT> {
     abstract override val count: Integer32
 
     final override fun isEqualTo(other: Any?): Boolean {

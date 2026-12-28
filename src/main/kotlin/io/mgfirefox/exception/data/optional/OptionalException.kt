@@ -6,9 +6,10 @@ import io.mgfirefox.exception.RuntimeException
 import io.mgfirefox.exception.Throwable
 
 abstract class OptionalException : RuntimeException {
-    constructor(utf16Message: Utf16String) : super(utf16Message)
+    protected constructor(utf16Message: Utf16String) : super(utf16Message)
 
-    constructor(utf16Message: Utf16String, innerCause: Throwable?) : super(utf16Message, innerCause)
+    protected constructor(utf16Message: Utf16String, innerCause: Throwable?) : super(utf16Message,
+        innerCause)
 
-    constructor(runtimeException: KRuntimeException) : super(runtimeException)
+    protected constructor(runtimeException: KRuntimeException) : super(runtimeException)
 }

@@ -23,7 +23,7 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.stream.Stream
 
-abstract class AbstractCollection<ElementT, out IteratorT> :
+abstract class AbstractCollection<ElementT, out IteratorT> protected constructor() :
     AbstractIterable<ElementT, IteratorT>(), Collection<ElementT>
 // @formatter:off
     where IteratorT : CollectionIterator<ElementT> { // @formatter:on

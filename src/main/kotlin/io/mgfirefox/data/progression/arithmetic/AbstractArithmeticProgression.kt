@@ -5,7 +5,7 @@ import io.mgfirefox.data.progression.AbstractProgression
 import io.mgfirefox.`object`.operand.arithmetic.Addend
 import io.mgfirefox.`object`.sequence.progression.arithmetic.ArithmeticProgression
 
-abstract class AbstractArithmeticProgression<ElementT>(
+abstract class AbstractArithmeticProgression<ElementT> protected constructor(
     first: ElementT, final override val difference: ElementT
 ) : AbstractProgression<ElementT>(first), ArithmeticProgression<ElementT>
 // @formatter:off

@@ -15,8 +15,9 @@ import java.util.function.Consumer
 import io.mgfirefox.data.progression.arithmetic.ArithmeticProgression as DataArithmeticProgression
 import io.mgfirefox.`object`.iterator.Iterator as ObjectIterator
 
-abstract class AbstractProgression<ElementT>(final override val first: ElementT) :
-    AbstractIterable<ElementT, ObjectIterator<ElementT>>(), Progression<ElementT> {
+abstract class AbstractProgression<ElementT> protected constructor(
+    final override val first: ElementT
+) : AbstractIterable<ElementT, ObjectIterator<ElementT>>(), Progression<ElementT> {
     final override fun unwrapIterable(): KCReadOnlyIterable<ElementT> {
         return this
     }

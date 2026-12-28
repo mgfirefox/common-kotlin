@@ -6,11 +6,12 @@ import io.mgfirefox.exception.RuntimeException
 import io.mgfirefox.exception.Throwable
 
 abstract class ArithmeticException : RuntimeException {
-    constructor(utf16Message: Utf16String) : super(utf16Message)
+    protected constructor(utf16Message: Utf16String) : super(utf16Message)
 
-    constructor(utf16Message: Utf16String, innerCause: Throwable?) : super(utf16Message, innerCause)
+    protected constructor(utf16Message: Utf16String, innerCause: Throwable?) : super(utf16Message,
+        innerCause)
 
-    constructor(arithmeticException: KArithmeticException) : super(arithmeticException)
+    protected constructor(arithmeticException: KArithmeticException) : super(arithmeticException)
 
     final override fun unwrapRuntimeException(): KRuntimeException {
         return unwrapArithmeticException()

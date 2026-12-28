@@ -21,7 +21,7 @@ import io.mgfirefox.`object`.sequence.progression.arithmetic.FiniteArithmeticPro
 import io.mgfirefox.utility.validation.validateRange
 import io.mgfirefox.`object`.iterator.Iterator as ObjectIterator
 
-abstract class AbstractRange<ElementT>(
+abstract class AbstractRange<ElementT> protected constructor(
     first: ElementT, final override val last: ElementT, difference: ElementT
 ) : AbstractArithmeticProgression<ElementT>(first, difference),
     FiniteArithmeticProgression<ElementT>, Interval<ElementT>

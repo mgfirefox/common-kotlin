@@ -21,7 +21,8 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.function.Consumer
 import java.util.function.UnaryOperator
 
-abstract class AbstractRandomAccessList<ElementT> : AbstractList<ElementT>(), RandomAccess {
+abstract class AbstractRandomAccessList<ElementT> protected constructor() :
+    AbstractList<ElementT>(), RandomAccess {
     abstract override val count: Integer32
 
     final override fun isEqualTo(other: Any?): Boolean {

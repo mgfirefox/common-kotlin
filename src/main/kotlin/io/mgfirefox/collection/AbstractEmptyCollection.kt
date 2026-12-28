@@ -16,7 +16,7 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.stream.Stream
 
-abstract class AbstractEmptyCollection<out ElementT, out IteratorT> :
+abstract class AbstractEmptyCollection<out ElementT, out IteratorT> protected constructor() :
     AbstractEmptyIterable<ElementT, IteratorT>(), ReadOnlyCollection<ElementT>
 // @formatter:off
     where IteratorT : ReadOnlyCollectionIterator<ElementT> { // @formatter:on

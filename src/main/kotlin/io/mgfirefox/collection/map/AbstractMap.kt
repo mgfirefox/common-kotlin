@@ -23,7 +23,7 @@ import java.util.function.BiFunction
 import java.util.function.Consumer
 import java.util.function.Function
 
-abstract class AbstractMap<KeyT, ValueT> :
+abstract class AbstractMap<KeyT, ValueT> protected constructor() :
     AbstractCollection<Pair<KeyT, ValueT>, MapIterator<KeyT, ValueT>>(), Map<KeyT, ValueT> {
     final override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {

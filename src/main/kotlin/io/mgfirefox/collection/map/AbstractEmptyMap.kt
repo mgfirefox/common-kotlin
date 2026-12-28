@@ -18,7 +18,7 @@ import java.util.Spliterator
 import java.util.Spliterators
 import java.util.function.BiConsumer
 
-abstract class AbstractEmptyMap<KeyT, out ValueT> :
+abstract class AbstractEmptyMap<KeyT, out ValueT> protected constructor() :
     AbstractEmptyCollection<Pair<KeyT, ValueT>, ReadOnlyMapIterator<KeyT, ValueT>>(),
     ReadOnlyMap<KeyT, ValueT> {
     final override val keys: ReadOnlySet<KeyT>

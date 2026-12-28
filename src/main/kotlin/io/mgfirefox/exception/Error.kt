@@ -5,7 +5,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import java.io.PrintStream
 import java.io.PrintWriter
 
-abstract class Error(
+abstract class Error protected constructor(
     final override val utf16Message: Utf16String, final override val innerCause: Throwable?
 ) : KError(), Throwable {
     final override val message: KUtf16String
@@ -13,9 +13,9 @@ abstract class Error(
     final override val cause: KThrowable?
         get() = innerCause?.unwrapThrowable()
 
-    constructor(utf16Message: Utf16String) : this(utf16Message, null)
+    protected constructor(utf16Message: Utf16String) : this(utf16Message, null)
 
-    constructor(error: KError) : this(Utf16String.of(error.message ?: ""),
+    protected constructor(error: KError) : this(Utf16String.of(error.message ?: ""),
         error.cause?.let { Throwable.of(it) })
 
     final override fun getLocalizedMessage(): String? {

@@ -19,7 +19,7 @@ import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import java.util.Spliterator
 
-abstract class AbstractEmptyList<out ElementT> :
+abstract class AbstractEmptyList<out ElementT> protected constructor() :
     AbstractEmptyCollection<ElementT, ReadOnlyListIterator<ElementT>>(), ReadOnlyList<ElementT>,
     RandomAccess {
     final override fun isEqualTo(other: Any?): Boolean {

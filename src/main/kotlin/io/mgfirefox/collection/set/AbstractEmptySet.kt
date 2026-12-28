@@ -10,7 +10,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.marker.collection.KCRandomAccess
 import java.util.Spliterator
 
-abstract class AbstractEmptySet<out ElementT> :
+abstract class AbstractEmptySet<out ElementT> protected constructor() :
     AbstractEmptyCollection<ElementT, ReadOnlySetIterator<ElementT>>(), ReadOnlySet<ElementT> {
     final override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {

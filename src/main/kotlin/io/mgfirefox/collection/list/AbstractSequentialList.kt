@@ -13,7 +13,7 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.function.Consumer
 import java.util.function.UnaryOperator
 
-abstract class AbstractSequentialList<ElementT> : AbstractList<ElementT>() {
+abstract class AbstractSequentialList<ElementT> protected constructor() : AbstractList<ElementT>() {
     override fun isEqualTo(other: Any?): Boolean {
         if (this === other) {
             return Boolean.TRUE
