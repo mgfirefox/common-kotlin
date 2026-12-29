@@ -81,9 +81,9 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     }
 
     final override fun takeUntil(predicate: Predicate<ElementT>): StreamT {
-        val streamWithElementsUntilTrue = takeWhile { element -> !predicate(element) }
+        val streamWithTakenElementsUntilTrue = takeWhile { element -> !predicate(element) }
 
-        return streamWithElementsUntilTrue
+        return streamWithTakenElementsUntilTrue
     }
 
     final override fun drop(count: Integer32): StreamT {
