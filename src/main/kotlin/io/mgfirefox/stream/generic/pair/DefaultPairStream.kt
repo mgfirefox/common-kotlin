@@ -1,5 +1,6 @@
 package io.mgfirefox.stream.generic.pair
 
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
@@ -35,6 +36,13 @@ class DefaultPairStream<FirstT, SecondT>(pairStream: KCStream<Pair<FirstT, Secon
     }
 
     companion object {
+        @JvmStatic
+        fun <FirstT, SecondT> fromArray(
+            array: Array<Pair<FirstT, SecondT>>
+        ): DefaultPairStream<FirstT, SecondT> {
+            return DefaultPairStream(array.unwrapArray().toList())
+        }
+
         @JvmStatic
         fun <FirstT, SecondT> fromIterable(
             iterable: ReadOnlyIterable<Pair<FirstT, SecondT>>

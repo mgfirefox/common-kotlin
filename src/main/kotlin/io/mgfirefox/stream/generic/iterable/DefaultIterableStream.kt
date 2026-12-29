@@ -1,5 +1,6 @@
 package io.mgfirefox.stream.generic.iterable
 
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
@@ -35,6 +36,13 @@ class DefaultIterableStream<ElementT>(iterableStream: KCStream<ReadOnlyIterable<
     }
 
     companion object {
+        @JvmStatic
+        fun <ElementT> fromArray(
+            array: Array<ReadOnlyIterable<ElementT>>
+        ): DefaultIterableStream<ElementT> {
+            return DefaultIterableStream(array.unwrapArray().toList())
+        }
+
         @JvmStatic
         fun <ElementT> fromIterable(
             iterable: ReadOnlyIterable<ReadOnlyIterable<ElementT>>
