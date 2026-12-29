@@ -1,4 +1,4 @@
-package io.mgfirefox.stream.element
+package io.mgfirefox.stream.generic.element
 
 import java.util.stream.Stream
 

@@ -5,7 +5,7 @@ import io.mgfirefox.collection.iterator.list.ListIterator
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
 import io.mgfirefox.utility.validation.validateIndexForInsert
 

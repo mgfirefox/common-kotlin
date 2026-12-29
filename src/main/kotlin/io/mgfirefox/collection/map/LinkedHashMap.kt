@@ -16,7 +16,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.element.pair.DefaultPairStream
+import io.mgfirefox.stream.generic.pair.DefaultPairStream
 import io.mgfirefox.utility.validation.validateKey
 
 class LinkedHashMap<KeyT, ValueT>(private val linkedHashMap: KCLinkedHashMap<KeyT, ValueT>) :

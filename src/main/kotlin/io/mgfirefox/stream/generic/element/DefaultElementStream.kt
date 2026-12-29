@@ -1,15 +1,15 @@
-package io.mgfirefox.stream.element
+package io.mgfirefox.stream.generic.element
 
 import io.mgfirefox.data.array.bool.BooleanArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf32CharacterArray
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.array.number.Float32Array
 import io.mgfirefox.data.array.number.Float64Array
 import io.mgfirefox.data.array.number.Integer16Array
 import io.mgfirefox.data.array.number.Integer32Array
 import io.mgfirefox.data.array.number.Integer64Array
 import io.mgfirefox.data.array.number.Integer8Array
-import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.character.utf.Utf32Character
@@ -20,62 +20,34 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.pair.Pair
-import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KCStream
-import io.mgfirefox.stream.Stream
-import io.mgfirefox.stream.element.iterable.DefaultIterableStream
-import io.mgfirefox.stream.element.pair.DefaultPairStream
+import io.mgfirefox.stream.generic.iterable.DefaultIterableStream
+import io.mgfirefox.stream.generic.iterable.IterableStream
+import io.mgfirefox.stream.generic.pair.DefaultPairStream
+import io.mgfirefox.stream.generic.pair.PairStream
 
 class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
-    AbstractElementStream<ElementT, DefaultElementStream<ElementT>>(elementStream) {
-    override fun <ResultT> map(
-        mapper: Mapper<ElementT, ResultT>
-    ): DefaultElementStream<ResultT> {
-        return super.map(mapper) as DefaultElementStream<ResultT>
+    AbstractElementStream<ElementT>(elementStream) {
+    override fun createDerivedStream(stream: KCStream<ElementT>): ElementStream<ElementT> {
+        return createElementStream(stream)
     }
 
-    override fun <ResultT, OtherT> mapToPair(
-        mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
-    ): DefaultPairStream<ResultT, OtherT> {
-        return super.mapToPair(mapper) as DefaultPairStream<ResultT, OtherT>
-    }
-
-    override fun <ResultT, OtherT> mapToPair(
-        mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
-    ): DefaultPairStream<ResultT, OtherT> {
-        return super.mapToPair(mapper, otherMapper) as DefaultPairStream<ResultT, OtherT>
-    }
-
-    override fun <ResultT> mapToIterable(
-        mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): DefaultIterableStream<ResultT> {
-        return super.mapToIterable(mapper) as DefaultIterableStream<ResultT>
-    }
-
-    override fun <OtherT> zip(
-        other: Stream<OtherT, *>
-    ): DefaultPairStream<ElementT, OtherT> {
-        return super.zip(other) as DefaultPairStream<ElementT, OtherT>
-    }
-
-    override fun createDerived(stream: KCStream<ElementT>): DefaultElementStream<ElementT> {
-        return create(stream)
-    }
-
-    override fun <ElementT> create(stream: KCStream<ElementT>): DefaultElementStream<ElementT> {
+    override fun <ElementT> createElementStream(
+        stream: KCStream<ElementT>
+    ): ElementStream<ElementT> {
         return DefaultElementStream(stream)
     }
 
-    override fun <FirstT, SecondT> createPair(
+    override fun <FirstT, SecondT> createPairStream(
         stream: KCStream<Pair<FirstT, SecondT>>
-    ): DefaultPairStream<FirstT, SecondT> {
+    ): PairStream<FirstT, SecondT> {
         return DefaultPairStream(stream)
     }
 
-    override fun <ElementT> createIterable(
+    override fun <ElementT> createIterableStream(
         stream: KCStream<ReadOnlyIterable<ElementT>>
-    ): DefaultIterableStream<ElementT> {
+    ): IterableStream<ElementT> {
         return DefaultIterableStream(stream)
     }
 

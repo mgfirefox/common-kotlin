@@ -7,7 +7,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
 
 class FixedArray<ElementT> private constructor(private val data: Array<ElementT>) :

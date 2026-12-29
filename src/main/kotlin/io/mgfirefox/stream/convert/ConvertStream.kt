@@ -8,13 +8,13 @@ import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.data.array.bool.BooleanArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray
 import io.mgfirefox.data.array.character.utf.Utf32CharacterArray
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.array.number.Float32Array
 import io.mgfirefox.data.array.number.Float64Array
 import io.mgfirefox.data.array.number.Integer16Array
 import io.mgfirefox.data.array.number.Integer32Array
 import io.mgfirefox.data.array.number.Integer64Array
 import io.mgfirefox.data.array.number.Integer8Array
-import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.character.utf.Utf32Character

@@ -6,7 +6,7 @@ import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
 
 class LinkedHashSet<ElementT>(private val linkedHashSet: KCLinkedHashSet<ElementT>) :
     AbstractSet<ElementT>() {

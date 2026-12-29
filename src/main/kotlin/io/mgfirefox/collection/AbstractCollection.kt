@@ -17,9 +17,9 @@ import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractIterable
 import io.mgfirefox.`object`.iterable.KCIterable
 import io.mgfirefox.`object`.iterator.KCIterator
-import io.mgfirefox.stream.element.DefaultElementStream
-import io.mgfirefox.stream.element.JUSElementStream
-import io.mgfirefox.stream.element.unwrapJavaElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.JUSElementStream
+import io.mgfirefox.stream.generic.element.unwrapJavaElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.stream.Stream

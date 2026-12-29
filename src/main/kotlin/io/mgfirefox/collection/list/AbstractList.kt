@@ -25,7 +25,7 @@ import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
-import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
 import java.util.function.UnaryOperator

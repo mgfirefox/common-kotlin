@@ -16,7 +16,7 @@ import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
 import io.mgfirefox.`object`.countable.isEmpty
-import io.mgfirefox.stream.element.DefaultElementStream
+import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.function.Consumer
 import java.util.function.UnaryOperator
