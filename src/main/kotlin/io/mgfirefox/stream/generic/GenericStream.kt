@@ -21,14 +21,13 @@ interface GenericStream<ElementT, out StreamT> : Stream<ElementT, StreamT>,
     override fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
     ): PairStream<ResultT, OtherT>
-
+    // @formatter:off
     override fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
     ): PairStream<ResultT, OtherT>
-
     override fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): IterableStream<ResultT>
+    ): IterableStream<ResultT> // @formatter:on
 
     override fun <OtherT> zip(other: Stream<OtherT, *>): PairStream<ElementT, OtherT>
 }

@@ -11,18 +11,16 @@ interface TransformStream<out ElementT, out StreamT> : Stream<ElementT, StreamT>
 // @formatter:off
     where StreamT : TransformStream<ElementT, StreamT> { // @formatter:on
     fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): TransformStream<ResultT, *>
-
     fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
     ): PairTransformStream<ResultT, OtherT, *>
-
+    // @formatter:off
     fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
     ): PairTransformStream<ResultT, OtherT, *>
-
     fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): IterableTransformStream<ResultT, *>
+    ): IterableTransformStream<ResultT, *> // @formatter:on
 
     fun <OtherT> zip(other: Stream<OtherT, *>): PairTransformStream<ElementT, OtherT, *>
 }
