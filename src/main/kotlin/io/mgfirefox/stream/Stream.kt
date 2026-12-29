@@ -5,12 +5,12 @@ package io.mgfirefox.stream
 interface Stream<out ElementT, out StreamT>
 // @formatter:off
     where StreamT : Stream<ElementT, StreamT> { // @formatter:on
-    fun unwrapStream(): KCStream<ElementT>
+    fun unwrapStream(): KSStream<ElementT>
 }
 
 fun <ElementT, StreamT> StreamT.toJavaStream(): JUSStream<ElementT, *>
 // @formatter:off
-    where StreamT : KCStream<ElementT> { // @formatter:on
+    where StreamT : KSStream<ElementT> { // @formatter:on
     return toList().stream()
 }
 

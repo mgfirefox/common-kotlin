@@ -12,7 +12,7 @@ import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
-import io.mgfirefox.stream.KCStream
+import io.mgfirefox.stream.KSStream
 import io.mgfirefox.stream.Stream
 import io.mgfirefox.stream.generic.element.ElementStream
 import io.mgfirefox.stream.generic.iterable.IterableStream
@@ -20,7 +20,7 @@ import io.mgfirefox.stream.generic.pair.PairStream
 import io.mgfirefox.utility.validation.validateNonNegative
 
 abstract class AbstractGenericStream<ElementT, out StreamT> protected constructor(
-    private val genericStream: KCStream<ElementT>
+    private val genericStream: KSStream<ElementT>
 ) : GenericStream<ElementT, StreamT>
 // @formatter:off
     where StreamT : GenericStream<ElementT, StreamT> { // @formatter:on
@@ -103,7 +103,7 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     }
 
     final override fun reverse(): StreamT {
-        val reversedStream = createDerivedStream(genericStream.reversed())
+        val reversedStream = createDerivedStream(genericStream.toList().asReversed().asSequence())
 
         return reversedStream
     }
@@ -114,7 +114,7 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         return shuffledStream
     }
 
-    final override fun unwrapStream(): KCStream<ElementT> {
+    final override fun unwrapStream(): KSStream<ElementT> {
         return genericStream
     }
 
@@ -143,21 +143,21 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         return linkedHashSet
     }
 
-    protected abstract fun createDerivedStream(stream: KCStream<ElementT>): StreamT
+    protected abstract fun createDerivedStream(stream: KSStream<ElementT>): StreamT
 
     protected abstract fun <ElementT> createElementStream(
-        stream: KCStream<ElementT>
+        stream: KSStream<ElementT>
     ): ElementStream<ElementT>
 
     protected abstract fun <FirstT, SecondT> createPairStream(
-        stream: KCStream<Pair<FirstT, SecondT>>
+        stream: KSStream<Pair<FirstT, SecondT>>
     ): PairStream<FirstT, SecondT>
 
     protected abstract fun <ElementT> createIterableStream(
-        stream: KCStream<ReadOnlyIterable<ElementT>>
+        stream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
 
-    private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KCStream<ResultT> {
+    private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KSStream<ResultT> {
         val mappedStream = genericStream.map(mapper)
 
         return mappedStream

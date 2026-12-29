@@ -21,32 +21,32 @@ import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
-import io.mgfirefox.stream.KCStream
+import io.mgfirefox.stream.KSStream
 import io.mgfirefox.stream.generic.iterable.DefaultIterableStream
 import io.mgfirefox.stream.generic.iterable.IterableStream
 import io.mgfirefox.stream.generic.pair.DefaultPairStream
 import io.mgfirefox.stream.generic.pair.PairStream
 
-class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
+class DefaultElementStream<ElementT>(elementStream: KSStream<ElementT>) :
     AbstractElementStream<ElementT>(elementStream) {
-    override fun createDerivedStream(stream: KCStream<ElementT>): ElementStream<ElementT> {
+    override fun createDerivedStream(stream: KSStream<ElementT>): ElementStream<ElementT> {
         return createElementStream(stream)
     }
 
     override fun <ElementT> createElementStream(
-        stream: KCStream<ElementT>
+        stream: KSStream<ElementT>
     ): ElementStream<ElementT> {
         return DefaultElementStream(stream)
     }
 
     override fun <FirstT, SecondT> createPairStream(
-        stream: KCStream<Pair<FirstT, SecondT>>
+        stream: KSStream<Pair<FirstT, SecondT>>
     ): PairStream<FirstT, SecondT> {
         return DefaultPairStream(stream)
     }
 
     override fun <ElementT> createIterableStream(
-        stream: KCStream<ReadOnlyIterable<ElementT>>
+        stream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT> {
         return DefaultIterableStream(stream)
     }
@@ -121,14 +121,14 @@ class DefaultElementStream<ElementT>(elementStream: KCStream<ElementT>) :
 
         @JvmStatic
         fun <ElementT> fromArray(array: Array<ElementT>): DefaultElementStream<ElementT> {
-            return DefaultElementStream(array.unwrapArray().toList())
+            return DefaultElementStream(array.unwrapArray().asSequence())
         }
 
         @JvmStatic
         fun <ElementT> fromIterable(
             iterable: ReadOnlyIterable<ElementT>
         ): DefaultElementStream<ElementT> {
-            return DefaultElementStream(iterable)
+            return DefaultElementStream(iterable.unwrapReadOnlyIterable().asSequence())
         }
     }
 }

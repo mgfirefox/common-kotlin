@@ -5,7 +5,7 @@ package io.mgfirefox.stream.generic.element
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.JUSStream
-import io.mgfirefox.stream.KCStream
+import io.mgfirefox.stream.KSStream
 import io.mgfirefox.stream.convert.ConvertStream
 import io.mgfirefox.stream.filter.FilterStream
 import io.mgfirefox.stream.generic.GenericStream
@@ -13,22 +13,24 @@ import io.mgfirefox.stream.generic.iterable.DefaultIterableStream
 import io.mgfirefox.stream.generic.pair.DefaultPairStream
 import io.mgfirefox.stream.order.OrderStream
 import io.mgfirefox.stream.transform.TransformStream
+import kotlin.streams.asSequence
+import kotlin.streams.asStream
 
 interface ElementStream<ElementT> : GenericStream<ElementT, ElementStream<ElementT>>,
     TransformStream<ElementT, ElementStream<ElementT>>,
     FilterStream<ElementT, ElementStream<ElementT>>, OrderStream<ElementT, ElementStream<ElementT>>,
     ConvertStream<ElementT, ElementStream<ElementT>>
 
-fun <ElementT, StreamT> StreamT.toStream(): KCStream<ElementT>
+fun <ElementT, StreamT> StreamT.toStream(): KSStream<ElementT>
 // @formatter:off
     where StreamT : JUSElementStream<ElementT> { // @formatter:on
-    return toList()
+    return asSequence()
 }
 
 fun <ElementT, StreamT> StreamT.toJavaElementStream(): JUSElementStream<ElementT>
 // @formatter:off
-    where StreamT : KCStream<ElementT> { // @formatter:on
-    return toList().stream()
+    where StreamT : KSStream<ElementT> { // @formatter:on
+    return asStream()
 }
 
 fun <ElementT, StreamT> StreamT.wrapDefaultElementStream(): DefaultElementStream<ElementT>
