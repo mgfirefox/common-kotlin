@@ -3,7 +3,7 @@ package io.mgfirefox.stream.element
 import io.mgfirefox.collection.array.FixedArray
 import io.mgfirefox.collection.list.ArrayList
 import io.mgfirefox.collection.set.LinkedHashSet
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String

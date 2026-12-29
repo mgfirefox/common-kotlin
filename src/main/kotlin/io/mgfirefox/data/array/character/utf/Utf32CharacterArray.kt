@@ -1,6 +1,6 @@
 package io.mgfirefox.data.array.character.utf
 
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.character.utf.Utf32Character

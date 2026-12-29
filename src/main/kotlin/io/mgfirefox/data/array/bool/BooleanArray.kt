@@ -1,6 +1,6 @@
 package io.mgfirefox.data.array.bool
 
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.bool.KBoolean
 import io.mgfirefox.data.number.Integer32

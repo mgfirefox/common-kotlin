@@ -10,7 +10,7 @@ import io.mgfirefox.collection.iterator.set.SetIterator
 import io.mgfirefox.collection.set.KCSet
 import io.mgfirefox.collection.set.ReadOnlySet
 import io.mgfirefox.collection.set.Set
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional

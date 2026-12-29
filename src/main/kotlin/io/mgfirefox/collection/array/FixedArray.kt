@@ -2,7 +2,7 @@ package io.mgfirefox.collection.array
 
 import io.mgfirefox.collection.iterator.array.ArrayIterator
 import io.mgfirefox.collection.iterator.array.KCArrayIterator
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.function.initializer.array.ArrayInitializer
 import io.mgfirefox.`object`.accessor.index.indexes

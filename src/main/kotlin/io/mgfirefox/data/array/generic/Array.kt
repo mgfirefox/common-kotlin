@@ -1,4 +1,4 @@
-package io.mgfirefox.data.array.`object`
+package io.mgfirefox.data.array.generic
 
 import io.mgfirefox.data.array.bool.BooleanArray
 import io.mgfirefox.data.array.character.utf.Utf16CharacterArray

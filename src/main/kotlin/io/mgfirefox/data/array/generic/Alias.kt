@@ -1,4 +1,4 @@
-package io.mgfirefox.data.array.`object`
+package io.mgfirefox.data.array.generic
 
 import kotlin.Array
 

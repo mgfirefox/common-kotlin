@@ -9,7 +9,7 @@ import io.mgfirefox.data.array.number.Integer16Array
 import io.mgfirefox.data.array.number.Integer32Array
 import io.mgfirefox.data.array.number.Integer64Array
 import io.mgfirefox.data.array.number.Integer8Array
-import io.mgfirefox.data.array.`object`.Array
+import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.character.utf.Utf16Character
 import io.mgfirefox.data.character.utf.Utf32Character
