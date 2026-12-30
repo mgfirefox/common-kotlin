@@ -6,6 +6,7 @@ import io.mgfirefox.collection.set.LinkedHashSet
 import io.mgfirefox.data.array.generic.Array
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.data.pair.with
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
@@ -37,7 +38,7 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     final override fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, ResultT>, otherMapper: Mapper<ElementT, OtherT>
     ): PairStream<ResultT, OtherT> {
-        return mapToPair { element -> Pair(mapper(element), otherMapper(element)) }
+        return mapToPair { element -> mapper(element) with otherMapper(element) }
     }
 
     final override fun <ResultT> mapToIterable(
