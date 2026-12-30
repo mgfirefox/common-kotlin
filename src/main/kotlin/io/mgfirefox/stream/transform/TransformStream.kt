@@ -4,13 +4,14 @@ import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.Stream
+import io.mgfirefox.stream.transform.element.ElementTransformStream
 import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 import io.mgfirefox.stream.transform.pair.PairTransformStream
 
 interface TransformStream<out ElementT, out StreamT> : Stream<ElementT, StreamT>
 // @formatter:off
     where StreamT : TransformStream<ElementT, StreamT> { // @formatter:on
-    fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): TransformStream<ResultT, *>
+    fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementTransformStream<ResultT, *>
     fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
     ): PairTransformStream<ResultT, OtherT, *>
