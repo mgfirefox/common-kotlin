@@ -2,8 +2,10 @@ package io.mgfirefox.stream.transform
 
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.function.mapper.Mapper
+import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.Stream
+import io.mgfirefox.stream.transform.comparable.ComparableTransformStream
 import io.mgfirefox.stream.transform.element.ElementTransformStream
 import io.mgfirefox.stream.transform.iterable.IterableTransformStream
 import io.mgfirefox.stream.transform.pair.PairTransformStream
@@ -21,7 +23,12 @@ interface TransformStream<out ElementT, out StreamT> : Stream<ElementT, StreamT>
     ): PairTransformStream<ResultT, OtherT, *>
     fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
-    ): IterableTransformStream<ResultT, *> // @formatter:on
+    ): IterableTransformStream<ResultT, *>
+    fun <ComparableT> mapToComparable(
+        mapper: Mapper<ElementT, ComparableT>
+    ): ComparableTransformStream<ComparableT, *>
+    // @formatter:off
+        where ComparableT : Comparable<ComparableT> // @formatter:on // @formatter:on
 
     fun <OtherT> zip(other: Stream<OtherT, *>): PairTransformStream<ElementT, OtherT, *>
 }

@@ -11,10 +11,12 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.mapper.Mapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
+import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.stream.KSStream
 import io.mgfirefox.stream.Stream
+import io.mgfirefox.stream.generic.comparable.ComparableStream
 import io.mgfirefox.stream.generic.element.ElementStream
 import io.mgfirefox.stream.generic.iterable.IterableStream
 import io.mgfirefox.stream.generic.pair.PairStream
@@ -45,6 +47,14 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
     ): IterableStream<ResultT> {
         return createIterableStream(genericStream.map(mapper))
+    }
+
+    final override fun <ComparableT> mapToComparable(
+        mapper: Mapper<ElementT, ComparableT>
+    ): ComparableStream<ComparableT>
+    // @formatter:off
+        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        return createComparableStream(genericStream.map(mapper))
     }
 
     final override fun <OtherT> zip(other: Stream<OtherT, *>): PairStream<ElementT, OtherT> {
@@ -157,6 +167,12 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     protected abstract fun <ElementT> createIterableStream(
         stream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
+
+    protected abstract fun <ComparableT> createComparableStream(
+        stream: KSStream<ComparableT>
+    ): ComparableStream<ComparableT>
+    // @formatter:off
+        where ComparableT : Comparable<ComparableT> // @formatter:on
 
     private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KSStream<ResultT> {
         val mappedStream = genericStream.map(mapper)

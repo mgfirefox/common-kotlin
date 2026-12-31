@@ -20,8 +20,11 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.number.Integer64
 import io.mgfirefox.data.number.Integer8
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.KSStream
+import io.mgfirefox.stream.generic.comparable.ComparableStream
+import io.mgfirefox.stream.generic.comparable.DefaultComparableStream
 import io.mgfirefox.stream.generic.iterable.DefaultIterableStream
 import io.mgfirefox.stream.generic.iterable.IterableStream
 import io.mgfirefox.stream.generic.pair.DefaultPairStream
@@ -49,6 +52,14 @@ class DefaultElementStream<ElementT>(elementStream: KSStream<ElementT>) :
         stream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT> {
         return DefaultIterableStream(stream)
+    }
+
+    override fun <ComparableT> createComparableStream(
+        stream: KSStream<ComparableT>
+    ): ComparableStream<ComparableT>
+    // @formatter:off
+        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        return DefaultComparableStream(stream)
     }
 
     companion object {
