@@ -6,18 +6,6 @@ import io.mgfirefox.data.bool.Boolean
 
 typealias Predicate<ElementT> = (ElementT) -> Boolean
 
-private fun <ElementT, PredicateT> PredicateT.toPredicate(): KPredicate<ElementT>
-// @formatter:off
-    where PredicateT : JUFPredicate<ElementT> { // @formatter:on
-    return { element -> test(element) }
-}
-
-private fun <ElementT, PredicateT> PredicateT.toJavaPredicate(): JUFPredicate<ElementT>
-// @formatter:off
-    where PredicateT : KPredicate<ElementT> { // @formatter:on
-    return { element -> this(element) }
-}
-
 fun <ElementT, PredicateT> PredicateT.wrapPredicate(): Predicate<ElementT>
 // @formatter:off
     where PredicateT : KPredicate<ElementT> { // @formatter:on
@@ -40,4 +28,16 @@ fun <ElementT, PredicateT> PredicateT.unwrapJavaPredicate(): JUFPredicate<Elemen
 // @formatter:off
     where PredicateT : Predicate<ElementT> { // @formatter:on
     return unwrapPredicate().toJavaPredicate()
+}
+
+private fun <ElementT, PredicateT> PredicateT.toPredicate(): KPredicate<ElementT>
+// @formatter:off
+        where PredicateT : JUFPredicate<ElementT> { // @formatter:on
+    return { element -> test(element) }
+}
+
+private fun <ElementT, PredicateT> PredicateT.toJavaPredicate(): JUFPredicate<ElementT>
+// @formatter:off
+        where PredicateT : KPredicate<ElementT> { // @formatter:on
+    return { element -> this(element) }
 }

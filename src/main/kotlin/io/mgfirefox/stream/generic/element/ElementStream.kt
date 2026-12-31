@@ -22,18 +22,6 @@ interface ElementStream<ElementT> : GenericStream<ElementT, ElementStream<Elemen
     ElementOrderStream<ElementT, ElementStream<ElementT>>,
     ElementConvertStream<ElementT, ElementStream<ElementT>>
 
-private fun <ElementT, StreamT> StreamT.toStream(): KSStream<ElementT>
-// @formatter:off
-    where StreamT : JUSElementStream<ElementT> { // @formatter:on
-    return asSequence()
-}
-
-private fun <ElementT, StreamT> StreamT.toJavaElementStream(): JUSElementStream<ElementT>
-// @formatter:off
-    where StreamT : KSStream<ElementT> { // @formatter:on
-    return asStream()
-}
-
 fun <ElementT, StreamT> StreamT.wrapDefaultElementStream(): DefaultElementStream<ElementT>
 // @formatter:off
     where StreamT : JUSElementStream<ElementT> { // @formatter:on
@@ -62,4 +50,16 @@ fun <ElementT, StreamT> StreamT.unwrapJavaElementStream(): JUSElementStream<Elem
 // @formatter:off
     where StreamT : ElementStream<ElementT> { // @formatter:on
     return unwrapStream().toJavaElementStream()
+}
+
+private fun <ElementT, StreamT> StreamT.toStream(): KSStream<ElementT>
+// @formatter:off
+        where StreamT : JUSElementStream<ElementT> { // @formatter:on
+    return asSequence()
+}
+
+private fun <ElementT, StreamT> StreamT.toJavaElementStream(): JUSElementStream<ElementT>
+// @formatter:off
+        where StreamT : KSStream<ElementT> { // @formatter:on
+    return asStream()
 }
