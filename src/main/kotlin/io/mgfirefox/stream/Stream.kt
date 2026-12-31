@@ -8,7 +8,7 @@ interface Stream<out ElementT, out StreamT>
     fun unwrapStream(): KSStream<ElementT>
 }
 
-fun <ElementT, StreamT> StreamT.toJavaStream(): JUSStream<ElementT, *>
+private fun <ElementT, StreamT> StreamT.toJavaStream(): JUSStream<ElementT, *>
 // @formatter:off
     where StreamT : KSStream<ElementT> { // @formatter:on
     return toList().stream()
