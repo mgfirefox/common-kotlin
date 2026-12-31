@@ -29,13 +29,17 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
 // @formatter:off
     where StreamT : GenericStream<ElementT, StreamT> { // @formatter:on
     final override fun <ResultT> map(mapper: Mapper<ElementT, ResultT>): ElementStream<ResultT> {
-        return createElementStream(mapStream(mapper))
+        val elementStream = createElementStream(mapStream(mapper))
+
+        return elementStream
     }
 
     final override fun <ResultT, OtherT> mapToPair(
         mapper: Mapper<ElementT, Pair<ResultT, OtherT>>
     ): PairStream<ResultT, OtherT> {
-        return createPairStream(mapStream(mapper))
+        val pairStream = createPairStream(mapStream(mapper))
+
+        return pairStream
     }
 
     final override fun <ResultT, OtherT> mapToPair(
@@ -47,7 +51,9 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     final override fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
     ): IterableStream<ResultT> {
-        return createIterableStream(mapStream(mapper))
+        val iterableStream = createIterableStream(mapStream(mapper))
+
+        return iterableStream
     }
 
     final override fun <ResultT> mapToComparable(
@@ -55,7 +61,9 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     ): ComparableStream<ResultT>
     // @formatter:off
         where ResultT : Comparable<ResultT> { // @formatter:on
-        return createComparableStream(mapStream(mapper))
+        val comparableStream = createComparableStream(mapStream(mapper))
+
+        return comparableStream
     }
 
     final override fun <OtherT> zip(other: Stream<OtherT, *>): PairStream<ElementT, OtherT> {
