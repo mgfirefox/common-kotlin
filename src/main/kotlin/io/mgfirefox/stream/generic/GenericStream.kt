@@ -30,11 +30,11 @@ interface GenericStream<ElementT, out StreamT> : Stream<ElementT, StreamT>,
     override fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
     ): IterableStream<ResultT>
-    override fun <ComparableT> mapToComparable(
-        mapper: Mapper<ElementT, ComparableT>
-    ): ComparableStream<ComparableT>
+    override fun <ResultT> mapToComparable(
+        mapper: Mapper<ElementT, ResultT>
+    ): ComparableStream<ResultT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> // @formatter:on // @formatter:on
+        where ResultT : Comparable<ResultT> // @formatter:on // @formatter:on
 
     override fun <OtherT> zip(other: Stream<OtherT, *>): PairStream<ElementT, OtherT>
 }

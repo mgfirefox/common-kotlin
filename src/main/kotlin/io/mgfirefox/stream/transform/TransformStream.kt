@@ -24,11 +24,11 @@ interface TransformStream<out ElementT, out StreamT> : Stream<ElementT, StreamT>
     fun <ResultT> mapToIterable(
         mapper: Mapper<ElementT, ReadOnlyIterable<ResultT>>
     ): IterableTransformStream<ResultT, *>
-    fun <ComparableT> mapToComparable(
-        mapper: Mapper<ElementT, ComparableT>
-    ): ComparableTransformStream<ComparableT, *>
+    fun <ResultT> mapToComparable(
+        mapper: Mapper<ElementT, ResultT>
+    ): ComparableTransformStream<ResultT, *>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> // @formatter:on // @formatter:on
+        where ResultT : Comparable<ResultT> // @formatter:on // @formatter:on
 
     fun <OtherT> zip(other: Stream<OtherT, *>): PairTransformStream<ElementT, OtherT, *>
 }

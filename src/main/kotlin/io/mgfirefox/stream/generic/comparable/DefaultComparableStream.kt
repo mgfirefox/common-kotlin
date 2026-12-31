@@ -12,11 +12,11 @@ import io.mgfirefox.stream.generic.iterable.IterableStream
 import io.mgfirefox.stream.generic.pair.DefaultPairStream
 import io.mgfirefox.stream.generic.pair.PairStream
 
-class DefaultComparableStream<ComparableT>(comparableStream: KSStream<ComparableT>) :
-    AbstractComparableStream<ComparableT>(comparableStream)
+class DefaultComparableStream<ElementT>(comparableStream: KSStream<ElementT>) :
+    AbstractComparableStream<ElementT>(comparableStream)
 // @formatter:off
-    where ComparableT : Comparable<ComparableT> { // @formatter:on
-    override fun createDerivedStream(stream: KSStream<ComparableT>): ComparableStream<ComparableT> {
+    where ElementT : Comparable<ElementT> { // @formatter:on
+    override fun createDerivedStream(stream: KSStream<ElementT>): ComparableStream<ElementT> {
         return createComparableStream(stream)
     }
 
@@ -38,28 +38,28 @@ class DefaultComparableStream<ComparableT>(comparableStream: KSStream<Comparable
         return DefaultIterableStream(iterableStream)
     }
 
-    override fun <ComparableT> createComparableStream(
-        comparableStream: KSStream<ComparableT>
-    ): ComparableStream<ComparableT>
+    override fun <ElementT> createComparableStream(
+        comparableStream: KSStream<ElementT>
+    ): ComparableStream<ElementT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        where ElementT : Comparable<ElementT> { // @formatter:on
         return DefaultComparableStream(comparableStream)
     }
 
     companion object {
         @JvmStatic
-        fun <ComparableT> fromArray(array: Array<ComparableT>): DefaultComparableStream<ComparableT>
+        fun <ElementT> fromArray(array: Array<ElementT>): DefaultComparableStream<ElementT>
         // @formatter:off
-            where ComparableT : Comparable<ComparableT> { // @formatter:on
+            where ElementT : Comparable<ElementT> { // @formatter:on
             return DefaultComparableStream(array.unwrapArray().asSequence())
         }
 
         @JvmStatic
-        fun <ComparableT> fromIterable(
-            iterable: ReadOnlyIterable<ComparableT>
-        ): DefaultComparableStream<ComparableT>
+        fun <ElementT> fromIterable(
+            iterable: ReadOnlyIterable<ElementT>
+        ): DefaultComparableStream<ElementT>
         // @formatter:off
-            where ComparableT : Comparable<ComparableT> { // @formatter:on
+            where ElementT : Comparable<ElementT> { // @formatter:on
             return DefaultComparableStream(iterable.unwrapReadOnlyIterable().asSequence())
         }
     }

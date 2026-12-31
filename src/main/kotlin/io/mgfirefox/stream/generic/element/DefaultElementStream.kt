@@ -54,11 +54,11 @@ class DefaultElementStream<ElementT>(elementStream: KSStream<ElementT>) :
         return DefaultIterableStream(iterableStream)
     }
 
-    override fun <ComparableT> createComparableStream(
-        comparableStream: KSStream<ComparableT>
-    ): ComparableStream<ComparableT>
+    override fun <ElementT> createComparableStream(
+        comparableStream: KSStream<ElementT>
+    ): ComparableStream<ElementT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        where ElementT : Comparable<ElementT> { // @formatter:on
         return DefaultComparableStream(comparableStream)
     }
 

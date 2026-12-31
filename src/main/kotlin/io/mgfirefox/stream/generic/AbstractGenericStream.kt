@@ -49,11 +49,11 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         return createIterableStream(mapStream(mapper))
     }
 
-    final override fun <ComparableT> mapToComparable(
-        mapper: Mapper<ElementT, ComparableT>
-    ): ComparableStream<ComparableT>
+    final override fun <ResultT> mapToComparable(
+        mapper: Mapper<ElementT, ResultT>
+    ): ComparableStream<ResultT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        where ResultT : Comparable<ResultT> { // @formatter:on
         return createComparableStream(mapStream(mapper))
     }
 
@@ -168,11 +168,11 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         iterableStream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
 
-    protected abstract fun <ComparableT> createComparableStream(
-        comparableStream: KSStream<ComparableT>
-    ): ComparableStream<ComparableT>
+    protected abstract fun <ElementT> createComparableStream(
+        comparableStream: KSStream<ElementT>
+    ): ComparableStream<ElementT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> // @formatter:on
+        where ElementT : Comparable<ElementT> // @formatter:on
 
     private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KSStream<ResultT> {
         val mappedStream = genericStream.map(mapper)

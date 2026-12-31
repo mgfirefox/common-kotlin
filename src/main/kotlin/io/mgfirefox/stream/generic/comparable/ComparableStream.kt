@@ -9,10 +9,10 @@ import io.mgfirefox.stream.generic.GenericStream
 import io.mgfirefox.stream.order.comparable.ComparableOrderStream
 import io.mgfirefox.stream.transform.comparable.ComparableTransformStream
 
-interface ComparableStream<ComparableT> : GenericStream<ComparableT, ComparableStream<ComparableT>>,
-    ComparableTransformStream<ComparableT, ComparableStream<ComparableT>>,
-    ComparableFilterStream<ComparableT, ComparableStream<ComparableT>>,
-    ComparableOrderStream<ComparableT, ComparableStream<ComparableT>>,
-    ComparableConvertStream<ComparableT, ComparableStream<ComparableT>>
+interface ComparableStream<ElementT> : GenericStream<ElementT, ComparableStream<ElementT>>,
+    ComparableTransformStream<ElementT, ComparableStream<ElementT>>,
+    ComparableFilterStream<ElementT, ComparableStream<ElementT>>,
+    ComparableOrderStream<ElementT, ComparableStream<ElementT>>,
+    ComparableConvertStream<ElementT, ComparableStream<ElementT>>
 // @formatter:off
-    where ComparableT : Comparable<ComparableT> // @formatter:on
+    where ElementT : Comparable<ElementT> // @formatter:on

@@ -38,11 +38,11 @@ class DefaultPairStream<FirstT, SecondT>(pairStream: KSStream<Pair<FirstT, Secon
         return DefaultIterableStream(iterableStream)
     }
 
-    override fun <ComparableT> createComparableStream(
-        comparableStream: KSStream<ComparableT>
-    ): ComparableStream<ComparableT>
+    override fun <ElementT> createComparableStream(
+        comparableStream: KSStream<ElementT>
+    ): ComparableStream<ElementT>
     // @formatter:off
-        where ComparableT : Comparable<ComparableT> { // @formatter:on
+        where ElementT : Comparable<ElementT> { // @formatter:on
         return DefaultComparableStream(comparableStream)
     }
 
