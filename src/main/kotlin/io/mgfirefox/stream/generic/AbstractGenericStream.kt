@@ -9,6 +9,7 @@ import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.pair.with
 import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.mapper.Mapper
+import io.mgfirefox.function.mapper.unwrapMapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
 import io.mgfirefox.`object`.comparable.Comparable
@@ -175,7 +176,7 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         where ElementT : Comparable<ElementT> // @formatter:on
 
     private fun <ResultT> mapStream(mapper: Mapper<ElementT, ResultT>): KSStream<ResultT> {
-        val mappedStream = genericStream.map(mapper)
+        val mappedStream = genericStream.map(mapper.unwrapMapper())
 
         return mappedStream
     }
