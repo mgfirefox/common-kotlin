@@ -28,7 +28,7 @@ fun <ElementT, StreamT> StreamT.wrapDefaultElementStream(): DefaultElementStream
     return DefaultElementStream(toStream())
 }
 
-fun <FirstT, SecondT, StreamT> StreamT.wrapDefaultIterableStream(): DefaultPairStream<FirstT, SecondT>
+fun <FirstT, SecondT, StreamT> StreamT.wrapDefaultPairStream(): DefaultPairStream<FirstT, SecondT>
 // @formatter:off
     where StreamT : JUSElementStream<Pair<FirstT, SecondT>> { // @formatter:on
     return DefaultPairStream(toStream())
