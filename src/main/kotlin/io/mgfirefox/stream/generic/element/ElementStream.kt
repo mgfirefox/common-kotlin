@@ -3,12 +3,14 @@
 package io.mgfirefox.stream.generic.element
 
 import io.mgfirefox.data.pair.Pair
+import io.mgfirefox.`object`.comparable.Comparable
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.stream.JUSStream
 import io.mgfirefox.stream.KSStream
 import io.mgfirefox.stream.convert.element.ElementConvertStream
 import io.mgfirefox.stream.filter.element.ElementFilterStream
 import io.mgfirefox.stream.generic.GenericStream
+import io.mgfirefox.stream.generic.comparable.DefaultComparableStream
 import io.mgfirefox.stream.generic.iterable.DefaultIterableStream
 import io.mgfirefox.stream.generic.pair.DefaultPairStream
 import io.mgfirefox.stream.order.element.ElementOrderStream
@@ -38,6 +40,13 @@ fun <ElementT, StreamT> StreamT.wrapDefaultIterableStream(): DefaultIterableStre
 // @formatter:off
     where StreamT : JUSElementStream<ReadOnlyIterable<ElementT>> { // @formatter:on
     return DefaultIterableStream(toStream())
+}
+
+fun <ElementT, StreamT> StreamT.wrapDefaultComparableStream(): DefaultComparableStream<ElementT>
+// @formatter:off
+    where ElementT : Comparable<ElementT>,
+          StreamT : JUSElementStream<ElementT> { // @formatter:on
+    return DefaultComparableStream(toStream())
 }
 
 fun <ElementT, StreamT> StreamT.unwrapJavaStream(): JUSStream<ElementT, *>
