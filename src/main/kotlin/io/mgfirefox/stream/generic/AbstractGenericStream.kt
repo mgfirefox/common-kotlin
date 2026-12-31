@@ -157,19 +157,19 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
     protected abstract fun createDerivedStream(stream: KSStream<ElementT>): StreamT
 
     protected abstract fun <ElementT> createElementStream(
-        stream: KSStream<ElementT>
+        elementStream: KSStream<ElementT>
     ): ElementStream<ElementT>
 
     protected abstract fun <FirstT, SecondT> createPairStream(
-        stream: KSStream<Pair<FirstT, SecondT>>
+        pairStream: KSStream<Pair<FirstT, SecondT>>
     ): PairStream<FirstT, SecondT>
 
     protected abstract fun <ElementT> createIterableStream(
-        stream: KSStream<ReadOnlyIterable<ElementT>>
+        iterableStream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT>
 
     protected abstract fun <ComparableT> createComparableStream(
-        stream: KSStream<ComparableT>
+        comparableStream: KSStream<ComparableT>
     ): ComparableStream<ComparableT>
     // @formatter:off
         where ComparableT : Comparable<ComparableT> // @formatter:on

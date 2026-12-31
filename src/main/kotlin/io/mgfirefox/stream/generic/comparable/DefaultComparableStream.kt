@@ -21,29 +21,29 @@ class DefaultComparableStream<ComparableT>(comparableStream: KSStream<Comparable
     }
 
     override fun <ElementT> createElementStream(
-        stream: KSStream<ElementT>
+        elementStream: KSStream<ElementT>
     ): ElementStream<ElementT> {
-        return DefaultElementStream(stream)
+        return DefaultElementStream(elementStream)
     }
 
     override fun <FirstT, SecondT> createPairStream(
-        stream: KSStream<Pair<FirstT, SecondT>>
+        pairStream: KSStream<Pair<FirstT, SecondT>>
     ): PairStream<FirstT, SecondT> {
-        return DefaultPairStream(stream)
+        return DefaultPairStream(pairStream)
     }
 
     override fun <ElementT> createIterableStream(
-        stream: KSStream<ReadOnlyIterable<ElementT>>
+        iterableStream: KSStream<ReadOnlyIterable<ElementT>>
     ): IterableStream<ElementT> {
-        return DefaultIterableStream(stream)
+        return DefaultIterableStream(iterableStream)
     }
 
     override fun <ComparableT> createComparableStream(
-        stream: KSStream<ComparableT>
+        comparableStream: KSStream<ComparableT>
     ): ComparableStream<ComparableT>
     // @formatter:off
         where ComparableT : Comparable<ComparableT> { // @formatter:on
-        return DefaultComparableStream(stream)
+        return DefaultComparableStream(comparableStream)
     }
 
     companion object {
