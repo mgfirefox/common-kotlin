@@ -322,7 +322,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> protected constructor
         }
 
         override fun removeIf(filter: JUFPredicate<ElementT>): KBoolean {
-            val predicate: Predicate<ElementT> = filter.wrapPredicate()
+            val predicate: Predicate<ElementT> = wrapPredicate(filter)
 
             var isAnyElementRemoved = Boolean.FALSE
 

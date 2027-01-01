@@ -231,7 +231,7 @@ abstract class AbstractRandomAccessList<ElementT> protected constructor() :
         }
 
         final override fun removeIf(filter: JUFPredicate<ElementT>): KBoolean {
-            val predicate: Predicate<ElementT> = filter.wrapPredicate()
+            val predicate: Predicate<ElementT> = wrapPredicate(filter)
 
             var isAnyElementRemoved = Boolean.FALSE
 

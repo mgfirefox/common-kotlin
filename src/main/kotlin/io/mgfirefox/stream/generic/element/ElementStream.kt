@@ -24,29 +24,37 @@ interface ElementStream<ElementT> : GenericStream<ElementT, ElementStream<Elemen
     ElementOrderStream<ElementT, ElementStream<ElementT>>,
     ElementConvertStream<ElementT, ElementStream<ElementT>>
 
-fun <ElementT, StreamT> StreamT.wrapDefaultElementStream(): DefaultElementStream<ElementT>
+fun <ElementT, StreamT> wrapDefaultElementStream(
+    elementStream: StreamT
+): DefaultElementStream<ElementT>
 // @formatter:off
     where StreamT : JUSElementStream<ElementT> { // @formatter:on
-    return DefaultElementStream(toStream())
+    return DefaultElementStream(elementStream.toStream())
 }
 
-fun <FirstT, SecondT, StreamT> StreamT.wrapDefaultPairStream(): DefaultPairStream<FirstT, SecondT>
+fun <FirstT, SecondT, StreamT> wrapDefaultPairStream(
+    pairStream: StreamT
+): DefaultPairStream<FirstT, SecondT>
 // @formatter:off
     where StreamT : JUSElementStream<Pair<FirstT, SecondT>> { // @formatter:on
-    return DefaultPairStream(toStream())
+    return DefaultPairStream(pairStream.toStream())
 }
 
-fun <ElementT, StreamT> StreamT.wrapDefaultIterableStream(): DefaultIterableStream<ElementT>
+fun <ElementT, StreamT> wrapDefaultIterableStream(
+    iterableStream: StreamT
+): DefaultIterableStream<ElementT>
 // @formatter:off
     where StreamT : JUSElementStream<ReadOnlyIterable<ElementT>> { // @formatter:on
-    return DefaultIterableStream(toStream())
+    return DefaultIterableStream(iterableStream.toStream())
 }
 
-fun <ElementT, StreamT> StreamT.wrapDefaultComparableStream(): DefaultComparableStream<ElementT>
+fun <ElementT, StreamT> wrapDefaultComparableStream(
+    comparableStream: StreamT
+): DefaultComparableStream<ElementT>
 // @formatter:off
     where ElementT : Comparable<ElementT>,
           StreamT : JUSElementStream<ElementT> { // @formatter:on
-    return DefaultComparableStream(toStream())
+    return DefaultComparableStream(comparableStream.toStream())
 }
 
 fun <ElementT, StreamT> StreamT.unwrapJavaStream(): JUSStream<ElementT, *>
