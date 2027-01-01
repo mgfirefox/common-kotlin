@@ -25,6 +25,9 @@ import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
+import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparator.Comparator
+import io.mgfirefox.`object`.comparator.DefaultComparator
 import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
@@ -615,20 +618,32 @@ abstract class AbstractList<ElementT> protected constructor() :
         }
 
         override fun sort(c: KComparator<in ElementT>?) {
-            val sortedElements = DefaultElementStream.fromIterable(this@AbstractList).toArray()
-            if (c == null) {
-                sortedElements.unwrapArray().sort()
+            if (this@AbstractList.count <= Integer32.P1) {
+                return
+            }
+
+            val sortedElements = if (c == null) {
+                @Suppress("UNCHECKED_CAST") val comparableMapper =
+                    { element: ElementT -> element as Comparable<Comparable<*>> }
+                @Suppress("UNCHECKED_CAST") val elementMapper =
+                    { element: Comparable<Comparable<*>> -> element as ElementT }
+
+                DefaultElementStream.fromIterable(this@AbstractList)
+                    .mapToComparable(comparableMapper).map(elementMapper).toArray()
             } else {
-                sortedElements.unwrapArray()
-                    .sortWith { element, other -> c.compare(element, other) }
+                val comparator: Comparator<ElementT> = DefaultComparator(c)
+
+                DefaultElementStream.fromIterable(this@AbstractList).sortWith(comparator).toArray()
             }
 
             val iterator: ListIterator<ElementT> = this@AbstractList.getIterator()
-            for (index: Integer32 in indexes) {
-                val element: ElementT = sortedElements[index]
+            while (iterator.hasNext == Boolean.TRUE) {
+                val index: Integer32 = iterator.getNextIndex()
                 iterator.moveToNext()
 
-                iterator.set(element)
+                val sortedElement: ElementT = sortedElements[index]
+
+                iterator.set(sortedElement)
             }
         }
     }

@@ -15,6 +15,9 @@ import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparator.Comparator
+import io.mgfirefox.`object`.comparator.DefaultComparator
 import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.stream.generic.element.DefaultElementStream
@@ -280,13 +283,23 @@ abstract class AbstractRandomAccessList<ElementT> protected constructor() :
         }
 
         final override fun sort(c: KComparator<in ElementT>?) {
-            val sortedElements =
-                DefaultElementStream.fromIterable(this@AbstractRandomAccessList).toArray()
-            if (c == null) {
-                sortedElements.unwrapArray().sort()
+            if (this@AbstractRandomAccessList.count <= Integer32.P1) {
+                return
+            }
+
+            val sortedElements = if (c == null) {
+                @Suppress("UNCHECKED_CAST") val comparableMapper =
+                    { element: ElementT -> element as Comparable<Comparable<*>> }
+                @Suppress("UNCHECKED_CAST") val elementMapper =
+                    { element: Comparable<Comparable<*>> -> element as ElementT }
+
+                DefaultElementStream.fromIterable(this@AbstractRandomAccessList)
+                    .mapToComparable(comparableMapper).map(elementMapper).toArray()
             } else {
-                sortedElements.unwrapArray()
-                    .sortWith { element, other -> c.compare(element, other) }
+                val comparator: Comparator<ElementT> = DefaultComparator(c)
+
+                DefaultElementStream.fromIterable(this@AbstractRandomAccessList)
+                    .sortWith(comparator).toArray()
             }
 
             for (index: Integer32 in this@AbstractRandomAccessList.indexes) {
