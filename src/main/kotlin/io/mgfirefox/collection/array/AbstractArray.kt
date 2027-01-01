@@ -292,6 +292,8 @@ abstract class AbstractArray<ElementT> protected constructor() :
         final override fun onNextRetrieved(): Optional<ElementT> {
             super.onNextRetrieved()
 
+            nextIndex = Optional.of(index + Integer32.P1)
+
             val nextIndex: Integer32 = getNextIndex()
             if (nextIndex >= this@AbstractArray.count) {
                 return Optional.EMPTY

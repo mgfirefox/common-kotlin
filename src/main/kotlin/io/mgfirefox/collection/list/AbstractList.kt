@@ -385,7 +385,7 @@ abstract class AbstractList<ElementT> protected constructor() :
         override fun onNextRetrieved(): Optional<ElementT> {
             super.onNextRetrieved()
 
-            nextIndex = Optional.of(getNextIndex())
+            nextIndex = Optional.of(index + Integer32.P1)
 
             return Optional.EMPTY
         }
