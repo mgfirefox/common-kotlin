@@ -1,7 +1,10 @@
 package io.mgfirefox.stream.order.element
 
+import io.mgfirefox.`object`.comparator.Comparator
 import io.mgfirefox.stream.order.OrderStream
 
-interface ElementOrderStream<out ElementT, out StreamT> : OrderStream<ElementT, StreamT>
+interface ElementOrderStream<ElementT, out StreamT> : OrderStream<ElementT, StreamT>
 // @formatter:off
-    where StreamT : ElementOrderStream<ElementT, StreamT> // @formatter:on
+    where StreamT : ElementOrderStream<ElementT, StreamT> { // @formatter:on
+    fun sortWith(comparator: Comparator<ElementT>): StreamT
+}
