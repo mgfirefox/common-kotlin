@@ -26,6 +26,9 @@ import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparator.Comparator
+import io.mgfirefox.`object`.comparator.DefaultComparator
 import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractIterable
@@ -614,7 +617,29 @@ abstract class AbstractArray<ElementT> protected constructor() :
         }
 
         final override fun sort(c: KComparator<in ElementT>?) {
-            throw UnsupportedOperationException()
+            if (this@AbstractArray.count <= Integer32.P1) {
+                return
+            }
+
+            val sortedElements = if (c == null) {
+                @Suppress("UNCHECKED_CAST") val comparableMapper =
+                    { element: ElementT -> element as Comparable<Comparable<*>> }
+                @Suppress("UNCHECKED_CAST") val elementMapper =
+                    { element: Comparable<Comparable<*>> -> element as ElementT }
+
+                DefaultElementStream.fromIterable(this@AbstractArray)
+                    .mapToComparable(comparableMapper).map(elementMapper).toArray()
+            } else {
+                val comparator: Comparator<ElementT> = DefaultComparator(c)
+
+                DefaultElementStream.fromIterable(this@AbstractArray).sortWith(comparator).toArray()
+            }
+
+            for (index: Integer32 in this@AbstractArray.indexes) {
+                val element: ElementT = sortedElements[index]
+
+                this@AbstractArray[index] = element
+            }
         }
 
         final override fun forEach(action: Consumer<in ElementT>) {
