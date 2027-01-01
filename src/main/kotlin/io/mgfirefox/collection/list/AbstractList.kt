@@ -25,6 +25,7 @@ import io.mgfirefox.exception.valid.IndexNotValidException
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
+import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.validation.validateIndex
 import java.util.Spliterator
@@ -613,7 +614,7 @@ abstract class AbstractList<ElementT> protected constructor() :
             }
         }
 
-        override fun sort(c: Comparator<in ElementT>?) {
+        override fun sort(c: KComparator<in ElementT>?) {
             val sortedElements = DefaultElementStream.fromIterable(this@AbstractList).toArray()
             if (c == null) {
                 sortedElements.unwrapArray().sort()

@@ -15,7 +15,6 @@ import io.mgfirefox.stream.generic.element.JUSElementStream
 import io.mgfirefox.stream.generic.element.unwrapJavaElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
-import java.util.stream.Stream
 
 abstract class AbstractEmptyCollection<out ElementT, out IteratorT> protected constructor() :
     AbstractEmptyIterable<ElementT, IteratorT>(), ReadOnlyCollection<ElementT>
@@ -120,7 +119,7 @@ abstract class AbstractEmptyCollection<out ElementT, out IteratorT> protected co
             return stream
         }
 
-        final override fun parallelStream(): Stream<@UnsafeVariance ElementT> {
+        final override fun parallelStream(): JUSElementStream<@UnsafeVariance ElementT> {
             return super.parallelStream()
         }
 

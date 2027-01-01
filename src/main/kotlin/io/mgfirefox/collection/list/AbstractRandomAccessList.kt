@@ -15,6 +15,7 @@ import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.stream.generic.element.DefaultElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
@@ -278,7 +279,7 @@ abstract class AbstractRandomAccessList<ElementT> protected constructor() :
             }
         }
 
-        final override fun sort(c: Comparator<in ElementT>?) {
+        final override fun sort(c: KComparator<in ElementT>?) {
             val sortedElements =
                 DefaultElementStream.fromIterable(this@AbstractRandomAccessList).toArray()
             if (c == null) {

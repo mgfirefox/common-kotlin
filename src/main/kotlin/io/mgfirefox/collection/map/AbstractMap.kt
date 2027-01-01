@@ -14,6 +14,7 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.pair.Pair
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.function.mapper.JUFMapper
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
@@ -21,7 +22,6 @@ import java.util.Spliterators
 import java.util.function.BiConsumer
 import java.util.function.BiFunction
 import java.util.function.Consumer
-import java.util.function.Function
 
 abstract class AbstractMap<KeyT, ValueT> protected constructor() :
     AbstractCollection<Pair<KeyT, ValueT>, MapIterator<KeyT, ValueT>>(), Map<KeyT, ValueT> {
@@ -480,7 +480,7 @@ abstract class AbstractMap<KeyT, ValueT> protected constructor() :
         }
 
         final override fun computeIfAbsent(
-            key: KeyT, mappingFunction: Function<in KeyT, out ValueT>
+            key: KeyT, mappingFunction: JUFMapper<KeyT, ValueT>
         ): ValueT {
             if (this@AbstractMap.containsKey(key) == Boolean.TRUE) {
                 val value = this@AbstractMap[key]

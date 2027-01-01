@@ -22,7 +22,6 @@ import io.mgfirefox.stream.generic.element.JUSElementStream
 import io.mgfirefox.stream.generic.element.unwrapJavaElementStream
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
-import java.util.stream.Stream
 
 abstract class AbstractCollection<ElementT, out IteratorT> protected constructor() :
     AbstractIterable<ElementT, IteratorT>(), Collection<ElementT>
@@ -275,7 +274,7 @@ abstract class AbstractCollection<ElementT, out IteratorT> protected constructor
             return stream
         }
 
-        final override fun parallelStream(): Stream<ElementT> {
+        final override fun parallelStream(): JUSElementStream<ElementT> {
             return super.parallelStream()
         }
 

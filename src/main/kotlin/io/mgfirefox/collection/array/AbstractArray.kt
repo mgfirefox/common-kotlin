@@ -26,6 +26,7 @@ import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
+import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.`object`.countable.isEmpty
 import io.mgfirefox.`object`.iterable.AbstractIterable
 import io.mgfirefox.`object`.iterable.KCIterable
@@ -37,7 +38,6 @@ import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.Spliterator
 import java.util.function.Consumer
 import java.util.function.UnaryOperator
-import java.util.stream.Stream
 
 abstract class AbstractArray<ElementT> protected constructor() :
     AbstractIterable<ElementT, ArrayIterator<ElementT>>(), Array<ElementT> {
@@ -509,7 +509,7 @@ abstract class AbstractArray<ElementT> protected constructor() :
             return stream
         }
 
-        final override fun parallelStream(): Stream<ElementT> {
+        final override fun parallelStream(): JUSElementStream<ElementT> {
             return super.parallelStream()
         }
 
@@ -613,7 +613,7 @@ abstract class AbstractArray<ElementT> protected constructor() :
             throw UnsupportedOperationException()
         }
 
-        final override fun sort(c: Comparator<in ElementT>?) {
+        final override fun sort(c: KComparator<in ElementT>?) {
             throw UnsupportedOperationException()
         }
 

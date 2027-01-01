@@ -9,6 +9,7 @@ import io.mgfirefox.data.string.utf.Utf16String
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
+import io.mgfirefox.`object`.comparator.KComparator
 import io.mgfirefox.utility.hash.HashCodeBuilder
 import java.util.function.Consumer
 import java.util.function.UnaryOperator
@@ -134,7 +135,7 @@ abstract class AbstractSequentialList<ElementT> protected constructor() : Abstra
             super.replaceAll(operator)
         }
 
-        final override fun sort(c: Comparator<in ElementT>?) {
+        final override fun sort(c: KComparator<in ElementT>?) {
             super.sort(c)
         }
 
