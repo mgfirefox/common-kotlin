@@ -5,7 +5,6 @@
 
 package io.mgfirefox.`object`.accessor.index
 
-import io.mgfirefox.data.bool.Boolean
 import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.range.open.RightOpenRange
 import io.mgfirefox.data.range.rorng
@@ -69,8 +68,7 @@ val <ElementT, AccessorT> AccessorT.indexes: RightOpenRange<Integer32>
 // @formatter:off
     where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
-        val indexes =
-            if (isEmpty == Boolean.TRUE) Integer32.U0 rorng Integer32.U0 else firstIndex rorng lastIndex
+        val indexes = Integer32.U0 rorng count
 
         return indexes
     }
@@ -79,8 +77,7 @@ val <ElementT, AccessorT> AccessorT.reversedIndexes: RightOpenRange<Integer32>
 // @formatter:off
         where AccessorT : ReadOnlyIndexAccessor<ElementT>, AccessorT : Countable // @formatter:on
     get() {
-        val indexes =
-            if (isEmpty == Boolean.TRUE) Integer32.U0 rorng Integer32.U0 else lastIndex rorng firstIndex
+        val reversedIndexes = count rorng Integer32.U0
 
-        return indexes
+        return reversedIndexes
     }
