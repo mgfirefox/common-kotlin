@@ -1,8 +1,8 @@
 package io.mgfirefox.`object`.comparator
 
-class DefaultComparator<ElementT>(comparator: KComparator<ElementT>) :
+class DefaultComparator<ElementT>(comparator: KComparator<in ElementT>) :
     AbstractComparator<ElementT>(comparator) {
-    override fun createComparator(comparator: KComparator<ElementT>): Comparator<ElementT> {
+    override fun createComparator(comparator: KComparator<in ElementT>): Comparator<ElementT> {
         return DefaultComparator(comparator)
     }
 }

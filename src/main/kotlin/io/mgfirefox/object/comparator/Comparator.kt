@@ -6,7 +6,7 @@ import io.mgfirefox.function.mapper.comparable.ComparableMapper
 interface Comparator<ElementT> {
     fun compare(element: ElementT, other: ElementT): Integer32
 
-    fun thenCompareWith(comparator: Comparator<ElementT>): Comparator<ElementT>
+    fun thenCompareWith(comparator: Comparator<in ElementT>): Comparator<ElementT>
     fun <KeyT> thenCompareByAscending(
         keyMapper: ComparableMapper<ElementT, KeyT>
     ): Comparator<ElementT>
@@ -17,7 +17,7 @@ interface Comparator<ElementT> {
 
     fun unwrapComparator(): KComparator<ElementT>
 
-    infix fun then(comparator: Comparator<ElementT>): Comparator<ElementT> {
+    infix fun then(comparator: Comparator<in ElementT>): Comparator<ElementT> {
         return thenCompareWith(comparator)
     }
 

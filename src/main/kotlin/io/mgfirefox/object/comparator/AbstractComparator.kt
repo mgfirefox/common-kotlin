@@ -4,17 +4,20 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.function.mapper.comparable.ComparableMapper
 import io.mgfirefox.function.mapper.comparable.unwrapComparableMapper
 
-abstract class AbstractComparator<ElementT>(private val comparator: KComparator<ElementT>) :
+abstract class AbstractComparator<ElementT>(comparator: KComparator<in ElementT>) :
     Comparator<ElementT> {
+    @Suppress("UNCHECKED_CAST")
+    private val comparator: KComparator<ElementT> = comparator as KComparator<ElementT>
+
     final override fun compare(element: ElementT, other: ElementT): Integer32 {
         return Integer32.of(comparator.compare(element, other))
     }
 
-    final override fun thenCompareWith(comparator: Comparator<ElementT>): Comparator<ElementT> {
+    final override fun thenCompareWith(comparator: Comparator<in ElementT>): Comparator<ElementT> {
         return createComparator(this.comparator.then(comparator.unwrapComparator()))
     }
 
-    final override fun then(comparator: Comparator<ElementT>): Comparator<ElementT> {
+    final override fun then(comparator: Comparator<in ElementT>): Comparator<ElementT> {
         return super.then(comparator)
     }
 
@@ -48,5 +51,7 @@ abstract class AbstractComparator<ElementT>(private val comparator: KComparator<
         return comparator
     }
 
-    protected abstract fun createComparator(comparator: KComparator<ElementT>): Comparator<ElementT>
+    protected abstract fun createComparator(
+        comparator: KComparator<in ElementT>
+    ): Comparator<ElementT>
 }
