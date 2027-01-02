@@ -13,6 +13,7 @@ import io.mgfirefox.function.mapper.unwrapMapper
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.unwrapPredicate
 import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparator.WriteOnlyComparator
 import io.mgfirefox.`object`.iterable.ReadOnlyIterable
 import io.mgfirefox.`object`.iterator.KCReadOnlyIterator
 import io.mgfirefox.stream.KSStream
@@ -120,6 +121,13 @@ abstract class AbstractGenericStream<ElementT, out StreamT> protected constructo
         val streamWithoutDroppedElementsUntilTrue = dropWhile { element -> !predicate(element) }
 
         return streamWithoutDroppedElementsUntilTrue
+    }
+
+    final override fun sortWith(comparator: WriteOnlyComparator<ElementT>): StreamT {
+        val sortedStream =
+            createDerivedStream(genericStream.sortedWith(comparator.unwrapWriteOnlyComparator()))
+
+        return sortedStream
     }
 
     final override fun reverse(): StreamT {
