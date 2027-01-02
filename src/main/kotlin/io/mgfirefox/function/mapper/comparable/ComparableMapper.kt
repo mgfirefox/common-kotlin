@@ -53,40 +53,10 @@ private class Result<ResultT>(val result: KComparable<ResultT>) : Comparable<Res
     }
 
     override fun unwrapComparable(): KComparable<ResultT> {
-        return Wrapper()
+        return result
     }
 
     override fun toString(): KUtf16String {
         return result.toString()
-    }
-
-    private inner class Wrapper : KComparable<ResultT> {
-        override fun equals(other: Any?): KBoolean {
-            if (this === other) {
-                return true
-            }
-
-            if (other !is KComparable<*>) {
-                return false
-            }
-
-            if (this@Result.result != other) {
-                return false
-            }
-
-            return true
-        }
-
-        override fun hashCode(): KInteger32 {
-            return this@Result.hashCode()
-        }
-
-        override fun compareTo(other: ResultT): KInteger32 {
-            return this@Result.compareWith(other).unwrapInteger32()
-        }
-
-        override fun toString(): KUtf16String {
-            return this@Result.toString()
-        }
     }
 }
