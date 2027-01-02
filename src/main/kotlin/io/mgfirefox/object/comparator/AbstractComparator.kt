@@ -1,22 +1,25 @@
 package io.mgfirefox.`object`.comparator
 
 import io.mgfirefox.data.number.Integer32
+import io.mgfirefox.function.comparer.Comparer
+import io.mgfirefox.function.comparer.unwrapComparer
+import io.mgfirefox.function.comparer.wrapComparer
 import io.mgfirefox.function.mapper.comparable.ComparableMapper
 import io.mgfirefox.function.mapper.comparable.unwrapComparableMapper
 
-abstract class AbstractComparator<ElementT>(comparator: KWriteOnlyComparator<ElementT>) :
+abstract class AbstractComparator<ElementT>(private val comparer: Comparer<ElementT>) :
     Comparator<ElementT> {
-    @Suppress("UNCHECKED_CAST")
-    private val comparator: KComparator<ElementT> = comparator as KComparator<ElementT>
+    constructor(comparator: KWriteOnlyComparator<ElementT>) : this(wrapComparer(comparator))
 
     final override fun compare(element: ElementT, other: ElementT): Integer32 {
-        return Integer32.of(comparator.compare(element, other))
+        return Integer32.of(comparer.unwrapComparer().compare(element, other))
     }
 
     final override fun thenCompareWith(
         comparator: WriteOnlyComparator<ElementT>
     ): Comparator<ElementT> {
-        return createComparator(this.comparator.then(comparator.unwrapWriteOnlyComparator()))
+        return createComparator(
+            comparer.unwrapComparer().then(comparator.unwrapWriteOnlyComparator()))
     }
 
     final override fun then(comparator: WriteOnlyComparator<ElementT>): Comparator<ElementT> {
@@ -26,7 +29,8 @@ abstract class AbstractComparator<ElementT>(comparator: KWriteOnlyComparator<Ele
     final override fun <KeyT> thenCompareByAscending(
         keyMapper: ComparableMapper<ElementT, KeyT>
     ): Comparator<ElementT> {
-        val comparator = createComparator(comparator.thenBy(keyMapper.unwrapComparableMapper()))
+        val comparator =
+            createComparator(comparer.unwrapComparer().thenBy(keyMapper.unwrapComparableMapper()))
 
         return comparator
     }
@@ -40,7 +44,8 @@ abstract class AbstractComparator<ElementT>(comparator: KWriteOnlyComparator<Ele
     final override fun <KeyT> thenCompareByDescending(
         keyMapper: ComparableMapper<ElementT, KeyT>
     ): Comparator<ElementT> {
-        return createComparator(comparator.thenByDescending(keyMapper.unwrapComparableMapper()))
+        return createComparator(
+            comparer.unwrapComparer().thenByDescending(keyMapper.unwrapComparableMapper()))
     }
 
     final override fun <KeyT> thenByDesc(
@@ -54,7 +59,7 @@ abstract class AbstractComparator<ElementT>(comparator: KWriteOnlyComparator<Ele
     }
 
     final override fun unwrapComparator(): KComparator<ElementT> {
-        return comparator
+        return comparer.unwrapComparer()
     }
 
     protected abstract fun createComparator(
