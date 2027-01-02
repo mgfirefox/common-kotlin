@@ -1,4 +1,4 @@
-@file:JvmName("ComparerUtility")
+@file:JvmName("Comparer")
 
 package io.mgfirefox.function.comparer
 

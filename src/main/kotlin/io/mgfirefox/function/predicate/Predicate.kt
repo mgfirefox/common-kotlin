@@ -1,4 +1,4 @@
-@file:JvmName("PredicateUtility")
+@file:JvmName("Predicate")
 
 package io.mgfirefox.function.predicate
 

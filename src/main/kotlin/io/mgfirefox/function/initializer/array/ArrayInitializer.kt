@@ -1,4 +1,4 @@
-@file:JvmName("ArrayInitializerUtility")
+@file:JvmName("ArrayInitializer")
 
 package io.mgfirefox.function.initializer.array
 

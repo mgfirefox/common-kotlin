@@ -1,4 +1,4 @@
-@file:JvmName("MapperUtility")
+@file:JvmName("Mapper")
 
 package io.mgfirefox.function.mapper
 
