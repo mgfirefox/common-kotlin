@@ -18,11 +18,11 @@ interface Comparator<ElementT> : WriteOnlyComparator<ElementT> {
         return thenCompareWith(comparator)
     }
 
-    infix fun <KeyT> thenByAsc(keyMapper: ComparableMapper<ElementT, KeyT>): Comparator<ElementT> {
+    infix fun <KeyT> thenAsc(keyMapper: ComparableMapper<ElementT, KeyT>): Comparator<ElementT> {
         return thenCompareByAscending(keyMapper)
     }
 
-    infix fun <KeyT> thenByDesc(keyMapper: ComparableMapper<ElementT, KeyT>): Comparator<ElementT> {
+    infix fun <KeyT> thenDesc(keyMapper: ComparableMapper<ElementT, KeyT>): Comparator<ElementT> {
         return thenCompareByDescending(keyMapper)
     }
 

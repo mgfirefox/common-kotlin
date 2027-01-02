@@ -35,10 +35,10 @@ abstract class AbstractComparator<ElementT>(private val comparer: Comparer<Eleme
         return comparator
     }
 
-    final override fun <KeyT> thenByAsc(
+    final override fun <KeyT> thenAsc(
         keyMapper: ComparableMapper<ElementT, KeyT>
     ): Comparator<ElementT> {
-        return super.thenByAsc(keyMapper)
+        return super.thenAsc(keyMapper)
     }
 
     final override fun <KeyT> thenCompareByDescending(
@@ -48,10 +48,10 @@ abstract class AbstractComparator<ElementT>(private val comparer: Comparer<Eleme
             comparer.unwrapComparer().thenByDescending(keyMapper.unwrapComparableMapper()))
     }
 
-    final override fun <KeyT> thenByDesc(
+    final override fun <KeyT> thenDesc(
         keyMapper: ComparableMapper<ElementT, KeyT>
     ): Comparator<ElementT> {
-        return super.thenByDesc(keyMapper)
+        return super.thenDesc(keyMapper)
     }
 
     final override fun unwrapWriteOnlyComparator(): KWriteOnlyComparator<ElementT> {
