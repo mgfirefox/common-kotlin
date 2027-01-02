@@ -7,6 +7,8 @@ import io.mgfirefox.data.number.Integer32
 import io.mgfirefox.data.optional.Optional
 import io.mgfirefox.data.range.rorng
 import io.mgfirefox.data.string.utf.Utf16String
+import io.mgfirefox.function.mapper.comparable.ComparableMapper
+import io.mgfirefox.function.mapper.comparable.wrapComparableMapper
 import io.mgfirefox.function.predicate.JUFPredicate
 import io.mgfirefox.function.predicate.Predicate
 import io.mgfirefox.function.predicate.wrapPredicate
@@ -15,7 +17,7 @@ import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
 import io.mgfirefox.`object`.accessor.index.lastIndex
 import io.mgfirefox.`object`.accessor.index.reversedIndexes
-import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.`object`.comparator.Comparator
 import io.mgfirefox.`object`.comparator.DefaultComparator
 import io.mgfirefox.`object`.comparator.KComparator
@@ -287,25 +289,23 @@ abstract class AbstractRandomAccessList<ElementT> protected constructor() :
                 return
             }
 
-            val sortedElements = if (c == null) {
-                @Suppress("UNCHECKED_CAST") val comparableMapper =
-                    { element: ElementT -> element as Comparable<Comparable<*>> }
-                @Suppress("UNCHECKED_CAST") val elementMapper =
-                    { element: Comparable<Comparable<*>> -> element as ElementT }
+            val comparator = if (c == null) {
+                @Suppress("UNCHECKED_CAST")
+                val comparableMapper: ComparableMapper<ElementT, ElementT> =
+                    wrapComparableMapper { element -> element as KComparable<ElementT> }
 
-                DefaultElementStream.fromIterable(this@AbstractRandomAccessList)
-                    .mapToComparable(comparableMapper).map(elementMapper).toArray()
+                Comparator.ofEmpty<ElementT>() thenAsc comparableMapper
             } else {
-                val comparator: Comparator<ElementT> = DefaultComparator(c)
-
-                DefaultElementStream.fromIterable(this@AbstractRandomAccessList)
-                    .sortWith(comparator).toArray()
+                DefaultComparator(c)
             }
 
-            for (index: Integer32 in this@AbstractRandomAccessList.indexes) {
-                val element: ElementT = sortedElements[index]
+            val sortedElements = DefaultElementStream.fromIterable(this@AbstractRandomAccessList)
+                .sortWith(comparator).toArray()
 
-                this@AbstractRandomAccessList[index] = element
+            for (index: Integer32 in this@AbstractRandomAccessList.indexes) {
+                val sortedElement: ElementT = sortedElements[index]
+
+                this@AbstractRandomAccessList[index] = sortedElement
             }
         }
 

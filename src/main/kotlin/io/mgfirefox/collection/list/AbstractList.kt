@@ -22,10 +22,12 @@ import io.mgfirefox.exception.iterator.EmptyElementException
 import io.mgfirefox.exception.iterator.IteratorError
 import io.mgfirefox.exception.iterator.IteratorException
 import io.mgfirefox.exception.valid.IndexNotValidException
+import io.mgfirefox.function.mapper.comparable.ComparableMapper
+import io.mgfirefox.function.mapper.comparable.wrapComparableMapper
 import io.mgfirefox.marker.collection.KCRandomAccess
 import io.mgfirefox.marker.collection.RandomAccess
 import io.mgfirefox.`object`.accessor.index.indexes
-import io.mgfirefox.`object`.comparable.Comparable
+import io.mgfirefox.`object`.comparable.KComparable
 import io.mgfirefox.`object`.comparator.Comparator
 import io.mgfirefox.`object`.comparator.DefaultComparator
 import io.mgfirefox.`object`.comparator.KComparator
@@ -622,19 +624,18 @@ abstract class AbstractList<ElementT> protected constructor() :
                 return
             }
 
-            val sortedElements = if (c == null) {
-                @Suppress("UNCHECKED_CAST") val comparableMapper =
-                    { element: ElementT -> element as Comparable<Comparable<*>> }
-                @Suppress("UNCHECKED_CAST") val elementMapper =
-                    { element: Comparable<Comparable<*>> -> element as ElementT }
+            val comparator = if (c == null) {
+                @Suppress("UNCHECKED_CAST")
+                val comparableMapper: ComparableMapper<ElementT, ElementT> =
+                    wrapComparableMapper { element -> element as KComparable<ElementT> }
 
-                DefaultElementStream.fromIterable(this@AbstractList)
-                    .mapToComparable(comparableMapper).map(elementMapper).toArray()
+                Comparator.ofEmpty<ElementT>() thenAsc comparableMapper
             } else {
-                val comparator: Comparator<ElementT> = DefaultComparator(c)
-
-                DefaultElementStream.fromIterable(this@AbstractList).sortWith(comparator).toArray()
+                DefaultComparator(c)
             }
+
+            val sortedElements =
+                DefaultElementStream.fromIterable(this@AbstractList).sortWith(comparator).toArray()
 
             val iterator: ListIterator<ElementT> = this@AbstractList.getIterator()
             while (iterator.hasNext == Boolean.TRUE) {
